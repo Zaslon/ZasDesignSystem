@@ -1,0 +1,121 @@
+.sw-statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  min-height: calc(32 / 16 * 1rem);
+  border-top: 1px solid var(--color-neutral-solid-gray-536);
+  background-color: var(--sw-color-statusbar-background);
+  color: var(--sw-color-statusbar-text);
+  font-size: calc(14 / 16 * 1rem);
+  line-height: 1.5;
+  font-family: var(--font-family-sans);
+}
+
+.sw-statusbar__item {
+  display: flex;
+  align-items: center;
+  column-gap: calc(6 / 16 * 1rem);
+  padding: calc(4 / 16 * 1rem) calc(12 / 16 * 1rem);
+}
+
+/* display: flex が hidden 属性の既定の非表示に勝つため、明示する。 */
+.sw-statusbar__item[hidden] {
+  display: none;
+}
+
+.sw-statusbar__item + .sw-statusbar__item {
+  border-left: 1px solid var(--color-neutral-solid-gray-300);
+}
+
+.sw-statusbar__item[data-align="end"] {
+  margin-left: auto;
+}
+
+.sw-statusbar__item[data-align="end"] + .sw-statusbar__item[data-align="end"] {
+  margin-left: 0;
+}
+
+.sw-statusbar__icon {
+  flex: none;
+  width: calc(20 / 16 * 1rem);
+  height: calc(20 / 16 * 1rem);
+}
+
+/* hidden 属性の既定の非表示は HTML 要素にしか効かない。 */
+.sw-statusbar__icon[hidden] {
+  display: none;
+}
+
+.sw-statusbar__icon[data-semantic="info"] { color: var(--sw-color-notification-info); }
+.sw-statusbar__icon[data-semantic="success"] { color: var(--sw-color-notification-success); }
+.sw-statusbar__icon[data-semantic="warning"] { color: var(--sw-color-notification-warning); }
+.sw-statusbar__icon[data-semantic="error"] { color: var(--sw-color-notification-error); }
+
+.sw-statusbar[data-flash="info"] {
+  animation: sw-statusbar-info var(--sw-duration-status-highlight) ease-out;
+}
+
+.sw-statusbar[data-flash="success"] {
+  animation: sw-statusbar-success var(--sw-duration-status-highlight) ease-out;
+}
+
+.sw-statusbar[data-flash="warning"] {
+  animation: sw-statusbar-warning var(--sw-duration-status-highlight) ease-out;
+}
+
+.sw-statusbar[data-flash="error"] {
+  animation: sw-statusbar-error var(--sw-duration-status-highlight) ease-out;
+}
+
+.sw-statusbar[data-hold="info"] { background-color: var(--sw-color-statusbar-highlight); }
+.sw-statusbar[data-hold="success"] { background-color: var(--sw-color-statusbar-success); }
+.sw-statusbar[data-hold="warning"] { background-color: var(--sw-color-statusbar-warning); }
+.sw-statusbar[data-hold="error"] { background-color: var(--sw-color-statusbar-error); }
+
+@keyframes sw-statusbar-info {
+  from { background-color: var(--sw-color-statusbar-highlight); }
+}
+
+@keyframes sw-statusbar-success {
+  from { background-color: var(--sw-color-statusbar-success); }
+}
+
+@keyframes sw-statusbar-warning {
+  from { background-color: var(--sw-color-statusbar-warning); }
+}
+
+@keyframes sw-statusbar-error {
+  from { background-color: var(--sw-color-statusbar-error); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-statusbar[data-flash="info"] {
+    animation: none;
+  }
+
+  /* 成功、警告、失敗は色でも区別させるため消さず、徐々に戻さずに一定時間だけ保つ。 */
+  .sw-statusbar[data-flash="success"],
+  .sw-statusbar[data-flash="warning"],
+  .sw-statusbar[data-flash="error"] {
+    animation-timing-function: step-end;
+  }
+}
+
+@media (forced-colors: active) {
+  .sw-statusbar[data-flash] {
+    animation: none;
+  }
+
+  .sw-statusbar[data-flash="error"],
+  .sw-statusbar[data-hold] {
+    background-color: CanvasText;
+    color: Canvas;
+    forced-color-adjust: none;
+  }
+
+  /* 反転した面ではアイコンの意味色が地に溶けるため、文字と同じ色にする。 */
+  .sw-statusbar[data-flash="error"] .sw-statusbar__icon,
+  .sw-statusbar[data-hold] .sw-statusbar__icon {
+    color: inherit;
+  }
+}

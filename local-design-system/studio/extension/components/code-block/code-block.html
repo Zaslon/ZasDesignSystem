@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コピーできるコード｜コードブロック</title>
+<link rel="stylesheet" href="../../../dads/global.css">
+<link rel="stylesheet" href="../../../dads/components/button/button.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../adjustments.css">
+<link rel="stylesheet" href="code-block.css">
+<script type="module">
+  const button = document.querySelector('[data-js-copy]');
+  const code = document.querySelector('.sw-code-block__code');
+  const status = document.querySelector('[data-js-status]');
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'コードをコピーしました。';
+    } catch {
+      status.textContent = 'コピーできませんでした。コードを選択して手動でコピーしてください。';
+    }
+  });
+</script>
+</head>
+<body>
+
+<div class="sw-code-block">
+  <div class="sw-code-block__header">
+    <span>CSS</span>
+    <button class="dads-button" type="button" data-size="sm" data-type="text" data-js-copy>コードをコピーする</button>
+  </div>
+  <pre class="sw-code-block__code" tabindex="0" aria-label="CSS のコード例"><code>.dads-button {
+  border-radius: var(--sw-radius-control);
+}</code></pre>
+</div>
+<p role="status" data-js-status></p>
+
+</body>
+</html>

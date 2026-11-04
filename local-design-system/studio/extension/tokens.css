@@ -1,0 +1,44 @@
+/* 独自拡張のトークン。tokens.md に同じ名前があるものは、その名前に --sw- を前置している。 */
+:root {
+  --sw-ui-scale: 1;
+
+  --sw-radius-control: calc(8 / 16 * 1rem);
+  --sw-radius-chip: calc(6 / 16 * 1rem);
+  --sw-radius-card: calc(12 / 16 * 1rem);
+
+  --sw-color-link: var(--color-key-700);
+  --sw-color-link-hover: var(--color-key-600);
+  --sw-color-link-active: var(--color-primitive-orange-900);
+  --sw-color-link-visited: var(--color-primitive-magenta-900);
+
+  --sw-color-destructive: var(--color-primitive-red-900);
+  --sw-color-destructive-hover: var(--color-primitive-red-1000);
+  --sw-color-destructive-active: var(--color-primitive-red-1200);
+
+  --sw-color-statusbar-background: var(--color-neutral-solid-gray-50);
+  --sw-color-statusbar-text: var(--color-neutral-black);
+  --sw-color-statusbar-highlight: var(--color-key-100);
+  --sw-color-statusbar-success: var(--color-primitive-green-100);
+  --sw-color-statusbar-warning: var(--color-primitive-yellow-100);
+  --sw-color-statusbar-error: var(--color-primitive-red-100);
+
+  --sw-color-notification-info: var(--color-neutral-solid-gray-600);
+  --sw-color-notification-success: var(--color-primitive-green-900);
+  --sw-color-notification-warning: var(--color-primitive-yellow-1000);
+  --sw-color-notification-error: var(--color-primitive-red-900);
+
+  --sw-color-inverse-background: var(--color-neutral-solid-gray-900);
+  --sw-color-inverse-text: var(--color-neutral-white);
+  --sw-color-inverse-action: var(--color-key-300);
+
+  --sw-color-search-highlight: var(--color-primitive-cyan-200);
+  --sw-color-code-background: var(--color-neutral-solid-gray-50);
+  --sw-color-skeleton-base: var(--color-neutral-solid-gray-100);
+  --sw-color-skeleton-shine: var(--color-neutral-solid-gray-50);
+
+  /* 影を許可した重なる要素（上部アプリ通知、下部アプリ通知、ドロワー）だけが参照する。DADS の elevation-3 と同じ値で、影を使わない設定でも消えない。 */
+  --sw-elevation-overlay: 0 4px 16px 3px rgba(0, 0, 0, 0.1), 0 1px 6px 0 rgba(0, 0, 0, 0.3);
+
+  --sw-duration-normal: 200ms;
+  --sw-duration-status-highlight: 1000ms;
+}

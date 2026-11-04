@@ -1,0 +1,2 @@
+<!-- デジタル庁「デザインシステム コード例（HTML版）」（MIT License）の notification-banner にある警告アイコンを、2 色の図形から 1 色の切り抜きに変換した。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M1 21 12 2l11 19H1ZM13 15h-2v-5h2v5ZM12 16a1 1 0 1 0 0 2a1 1 0 1 0 0-2Z"/></svg>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>選択肢をつなげたラジオ｜ラジオグループ</title>
+<link rel="stylesheet" href="../../../dads/global.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../adjustments.css">
+<link rel="stylesheet" href="radio-group.css">
+</head>
+<body>
+
+<div style="display: grid; gap: 16px;">
+  <div class="sw-radio-group" role="radiogroup" aria-labelledby="autosave-legend">
+    <span class="sw-radio-group__legend" id="autosave-legend">自動保存</span>
+    <span class="sw-radio-group__options">
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="autosave" value="on" checked>
+        <span class="sw-radio-group__label">する</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="autosave" value="off">
+        <span class="sw-radio-group__label">しない</span>
+      </label>
+    </span>
+  </div>
+
+  <div class="sw-radio-group" role="radiogroup" aria-labelledby="target-legend">
+    <span class="sw-radio-group__legend" id="target-legend">検索対象</span>
+    <span class="sw-radio-group__options">
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="target" value="both" checked>
+        <span class="sw-radio-group__label">見出し語・訳語</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="target" value="all">
+        <span class="sw-radio-group__label">全文</span>
+      </label>
+    </span>
+  </div>
+
+  <div class="sw-radio-group" role="radiogroup" aria-labelledby="mode-legend">
+    <span class="sw-radio-group__legend" id="mode-legend">検索方式</span>
+    <span class="sw-radio-group__options">
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="mode" value="partial" checked>
+        <span class="sw-radio-group__label">部分一致</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="mode" value="forward">
+        <span class="sw-radio-group__label">前方一致</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="mode" value="perfect" disabled>
+        <span class="sw-radio-group__label">完全一致</span>
+      </label>
+    </span>
+  </div>
+
+  <div class="sw-radio-group" role="radiogroup" aria-labelledby="theme-legend" data-size="md">
+    <span class="sw-radio-group__legend" id="theme-legend">テーマ</span>
+    <span class="sw-radio-group__options">
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="theme" value="light" checked>
+        <span class="sw-radio-group__label">ライト</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="theme" value="dark">
+        <span class="sw-radio-group__label">ダーク</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="theme" value="system">
+        <span class="sw-radio-group__label">OS に従う</span>
+      </label>
+    </span>
+  </div>
+
+  <div class="sw-radio-group" role="radiogroup" aria-labelledby="sync-legend" aria-disabled="true">
+    <span class="sw-radio-group__legend" id="sync-legend">同期</span>
+    <span class="sw-radio-group__options">
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="sync" value="on" checked disabled>
+        <span class="sw-radio-group__label">する</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="sync" value="off" disabled>
+        <span class="sw-radio-group__label">しない</span>
+      </label>
+    </span>
+  </div>
+</div>
+
+</body>
+</html>

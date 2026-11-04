@@ -1,0 +1,34 @@
+.sw-status-indicator {
+  --_color: var(--color-neutral-solid-gray-800);
+  display: inline-flex;
+  align-items: center;
+  column-gap: calc(8 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: bold;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.5;
+  font-family: var(--font-family-sans);
+}
+
+.sw-status-indicator[data-status="success"] {
+  --_color: var(--color-semantic-success-2);
+}
+
+.sw-status-indicator[data-status="warning"] {
+  --_color: var(--color-semantic-warning-yellow-2);
+}
+
+.sw-status-indicator[data-status="error"] {
+  --_color: var(--color-semantic-error-1);
+}
+
+.sw-status-indicator[data-status="progress"] {
+  --_color: var(--color-key-900);
+}
+
+.sw-status-indicator__icon {
+  flex: none;
+  width: calc(24 / 16 * 1rem);
+  height: calc(24 / 16 * 1rem);
+  color: var(--_color);
+}

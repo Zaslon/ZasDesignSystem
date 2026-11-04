@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Material Symbols「arrow_back」（Google、Apache License 2.0）を元に、塗りを currentColor に変更した。 -->
+  <PathGeometry x:Key="Icon_arrow_back" FillRule="Nonzero" Transform="0.025,0,0,0.025,0,24" Figures="m294.92-450 227.85 227.85L480-180 180-480l300-300 42.77 42.15L294.92-510H780v60H294.92Z"/>
+  <!-- Material Symbols「arrow_forward」（Google、Apache License 2.0）を元に、塗りを currentColor に変更した。 -->
+  <PathGeometry x:Key="Icon_arrow_forward" FillRule="Nonzero" Transform="0.025,0,0,0.025,0,24" Figures="M665.08-450H180v-60h485.08L437.23-737.85 480-780l300 300-300 300-42.77-42.15L665.08-450Z"/>
+  <!-- 「イラストレーション・アイコン素材」（デジタル庁）（https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons）を元に、塗りを currentColor に変更し、描画に影響しないクリップを除去した。 -->
+  <PathGeometry x:Key="Icon_arrow_left_line" FillRule="Nonzero" Transform="1,0,0,1,0,0" Figures="M14.4984 21L5.39844 12L14.4984 3L15.4984 4L7.59844 12L15.4984 20L14.4984 21Z"/>
+  <!-- 「イラストレーション・アイコン素材」（デジタル庁）（https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons）を元に、塗りを currentColor に変更し、描画に影響しないクリップを除去した。 -->
+  <PathGeometry x:Key="Icon_arrow_right_line" FillRule="Nonzero" Transform="1,0,0,1,0,0" Figures="M9 21L8 20L16 12L8 4L9 3L18.1 12L9 21Z"/>
+  <!-- デジタル庁「デザインシステム コード例（HTML版）」（MIT License）の notification-banner にある閉じるアイコンを取り出した。 -->
+  <PathGeometry x:Key="Icon_close" FillRule="Nonzero" Transform="1,0,0,1,0,0" Figures="m6.4 18.6-1-1 5.5-5.6-5.6-5.6 1.1-1 5.6 5.5 5.6-5.6 1 1.1L13 12l5.6 5.6-1 1L12 13l-5.6 5.6Z"/>
+  <!-- デジタル庁「デザインシステム コード例（HTML版）」（MIT License）の notification-banner にあるエラーアイコンを、2 色の図形から 1 色の切り抜きに変換した。 -->
+  <PathGeometry x:Key="Icon_error" FillRule="EvenOdd" Transform="1,0,0,1,0,0" Figures="M8.25 21 3 15.75v-7.5L8.25 3h7.5L21 8.25v7.5L15.75 21h-7.5ZM12 13.4l-2.85 2.85-1.4-1.4L10.6 12 7.75 9.15l1.4-1.4L12 10.6l2.85-2.85 1.4 1.4L13.4 12l2.85 2.85-1.4 1.4L12 13.4Z"/>
+  <!-- 「イラストレーション・アイコン素材」（デジタル庁）（https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons）を元に、塗りを currentColor に変更し、描画に影響しないクリップを除去した。 -->
+  <PathGeometry x:Key="Icon_house_line" FillRule="EvenOdd" Transform="1,0,0,1,0,0" Figures="M12 2L23 10.7L22.1 11.9L20.5 10.6V21.5H19V9.4L12 4L5 9.4V21.5H3.5V10.6L1.9 11.9L1 10.7L12 2ZM16.5 10.5V19.5H7.5V10.5H16.5ZM11.2 15.8H9V18H11.2V15.8ZM12.8 15.8V18H15V15.8H12.8ZM12.8 14.3H15V12H12.8V14.3ZM11.3 14.2V12H9V14.2H11.3Z"/>
+  <!-- デジタル庁「デザインシステム コード例（HTML版）」（MIT License）の notification-banner にあるインフォメーションアイコンを、2 色の図形から 1 色の切り抜きに変換した。 -->
+  <PathGeometry x:Key="Icon_info" FillRule="EvenOdd" Transform="1,0,0,1,0,0" Figures="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM12 7a1 1 0 1 0 0 2a1 1 0 1 0 0-2ZM11 11h2v6h-2Z"/>
+  <!-- Material Symbols「redo」（Google、Apache License 2.0）を元に、塗りを currentColor に変更した。 -->
+  <PathGeometry x:Key="Icon_redo" FillRule="Nonzero" Transform="0.025,0,0,0.025,0,24" Figures="M384.85-220q-87.77 0-150.35-58.77t-62.58-144.69q0-85.92 62.58-144.5t150.35-58.58h280.84l-111.3-111.31L596.54-780 780-596.54 596.54-413.08l-42.15-42.15 111.3-111.31H384.85q-62.62 0-107.77 41.15-45.16 41.16-45.16 101.93 0 60.77 45.16 102.11Q322.23-280 384.85-280h287.07v60H384.85Z"/>
+  <!-- Material Symbols「save」（Google、Apache License 2.0）を元に、塗りを currentColor に変更した。 -->
+  <PathGeometry x:Key="Icon_save" FillRule="Nonzero" Transform="0.025,0,0,0.025,0,24" Figures="M820-671.54v459.23Q820-182 799-161q-21 21-51.31 21H212.31Q182-140 161-161q-21-21-21-51.31v-535.38Q140-778 161-799q21-21 51.31-21h459.23L820-671.54ZM760-646 646-760H212.31q-5.39 0-8.85 3.46t-3.46 8.85v535.38q0 5.39 3.46 8.85t8.85 3.46h535.38q5.39 0 8.85-3.46t3.46-8.85V-646ZM480-269.23q41.54 0 70.77-29.23Q580-327.69 580-369.23q0-41.54-29.23-70.77-29.23-29.23-70.77-29.23-41.54 0-70.77 29.23Q380-410.77 380-369.23q0 41.54 29.23 70.77 29.23 29.23 70.77 29.23ZM255.39-564.62h328.45v-139.99H255.39v139.99ZM200-646v446-560 114Z"/>
+  <!-- Material Symbols「subdirectory_arrow_right」（Google、Apache License 2.0）を元に、左へ 90 度回転し、塗りを currentColor に変更した。 -->
+  <PathGeometry x:Key="Icon_subdirectory_arrow_right_rotated" FillRule="Nonzero" Transform="0.025,0,0,0.025,0,24" Figures="M820 -560L777.23 -517.23L630 -665.08L630 -220L180 -220L180 -280L570 -280L570 -665.08L422.15 -517.23L379.39 -559.38L600 -780L820 -560Z"/>
+  <!-- デジタル庁「デザインシステム コード例（HTML版）」（MIT License）の notification-banner にある成功アイコンを、2 色の図形から 1 色の切り抜きに変換した。 -->
+  <PathGeometry x:Key="Icon_success" FillRule="EvenOdd" Transform="1,0,0,1,0,0" Figures="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM17.6 9.6l-7 7-4.3-4.3L7.7 11l2.9 2.9 5.7-5.6 1.3 1.4Z"/>
+  <!-- Material Symbols「undo」（Google、Apache License 2.0）を元に、塗りを currentColor に変更した。 -->
+  <PathGeometry x:Key="Icon_undo" FillRule="Nonzero" Transform="0.025,0,0,0.025,0,24" Figures="M288.08-220v-60h287.07q62.62 0 107.77-41.35 45.16-41.34 45.16-102.11 0-60.77-45.16-101.93-45.15-41.15-107.77-41.15H294.31l111.3 111.31-42.15 42.15L180-596.54 363.46-780l42.15 42.15-111.3 111.31h280.84q87.77 0 150.35 58.58t62.58 144.5q0 85.92-62.58 144.69Q662.92-220 575.15-220H288.08Z"/>
+  <!-- デジタル庁「デザインシステム コード例（HTML版）」（MIT License）の notification-banner にある警告アイコンを、2 色の図形から 1 色の切り抜きに変換した。 -->
+  <PathGeometry x:Key="Icon_warning" FillRule="EvenOdd" Transform="1,0,0,1,0,0" Figures="M1 21 12 2l11 19H1ZM13 15h-2v-5h2v5ZM12 16a1 1 0 1 0 0 2a1 1 0 1 0 0-2Z"/>
+</ResourceDictionary>

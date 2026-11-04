@@ -1,0 +1,64 @@
+/* 横並びはキャンセルを左、主操作を右。指の届く位置を優先する狭い画面では主操作を上に積む。 */
+.sw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(12 / 16 * 1rem);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.sw-actions > [data-role="cancel"] {
+  order: 1;
+}
+
+.sw-actions > [data-role="secondary"] {
+  order: 2;
+}
+
+.sw-actions > [data-role="primary"] {
+  order: 3;
+}
+
+.sw-actions[data-layout="stack"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sw-actions[data-layout="stack"] > * {
+  width: auto;
+}
+
+.sw-actions[data-layout="stack"] > [data-role="secondary"] {
+  order: 1;
+}
+
+.sw-actions[data-layout="stack"] > [data-role="primary"] {
+  order: 2;
+}
+
+.sw-actions[data-layout="stack"] > [data-role="cancel"] {
+  order: 3;
+}
+
+@media (max-width: 600px) {
+  .sw-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sw-actions > * {
+    width: auto;
+  }
+
+  .sw-actions > [data-role="secondary"] {
+    order: 1;
+  }
+
+  .sw-actions > [data-role="primary"] {
+    order: 2;
+  }
+
+  .sw-actions > [data-role="cancel"] {
+    order: 3;
+  }
+}

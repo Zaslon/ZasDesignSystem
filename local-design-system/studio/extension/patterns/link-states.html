@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通常・訪問済み・ホバー・押下・フォーカス｜リンクの状態比較</title>
+<link rel="stylesheet" href="../../dads/global.css">
+<link rel="stylesheet" href="../../dads/components/link/link.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../adjustments.css">
+</head>
+<body>
+
+<div style="display: grid; grid-template-columns: repeat(5, max-content); gap: 8px 24px; overflow-x: auto; padding: 8px;">
+  <strong>通常</strong><strong>訪問済み</strong><strong>ホバー</strong><strong>押下</strong><strong>フォーカス</strong>
+  <!-- グリッドの直下に置くと a がブロックになって列幅まで伸び、フォーカスの枠が文字からずれる。 -->
+  <span><a class="dads-link" href="#" tabindex="-1">リンク</a></span>
+  <span><a class="dads-link is-visited" href="#" tabindex="-1">リンク</a></span>
+  <span><a class="dads-link is-hover" href="#" tabindex="-1">リンク</a></span>
+  <span><a class="dads-link is-active" href="#" tabindex="-1">リンク</a></span>
+  <span><a class="dads-link is-focus" href="#" tabindex="-1">リンク</a></span>
+</div>
+
+</body>
+</html>

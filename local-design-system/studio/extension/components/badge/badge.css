@@ -1,0 +1,22 @@
+.sw-badge {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: calc(24 / 16 * 1rem);
+  height: calc(24 / 16 * 1rem);
+  border-radius: var(--sw-radius-chip);
+  background-color: var(--color-semantic-error-1);
+  padding: 0 calc(6 / 16 * 1rem);
+  color: var(--color-neutral-white);
+  font-weight: bold;
+  font-size: calc(14 / 16 * 1rem);
+  line-height: 1;
+  font-family: var(--font-family-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .sw-badge {
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,40 @@
+.sw-mark {
+  background-color: var(--sw-color-search-highlight);
+  color: var(--color-neutral-black);
+  padding: 0 0.1em;
+}
+
+/* em 相対だと入れ子で縮小が重なるため、rem から直接求める。 */
+.sw-code,
+.sw-kbd {
+  font-size: calc(15 / 16 * 1rem);
+  font-family: var(--font-family-mono);
+}
+
+.sw-code {
+  border: 1px solid var(--color-neutral-solid-gray-300);
+  border-radius: calc(4 / 16 * 1rem);
+  background-color: var(--sw-color-code-background);
+  padding: 0 0.3em;
+}
+
+.sw-kbd {
+  border: 1px solid var(--color-neutral-solid-gray-536);
+  border-bottom-width: 2px;
+  border-radius: calc(4 / 16 * 1rem);
+  background-color: var(--color-neutral-white);
+  padding: 0 0.35em;
+  white-space: nowrap;
+}
+
+.sw-abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: calc(3 / 16 * 1rem);
+  cursor: help;
+}
+
+.sw-footnotes {
+  margin: 0;
+  padding-left: calc(32 / 16 * 1rem);
+  font-size: calc(14 / 16 * 1rem);
+}

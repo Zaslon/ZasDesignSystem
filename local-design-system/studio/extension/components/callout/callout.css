@@ -1,0 +1,37 @@
+.sw-callout {
+  --_accent: var(--color-key-900);
+  display: grid;
+  grid-template-columns: calc(24 / 16 * 1rem) minmax(0, 1fr);
+  column-gap: calc(12 / 16 * 1rem);
+  border-left: calc(6 / 16 * 1rem) solid var(--_accent);
+  border-radius: 0 var(--sw-radius-card) var(--sw-radius-card) 0;
+  background-color: var(--color-neutral-solid-gray-50);
+  padding: calc(16 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-800);
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+}
+
+.sw-callout[data-kind="tip"] {
+  --_accent: var(--color-semantic-success-2);
+}
+
+.sw-callout[data-kind="caution"] {
+  --_accent: var(--color-semantic-warning-yellow-2);
+}
+
+.sw-callout__icon {
+  width: calc(24 / 16 * 1rem);
+  height: calc(24 / 16 * 1rem);
+  color: var(--_accent);
+}
+
+.sw-callout__title {
+  margin: 0;
+  font-weight: bold;
+}
+
+.sw-callout__body {
+  margin: 0;
+}

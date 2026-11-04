@@ -1,0 +1,10 @@
+.sw-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 / 16 * 1rem) calc(16 / 16 * 1rem);
+  margin: 0;
+  color: var(--color-neutral-solid-gray-800);
+  font-size: calc(14 / 16 * 1rem);
+  line-height: 1.5;
+  font-family: var(--font-family-sans);
+}

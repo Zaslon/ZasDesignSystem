@@ -1,0 +1,2 @@
+<!-- 「イラストレーション・アイコン素材」（デジタル庁）（https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons）を元に、塗りを currentColor に変更し、描画に影響しないクリップを除去した。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21L8 20L16 12L8 4L9 3L18.1 12L9 21Z"/></svg>

@@ -1,0 +1,101 @@
+.sw-snackbar-region {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16 / 16 * 1rem);
+  z-index: 20;
+  display: grid;
+  width: min(calc(560 / 16 * 1rem), calc(100vw - 32 / 16 * 1rem));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sw-snackbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(8 / 16 * 1rem);
+  min-height: calc(48 / 16 * 1rem);
+  border: 1px solid var(--color-neutral-solid-gray-536);
+  border-radius: var(--sw-radius-control);
+  background-color: var(--sw-color-inverse-background);
+  box-shadow: var(--sw-elevation-overlay);
+  padding: calc(4 / 16 * 1rem) calc(4 / 16 * 1rem) calc(4 / 16 * 1rem) calc(16 / 16 * 1rem);
+  color: var(--sw-color-inverse-text);
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.5;
+  font-family: var(--font-family-sans);
+  pointer-events: auto;
+}
+
+/* 次の通知が来ると、消えていく通知と一時的に 2 件になる。同じ位置に重ね、新しい通知が押し上げられないようにする。 */
+.sw-snackbar-region > .sw-snackbar {
+  grid-area: 1 / 1;
+  align-self: end;
+  animation: sw-snackbar-in var(--sw-duration-normal) ease-out;
+}
+
+.sw-snackbar-region > .sw-snackbar[data-closing] {
+  animation: sw-snackbar-out var(--sw-duration-normal) ease-out forwards;
+}
+
+.sw-snackbar__icon {
+  flex: none;
+}
+
+.sw-snackbar__message {
+  flex: 1 1 12em;
+}
+
+.sw-snackbar__action,
+.sw-snackbar__close {
+  min-height: calc(44 / 16 * 1rem);
+  border: 0;
+  border-radius: var(--sw-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sw-snackbar__action {
+  padding: 0 calc(12 / 16 * 1rem);
+  color: var(--sw-color-inverse-action);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: calc(3 / 16 * 1rem);
+}
+
+.sw-snackbar__close {
+  display: inline-grid;
+  place-items: center;
+  width: calc(44 / 16 * 1rem);
+}
+
+@media (hover: hover) {
+  .sw-snackbar__action:hover,
+  .sw-snackbar__close:hover {
+    background-color: color-mix(in srgb, currentcolor 16%, transparent);
+    text-decoration-thickness: calc(3 / 16 * 1rem);
+  }
+}
+
+@keyframes sw-snackbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(8 / 16 * 1rem));
+  }
+}
+
+@keyframes sw-snackbar-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(8 / 16 * 1rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-snackbar-region > .sw-snackbar,
+  .sw-snackbar-region > .sw-snackbar[data-closing] {
+    animation: none;
+  }
+}

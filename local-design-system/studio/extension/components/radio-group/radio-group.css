@@ -1,0 +1,152 @@
+.sw-radio-group {
+  --_height: calc(36 / 16 * 1rem);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(4 / 16 * 1rem) calc(8 / 16 * 1rem);
+  font-family: var(--font-family-sans);
+}
+
+.sw-radio-group[data-size="md"] {
+  --_height: calc(48 / 16 * 1rem);
+}
+
+/* 縦に並べた複数のグループで、選択肢の左端を揃えるための最小幅。 */
+.sw-radio-group__legend {
+  min-width: 5em;
+  color: var(--color-neutral-solid-gray-600);
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.3;
+}
+
+/* 狭い画面では行の残りを等分する。基準の幅に満たなければ、見出しの下へ折り返す。 */
+.sw-radio-group__options {
+  flex: 1 1 calc(224 / 16 * 1rem);
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-500);
+  border-radius: var(--sw-radius-control);
+  background-color: var(--color-neutral-white);
+}
+
+@media (min-width: 48rem) {
+  .sw-radio-group__options {
+    flex: 0 1 auto;
+    grid-auto-columns: auto;
+  }
+}
+
+.sw-radio-group__option {
+  position: relative;
+  display: grid;
+}
+
+.sw-radio-group__option ~ .sw-radio-group__option {
+  border-inline-start: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-500);
+}
+
+/* 入力を透明のまま選択肢全体に重ねる。矢印キーでの移動と読み上げをブラウザに任せられ、読み上げ中に画面を触っても位置が分かる。 */
+.sw-radio-group__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sw-radio-group__input:disabled {
+  cursor: default;
+}
+
+.sw-radio-group__label {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: var(--_height);
+  padding: calc(4 / 16 * 1rem) calc(8 / 16 * 1rem);
+  color: var(--color-neutral-black);
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.3;
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .sw-radio-group__label {
+    padding-inline: calc(16 / 16 * 1rem);
+  }
+}
+
+/* 枠の内側に収まるよう、外枠の丸みから枠の太さを引く。 */
+.sw-radio-group__option:first-child .sw-radio-group__label {
+  border-start-start-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+  border-end-start-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+}
+
+.sw-radio-group__option:last-child .sw-radio-group__label {
+  border-start-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+  border-end-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+}
+
+/* 選択中のものは押しても変わらないので、ホバーと押下の変化を付けない。 */
+@media (hover: hover) {
+  .sw-radio-group__input:not(:checked, :disabled):hover + .sw-radio-group__label {
+    background-color: var(--color-key-200);
+    color: var(--color-key-1000);
+    text-decoration: underline;
+    text-underline-offset: calc(3 / 16 * 1rem);
+  }
+}
+
+.sw-radio-group__input:not(:checked, :disabled):active + .sw-radio-group__label {
+  background-color: var(--color-key-300);
+  color: var(--color-key-1200);
+  text-decoration: underline;
+  text-underline-offset: calc(3 / 16 * 1rem);
+}
+
+.sw-radio-group__input:checked + .sw-radio-group__label {
+  background-color: var(--color-key-900);
+  color: var(--color-neutral-white);
+}
+
+.sw-radio-group__input:disabled + .sw-radio-group__label {
+  color: var(--color-neutral-solid-gray-300);
+}
+
+.sw-radio-group__input:checked:disabled + .sw-radio-group__label {
+  background-color: var(--color-neutral-solid-gray-300);
+  color: var(--color-neutral-solid-gray-50);
+}
+
+/* フォーカスの枠が隣の選択肢に隠れないよう前面に出す。ラベルだけを出すと入力より上に来て、ホバーが効かなくなる。 */
+.sw-radio-group__option:has(.sw-radio-group__input:focus-visible) {
+  z-index: 1;
+}
+
+.sw-radio-group__input:focus-visible + .sw-radio-group__label {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+
+/* 強制カラーでは背景色が捨てられ、どれが選択中か見分けられなくなるため、システムの色で塗る。 */
+@media (forced-colors: active) {
+  .sw-radio-group__input:checked + .sw-radio-group__label {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .sw-radio-group__input:disabled + .sw-radio-group__label {
+    color: GrayText;
+  }
+
+  .sw-radio-group__input:checked:disabled + .sw-radio-group__label {
+    background-color: GrayText;
+    color: Canvas;
+  }
+}

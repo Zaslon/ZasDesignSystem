@@ -1,0 +1,90 @@
+/*
+ * DADS の部品のうち、変数になっていない値を上書きする唯一の場所。
+ * 部品の追加や構造の変更はここに書かない。
+ * カスケードレイヤーで dads より後ろに置くため、詳細度を揃えなくても勝つ。
+ * ホバーや訪問済みの色も DADS の指定ごと負かすので、状態ごとに書く必要がある。
+ */
+
+/* DADS の寸法はすべて rem なので、ルートの文字サイズを変えると余白や角丸まで比例する。tokens.md の ui-scale の定義と同じ。 */
+html {
+  font-size: calc(var(--sw-ui-scale) * 100%);
+}
+
+/* DADS は寸法ごとに 8 / 6 / 4 と丸みを変えるが、tokens.md は部品の種類ごとに 1 つの値とする。 */
+.dads-button,
+.dads-input-text__input,
+.dads-textarea__textarea,
+.dads-select__select {
+  border-radius: var(--sw-radius-control);
+}
+
+.dads-chip-label {
+  border-radius: var(--sw-radius-chip);
+}
+
+.dads-modal-dialog__dialog,
+.dads-notification-banner[data-style="standard"] {
+  border-radius: var(--sw-radius-card);
+}
+
+/*
+ * tokens.md は面の境界に枠線を引き、影はドロワーのような重なる要素にだけ許す。
+ * DADS のドロワーは影で縁を示し、枠線は透明にしてある。影は elevation-2 を参照するため、影を使わない設定で消える。
+ */
+.dads-drawer {
+  box-shadow: var(--sw-elevation-overlay);
+}
+
+.dads-drawer[data-placement="left"] {
+  border-right-color: var(--color-neutral-black);
+}
+
+.dads-drawer[data-placement="right"] {
+  border-left-color: var(--color-neutral-black);
+}
+
+/* DADS のスピナーは円の外周が viewBox の端に接しており、SVG の既定の overflow: hidden だと、表示倍率や位置によって端の 1 ピクセルが切れる。 */
+.dads-progress-indicator__spinner {
+  overflow: visible;
+}
+
+/* DADS の警告バナーの枠ボタンは、ホバーの文字と背景の比が 4.47 で 4.5 に届かない。塗りのボタンは同じ変数を背景に使うが、そちらは問題が無いため変えない。 */
+.dads-notification-banner[data-type="warning"] .dads-button[data-type="outline"] {
+  --button-hover-color: var(--color-primitive-yellow-1100);
+}
+
+/* DADS のアイコンのみのボタンは 44 で、tokens.md の size-target-touch（48）に届かない。 */
+.dads-hamburger-menu-icon-button {
+  padding: calc(2 / 16 * 1rem);
+}
+
+/*
+ * DADS のリンクは原色の青を直接参照しており、キーカラーを変えても追従しない。
+ * ボタンの形をしたリンクは、塗った面の上の文字色を DADS が決めている。リンクの色で上書きすると、面と同じ系統の色になって読めない。
+ */
+:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button):any-link,
+.dads-link:any-link {
+  color: var(--sw-color-link);
+}
+
+:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button):visited,
+.dads-link:visited {
+  color: var(--sw-color-link-visited);
+}
+
+@media (hover: hover) {
+  :where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button):hover,
+  .dads-link:hover {
+    color: var(--sw-color-link-hover);
+  }
+}
+
+:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button):active,
+.dads-link:active {
+  color: var(--sw-color-link-active);
+}
+
+/* フォーカス中は背景が黄になる。ホバーと押下の色は黄の上で 4.5 に届かないため、通常の色に戻す。 */
+.dads-link:focus-visible {
+  color: var(--sw-color-link);
+}

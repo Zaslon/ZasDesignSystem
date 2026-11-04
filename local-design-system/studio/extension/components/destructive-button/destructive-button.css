@@ -1,0 +1,11 @@
+/*
+ * DADS のボタンに警告色の版は無い。.dads-button が公開している --button-* を差し替えて色だけ変える。
+ * DADS 自身もノティフィケーションバナーの中で同じ方法を使っている。
+ */
+.sw-button-destructive {
+  --button-color: var(--sw-color-destructive);
+  --button-hover-color: var(--sw-color-destructive-hover);
+  --button-active-color: var(--sw-color-destructive-active);
+  --button-outline-hover-bg-color: var(--color-primitive-red-200);
+  --button-outline-active-bg-color: var(--color-primitive-red-300);
+}

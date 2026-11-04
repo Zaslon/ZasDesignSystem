@@ -1,0 +1,394 @@
+---
+title: "UIガイドライン：デザイントークン"
+date: 2026-11-04
+---
+
+ローカルデザインシステムの具体値を定める。位置づけと、値を編集するときに下回ってはならない骨格は [README.md](README.md) に記す。
+
+値は px で記す。WPF では DIP、Android では寸法を dp、文字サイズを sp に読み替える。
+
+## 原色
+
+### キーカラー
+
+アイコンの紫 `#561549` を `key-1000` に置き、同じ色相で段階を作る。`key-1000` 以外の段階の明るさは DADS の `purple` の同じ段階に揃えてあるため、コントラストの性質も近い。明るい段階は、派手なピンクに寄らないよう彩度を落としてある。
+
+| トークン | 値 | トークン | 値 |
+|---|---|---|---|
+| `key-50` | `#ffe6f7` | `key-700` | `#823b72` |
+| `key-100` | `#fbdaf1` | `key-800` | `#722d63` |
+| `key-200` | `#eac2de` | `key-900` | `#69235a` |
+| `key-300` | `#d8aacb` | `key-1000` | `#561549` |
+| `key-400` | `#c590b6` | `key-1100` | `#49013c` |
+| `key-500` | `#b074a0` | `key-1200` | `#320029` |
+| `key-600` | `#985387` | | |
+
+### ブランド補助色
+
+| トークン | 値 | 用途 |
+|---|---|---|
+| `brand-crimson` | `#a40321` | アイコン、起動画面などの装飾 |
+| `brand-gold` | `#fcb92c` | アイコン、起動画面などの装飾 |
+
+装飾以外には使わない。`brand-crimson` は `red-1000` とほぼ同じ明るさの赤でエラーと区別できず、`brand-gold` はフォーカス表示の `yellow-300` と紛れる。
+
+### DADS の原色
+
+| トークン | 値 | トークン | 値 |
+|---|---|---|---|
+| `white` | `#ffffff` | `red-100` | `#ffdada` |
+| `black` | `#000000` | `red-300` | `#ff9696` |
+| `gray-50` | `#f2f2f2` | `red-800` | `#ec0000` |
+| `gray-100` | `#e6e6e6` | `red-900` | `#ce0000` |
+| `gray-300` | `#b3b3b3` | `red-1000` | `#a90000` |
+| `gray-400` | `#999999` | `red-1100` | `#850000` |
+| `gray-500` | `#7f7f7f` | `red-1200` | `#620000` |
+| `gray-536` | `#767676` | `yellow-100` | `#fff0b3` |
+| `gray-600` | `#666666` | `yellow-300` | `#ffd43d` |
+| `gray-700` | `#4d4d4d` | `yellow-1000` | `#806300` |
+| `gray-800` | `#333333` | `yellow-1200` | `#604b00` |
+| `gray-900` | `#1a1a1a` | `green-100` | `#c2e5d1` |
+| | | `green-300` | `#71c598` |
+| | | `green-900` | `#115a36` |
+| | | `green-1100` | `#08351f` |
+| | | `cyan-200` | `#99f2ff` |
+| | | `cyan-1100` | `#004c59` |
+| | | `magenta-300` | `#ff8eff` |
+| | | `magenta-900` | `#8b008b` |
+| | | `orange-300` | `#ffa66d` |
+| | | `orange-900` | `#ac3e00` |
+
+## 色の役割
+
+対応規則：[rules.md「配色」](../rules.md#配色)
+
+コントラスト比の基準は [README.md「維持する骨格」](README.md#維持する骨格) に従う。
+
+ホバー系のトークンは、タッチ操作では使われない。ホバー時の色だけに意味を持たせないこと。
+
+### 基本
+
+| トークン | 役割 | ライト | ダーク |
+|---|---|---|---|
+| `color-background` | 画面の背景 | `white` | `black` |
+| `color-surface` | パネル・ダイアログの背景 | `gray-50` | `gray-900` |
+| `color-overlay` | モーダル表示中の背面を覆う色 | `black` 50% | `black` 70% |
+| `color-text` | 本文の文字 | `black` | `white` |
+| `color-text-secondary` | 補足説明の文字 | `gray-600` | `gray-300` |
+| `color-border` | 区切り線・枠線 | `gray-500` | `gray-600` |
+| `color-accent` | 文字・枠に使うアクセント（選択中の文字、スピナー等） | `key-700` | `key-300` |
+| `color-accent-fill` | 塗りに使うアクセント（主ボタン、チェック・ラジオのオン、プログレスバー、固定配置ボタン） | `key-900` | `key-600` |
+| `color-accent-fill-hover` | `color-accent-fill` のホバー時 | `key-1000` | `key-700` |
+| `color-accent-fill-active` | `color-accent-fill` の押下時 | `key-1200` | `key-800` |
+| `color-on-accent-fill` | `color-accent-fill` の上の文字と印 | `white` | `white` |
+| `color-success-fill` | 成功の塗り（白抜きのアイコン等） | `green-800` | `green-800` |
+| `color-warning-fill` | 警告の塗り（白抜きのアイコン等） | `yellow-900` | `yellow-900` |
+| `color-neutral-fill` | グレーの塗り（白抜きのアイコン、状態のラベル等） | `gray-536` | `gray-536` |
+| `color-link` | リンク文字 | `key-700` | `key-300` |
+| `color-link-hover` | リンク文字のホバー時 | `key-600` | `key-200` |
+| `color-link-active` | リンク文字の押下時 | `orange-900` | `orange-300` |
+| `color-link-visited` | 訪問済みのリンク文字 | `magenta-900` | `magenta-300` |
+| `color-error-text` | 入力欄の検証メッセージ等、失敗を示す文字 | `red-900` | `red-300` |
+
+`color-accent` と `color-accent-fill` を分けるのは、ライトの `key-900` が暗く、文字として使うと本文の黒と見分けにくいため。塗りには `key-900`、文字には色相の分かる `key-700` を使う。
+
+`color-link-active` のライトは DADS の `orange-800` ではなく `orange-900` とし、`color-error-text` のライトは DADS の `red-800` ではなく `red-900` とする。DADS の値は `color-surface` との比が 4.5 に届かない。
+
+塗りの上の文字と印は、ライトとダークのどちらも `white` とする。ボタンの文字、チェックの印、白抜きのアイコン、チップ、バッジ、選択中の日付が該当する。
+
+- ダークの `color-accent-fill` の `key-600` は、白で 4.5:1 を確保できる最も明るい段階である。`color-surface` との比は 3.25 で、DADS がキーカラーと背景に求める 4.5:1 には届かない。白で両方を満たす段階は無いため、文字以外の基準である 3:1 を満たす値とする。
+- 意味色の塗りは、ライトと同じ値で両方の基準を満たすため、ダークでも変えない。
+- `color-notification-*` はこの定めの対象外とする。図形に穴を開けて背景を見せるアイコンで、穴の色は置く面で決まる。暗い塗りにすると、ステータスバーの強調の色の上で 3:1 に届かない。
+- 下部アプリ通知の面は反転面であり、塗りとして扱わない（[下部アプリ通知](#下部アプリ通知コード読み込み)）。
+
+### ボタン・入力欄
+
+| トークン | 役割 | ライト | ダーク |
+|---|---|---|---|
+| `color-button` | ボタン背景 | `white` | `black` |
+| `color-button-text` | ボタン文字 | `key-900` | `key-300` |
+| `color-button-border` | ボタン枠 | `key-900` | `key-300` |
+| `color-button-hover` | ボタンのホバー時の背景 | `key-200` | `key-900` |
+| `color-button-active` | ボタンの押下時の背景 | `key-300` | `key-800` |
+| `color-button-text-hover` | ボタンのホバー時の文字と枠 | `key-1000` | `key-200` |
+| `color-button-text-active` | ボタンの押下時の文字と枠 | `key-1200` | `key-100` |
+| `color-input-background` | テキスト入力欄の背景 | `white` | `black` |
+| `color-input-border` | テキスト入力欄の枠 | `gray-536` | `gray-500` |
+| `color-disabled` | 無効要素の背景 | `gray-300` | `gray-700` |
+| `color-on-disabled` | `color-disabled` の上の文字 | `gray-50` | `gray-300` |
+| `color-disabled-text` | 背景を塗らない無効要素の文字 | `gray-300` | `gray-600` |
+| `color-destructive` | 警告ボタン背景 | `red-900` | `red-900` |
+| `color-destructive-hover` | 警告ボタンのホバー時の背景 | `red-1000` | `red-1000` |
+| `color-destructive-active` | 警告ボタンの押下時の背景 | `red-1200` | `red-1100` |
+| `color-on-destructive` | 警告ボタン文字 | `white` | `white` |
+| `color-destructive-outline` | 枠の警告ボタンの文字と枠 | `red-900` | `red-300` |
+| `color-destructive-outline-hover` | 枠の警告ボタンのホバー時の文字と枠 | `red-1000` | `red-200` |
+| `color-destructive-outline-active` | 枠の警告ボタンの押下時の文字と枠 | `red-1200` | `red-100` |
+| `color-destructive-outline-hover-background` | 枠の警告ボタンのホバー時の背景 | `red-200` | `red-1100` |
+| `color-destructive-outline-active-background` | 枠の警告ボタンの押下時の背景 | `red-300` | `red-1000` |
+| `color-destructive-on-red` | 赤背景上の警告ボタン背景 | `yellow-300` | `yellow-300` |
+| `color-on-destructive-on-red` | 赤背景上の警告ボタン文字 | `black` | `black` |
+
+ホバー・押下は DADS に合わせる。DADS にホバー用のトークンは無く、部品ごとの CSS に色相の段階で値が書かれている。ボタンの段階は通常時の値によらず同じで、通常時が `red-800` でも `key-900` でも、ホバーは 1000、押下は 1200 とする。
+
+| 対象 | ホバー | 押下 |
+|---|---|---|
+| 塗りのボタン | 背景を 1000、ラベルに下線 | 背景を 1200、ラベルに下線 |
+| 枠のボタン | 文字と枠を 1000、背景を 200、ラベルに下線 | 文字と枠を 1200、背景を 300、ラベルに下線 |
+| テキストのボタン | 文字を 1000、背景を 50、下線を太く | 文字を 1200、背景を 100 |
+| 入力欄 | 枠を `black`。エラー時は `red-1000` | |
+| アコーディオン、閉じるボタン等 | 背景を `gray-50` | |
+| リンク | 文字を一段明るく、下線を太く | `color-link-active` |
+
+ダークは DADS に定義が無いため、独自に定める。
+
+- 塗りのボタンはライトと同じ白文字とし、ホバーと押下で背景を暗くする。明るくすると文字との比が下がるため。
+- `color-destructive-active` のダークを `red-1200` としないのは、黒の背景との比が 1.52 まで下がり、押している間にボタンの形が見えにくくなるため。
+- 枠のボタンは暗い背景に明るい文字を載せるので、ホバーと押下で文字を明るくする。
+
+トークン名を `warning` としないのは、DADS の警告は黄・橙で、赤はエラーを表すため。rules.md の「警告ボタン」はこのトークンで塗る。
+
+`color-on-disabled`（比 1.87）と `color-disabled-text`（比 2.10）は DADS の値のままとする。
+
+### 選択・検索・ドラッグ
+
+| トークン | 役割 | ライト | ダーク |
+|---|---|---|---|
+| `color-selected-background` | 一覧で選択中の項目の背景 | `key-100` | `key-1000` |
+| `color-search-highlight` | 検索で一致した文字の背景 | `cyan-200` | `cyan-1100` |
+| `color-drop-target` | ドラッグで離した場合に入る場所の着色 | `key-200` | `key-900` |
+
+### スクロールバー・ステータスバー
+
+| トークン | 役割 | ライト | ダーク |
+|---|---|---|---|
+| `color-scrollbar-track` | スクロールバーの溝 | `gray-100` | `gray-800` |
+| `color-scrollbar-thumb` | スクロールバーのつまみ | `gray-536` | `gray-400` |
+| `color-statusbar-background` | ステータスバーの背景 | `gray-50` | `gray-900` |
+| `color-statusbar-text` | ステータスバーの文字 | `black` | `white` |
+| `color-statusbar-highlight` | Semantic が `INF` の通知を強調する色 | `key-100` | `key-1000` |
+| `color-statusbar-success` | Semantic が `SUC` の通知を強調する色 | `green-100` | `green-1100` |
+| `color-statusbar-warning` | Semantic が `WRN` の通知を強調する色 | `yellow-100` | `yellow-1200` |
+| `color-statusbar-error` | Semantic が `ERR` の通知を強調する色 | `red-100` | `red-1100` |
+
+強調の色は、`color-statusbar-text` を載せたまま読める明るさとする。強調している間も通知の文字を読むため。
+
+### ノティフィケーションアイコン
+
+対応規則：[rules.md「色だけで情報を表さない」](../rules.md#色だけで情報を表さない)
+
+| トークン | 役割 | ライト | ダーク |
+|---|---|---|---|
+| `color-notification-info` | `INF` のアイコン | `gray-600` | `gray-300` |
+| `color-notification-success` | `SUC` のアイコン | `green-900` | `green-300` |
+| `color-notification-warning` | `WRN` のアイコン | `yellow-1000` | `yellow-300` |
+| `color-notification-error` | `ERR` のアイコン | `red-900` | `red-300` |
+
+`color-background`、`color-statusbar-background`、ステータスバーの強調の色のいずれの上でも 3:1 以上となる。`color-notification-warning` のライトを DADS の警告の色 `yellow-900` としないのは、`color-statusbar-background` や強調の色の上で文字と同じ 4.5:1 に届かず、より暗い段階の方が余裕があるため。下部アプリ通知の反転面では 3:1 に届かない組み合わせがあるため使わず、`color-inverse-text` とする。
+
+### 上部アプリ通知
+
+対応規則：[rules.md「ステータスバーで現在の状態を示す」](../rules.md#ステータスバーで現在の状態を示す)
+
+専用のトークンは持たない。面は `color-surface`、文字は `color-text`、枠は `color-border`、左端の帯とアイコンは `color-notification-*`、影は `elevation-overlay` とする。
+
+### 下部アプリ通知・コード・読み込み
+
+| トークン | 役割 | ライト | ダーク |
+|---|---|---|---|
+| `color-inverse-background` | 下部アプリ通知の面 | `gray-900` | `gray-50` |
+| `color-inverse-text` | 下部アプリ通知の文字 | `white` | `black` |
+| `color-inverse-action` | 下部アプリ通知の操作ボタンの文字 | `key-300` | `key-700` |
+| `color-code-background` | コードの背景 | `gray-50` | `gray-900` |
+| `color-skeleton-base` | 読み込み中の表示の地 | `gray-100` | `gray-800` |
+| `color-skeleton-shine` | 読み込み中の表示の光 | `gray-50` | `gray-700` |
+
+### 余裕の少ない組み合わせ
+
+次の組み合わせは基準に近い。周辺の値を変えるときは検算し直す。
+
+| 組み合わせ | テーマ | 比 | 基準 |
+|---|---|---|---|
+| `color-destructive` / `color-surface` | ダーク | 3.00 | 3 |
+| `color-border` / `color-surface` | ダーク | 3.03 | 3 |
+| `color-accent-fill` / `color-surface` | ダーク | 3.25 | 3 |
+| `color-success-fill` / `color-surface` | ダーク | 3.25 | 3 |
+| `color-neutral-fill` / `color-surface` | ダーク | 3.83 | 3 |
+| `color-warning-fill` / `color-surface` | ダーク | 3.84 | 3 |
+| `color-on-accent-fill` / `color-warning-fill` | 両方 | 4.54 | 4.5 |
+| `color-on-accent-fill` / `color-neutral-fill` | 両方 | 4.54 | 4.5 |
+| `color-text-secondary` / `color-surface` | ライト | 5.13 | 4.5 |
+| `color-on-accent-fill` / `color-accent-fill` | ダーク | 5.35 | 4.5 |
+| `color-accent-fill-hover` / `color-surface` | ダーク | 2.34 | 3 |
+| `color-accent-fill-active` / `color-surface` | ダーク | 1.88 | 3 |
+| `color-destructive-hover` / `color-surface` | ダーク | 2.23 | 3 |
+| `color-destructive-active` / `color-surface` | ダーク | 1.66 | 3 |
+
+ダークのホバーと押下の背景は `color-surface` との比が基準を下回るが、ポインターを載せている間と押している間だけの表示であり、文字との比は 7.45 以上ある。
+
+## 高コントラストモード
+
+対応規則：[rules.md「高コントラストモード」](../rules.md#高コントラストモード)
+
+地を白、図を黒とする組と、地を黒、図を白とする組を用意する。OS の設定に従う場合は、OS が指定する色を使う。
+
+| 役割 | 値 |
+|---|---|
+| 背景、面、入力欄、ボタン | 地 |
+| 文字、補足説明、枠線、アクセント、リンク、塗り | 図 |
+| 塗りの上の文字 | 地 |
+| 無効要素 | `gray-536` |
+| 背面を覆う色 | 使わない |
+| ホバー | 枠線を太くする |
+| 押下、選択中、検索で一致した文字 | 図と地を反転する |
+| ドラッグで離した場合に入る場所 | 破線の枠で示す |
+| ステータスバーの強調 | 行わない。Interruption が 3 の通知と、Semantic が `ERR` の通知は図と地を反転する |
+| ノティフィケーションアイコン | 図。反転した通知の上では地 |
+
+## フォーカス表示
+
+DADS の表示をそのまま使い、テーマや高コントラストモードで変更しない。
+
+| トークン | 値 |
+|---|---|
+| `color-focus-inner` | `yellow-300`、太さ 2 |
+| `color-focus-outer` | `black`、太さ 4、要素から 2 離す |
+
+黒の背景では外側の黒が溶け、白の背景では内側の黄が溶けるが、どの背景でもどちらかが見える。背景を塗らないボタンは、加えて背景を `yellow-300` にする。
+
+`yellow-300` の面の上の文字とアイコンは、ダークでもライトと同じ色とする。ダークの文字色は明るく、`yellow-300` の上では読めない。
+
+## 文字
+
+### 書体
+
+| トークン | 書体 | 用途 |
+|---|---|---|
+| `font-sans` | Noto Sans JP | 本文、UI |
+| `font-display` | Noto Serif Display、Noto Serif JP | `text-display` のみ |
+| `font-mono` | Noto Sans Mono | コード、固定幅が必要な値 |
+
+Noto Serif Display には日本語の字形が無いため、日本語の文字は Noto Serif JP で表示する。指定の順は Noto Serif Display を先にする。逆にすると、Noto Serif JP が持つラテン文字が優先され、Noto Serif Display が使われない。
+
+### 文字スタイル
+
+| トークン | DADS のスタイル | サイズ | 行高 | 字間 | 太さ | 用途 |
+|---|---|---|---|---|---|---|
+| `text-display` | Dsp-48 | 48 | 1.4 | 0 | 400 | アプリ名、起動画面 |
+| `text-heading-1` | Std-28B | 28 | 1.5 | 1% | 700 | 画面の見出し |
+| `text-heading-2` | Std-20B | 20 | 1.5 | 2% | 700 | 区画の見出し |
+| `text-heading-3` | Std-18B | 18 | 1.6 | 2% | 700 | 小見出し |
+| `text-body` | Std-16N-170 | 16 | 1.7 | 2% | 400 | 文章 |
+| `text-dense` | Dns-16N-130 | 16 | 1.3 | 0 | 400 | 複数行にわたる一覧の項目 |
+| `text-oneline` | Oln-16N-100 | 16 | 1.0 | 2% | 400 | ボタン、ステータスバー、1 行の項目 |
+| `text-mono` | Mono-16N-150 | 16 | 1.5 | 0 | 400 | コード |
+| `text-small` | Dns-14N-130 | 14 | 1.3 | 0 | 400 | 領域が足りない場合に限る |
+
+14 未満は使わない。
+
+### 文字サイズの倍率
+
+対応規則：[rules.md「文字サイズを変更できるようにする」](../rules.md#文字サイズを変更できるようにする)
+
+`ui-scale` は 1.0〜2.0 とする。文字サイズだけでなく、余白、寸法、角丸、`breakpoint-split`、`breakpoint-short` にも掛ける。Android の dp は文字サイズの設定に追従しないため、寸法にも `ui-scale` を明示的に掛ける。
+
+## 余白
+
+基準は 8 とする。関連が強い要素ほど小さい値を使う（[rules.md「関連する要素を近づける」](../rules.md#関連する要素を近づける)）。
+
+| トークン | 値 | 用途 |
+|---|---|---|
+| `space-4` | 4 | 部品の内側（アイコンと文字の間等） |
+| `space-8` | 8 | 項目と説明、関連する要素の間 |
+| `space-16` | 16 | 部品の内側の余白、項目同士の間 |
+| `space-24` | 24 | 項目のまとまり同士の間 |
+| `space-32` | 32 | 区画同士の間 |
+| `space-64` | 64 | 性質の異なる大きな区画の間 |
+
+## 角の丸み
+
+| トークン | 対象 | 値 |
+|---|---|---|
+| `radius-card` | カード・ダイアログ | 12 |
+| `radius-control` | ボタン・入力欄 | 8 |
+| `radius-chip` | チップ・タグ・バッジ | 6 |
+| `radius-circle` | 固定配置ボタン | 高さの 50% |
+
+長丸（横長の要素で高さの半分を丸める形）は使わない。文字数の少ないチップがほぼ真円になり、隣の部品と形が揃わない。`radius-circle` は正方形の固定配置ボタンにのみ使う。
+
+## 奥行き
+
+影やぼかしを使わず、奥行きは面の明暗と枠線で表す。影は画面キャプチャや E-ink 端末で崩れやすく、プラットフォームによっては文字がにじむ。
+
+ただし、他の要素の上に重なり、重なっていることが見えると使いやすくなる要素には、影を許可する。対象は上部アプリ通知、下部アプリ通知、ドロワーに限る。
+
+| トークン | 値 | 用途 |
+|---|---|---|
+| `elevation-overlay` | `0 4 16 3 rgba(0,0,0,0.1)` と `0 1 6 0 rgba(0,0,0,0.3)` の 2 つを重ねる（DADS の `elevation-3`）。ライトとダークで同じ | 上部アプリ通知、下部アプリ通知、ドロワーの影 |
+
+影を付けても枠線は省かない。影は重なりを補う表示であり、面の境界は枠線が担う。ダークは背景が黒で影が見えないため、枠線で示す。高コントラストモードでは影を使わない（[rules.md「高コントラストモード」](../rules.md#高コントラストモード)）。
+
+重なりの順は、奥から `color-background`、`color-surface`、`color-overlay`、ダイアログとする。`color-background` と `color-surface` の明暗差はライトで 1.12、ダークで 1.21 しかない。面の境界には必ず `color-border` を引く。
+
+## 寸法
+
+| トークン | 値 | 用途 |
+|---|---|---|
+| `size-control-lg` | 56 | 画面の主要な操作 |
+| `size-control-md` | 48 | タッチ操作の標準 |
+| `size-control-sm` | 36 | マウス操作の標準 |
+| `size-control-xs` | 28 | 領域が足りない場合に限る |
+| `size-target-touch` | 48 | タッチ操作を想定する要素の最小の操作範囲 |
+| `size-target-pointer` | 28 | マウス操作のみを想定する要素の最小の操作範囲 |
+| `size-icon` | 24 | アイコン |
+| `size-icon-small` | 16 | 文字に添えるアイコン |
+| `size-scrollbar` | 12 | スクロールバーの幅 |
+| `size-border` | 1 | 枠線の太さ |
+| `size-drawer` | 288 | ドロワーの幅。画面の幅がこれより狭い場合は画面の幅に収める |
+
+## ハンバーガーメニューとドロワー
+
+いつも並べておけない操作や移動先の一覧を、ハンバーガーメニューボタンで開くドロワーに収める。どちらも DADS に部品があり、見た目は Local Design Studio で確かめられる。
+
+| 部品 | 定め |
+|---|---|
+| ハンバーガーメニューボタン | 三本線のアイコンを持つ。押すとドロワーを開く。ボタンの色は `color-text`、ホバーの背景は `gray-50`（[ボタンの表](#ボタン入力欄)の「閉じるボタン等」と同じ） |
+| 形 | マウス操作が中心の画面は、アイコンに「メニュー」の文字を添える。タッチ操作の画面は、アイコンのみとし、操作範囲を `size-target-touch` 以上にする。アイコンのみの場合も、読み上げ用の名前は「メニュー」とする |
+| ドロワー | 画面の端から開くモーダルとする。幅は `size-drawer`。コンテンツはずらさず、その上にドロワーを重ねる。背面は `color-overlay` で覆い、ドロワーの外を押すか Esc で閉じる。内側にも「閉じる」ボタンを置く |
+| 開く側 | ハンバーガーメニューボタンを置いた側から開く（左に置けば左、右に置けば右） |
+| ドロワーの面 | 確認ポップアップなどのダイアログと同じ面と枠線（`size-border`）に、影（`elevation-overlay`）を加えて示す |
+
+固定配置ボタンは非表示にせず、背面の幕とドロワーの後ろに置く。ドロワーが開いている間、背面の操作を禁止する（[rules.md「確認ポップアップはモーダルとする」](../rules.md#確認ポップアップはモーダルとする)と同じ）。
+
+## アイコン
+
+新しいアイコンは次の順に探し、最初に見つかったものを使う。用語ごとの割り当ては [glossary.md](../implementation/glossary.md) に定める。ファイルは [icons/](icons/README.md) に置く。
+
+| 順 | 出所 | 使う形 |
+|---|---|---|
+| 1 | DADS の[イラストレーション・アイコン素材](https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons) | 名前が `_line` で終わる SVG |
+| 2 | [DADS コード例](https://design.digital.go.jp/dads/html/)に含まれる SVG | そのままの形。閉じるアイコンとノティフィケーションアイコンは [notification-banner](studio/dads/components/notification-banner/error.html) のものを使う |
+| 3 | [Material Symbols](https://fonts.google.com/icons) | Outlined、Fill 0、Weight 300、Grade 0、Optical size 24。線の太さが DADS の `_line` に近い |
+
+- ISO、IEC の図記号は使わない。アプリへの組み込みに別途の許諾が必要になる場合がある。
+- 色は固定せず、置く場所の文字色のトークン（`color-text`、`color-button-text`、`color-on-disabled` 等）に従わせる。ノティフィケーションアイコンは [`color-notification-*`](#ノティフィケーションアイコン) に従わせる。ライトとダークで同じファイルを使う。
+- ライセンス上の扱いは [README.md「出典とライセンス」](README.md#出典とライセンス) に従う。
+
+## 動き
+
+| トークン | 値 | 用途 |
+|---|---|---|
+| `duration-fast` | 100ms | ホバー・押下の変化 |
+| `duration-normal` | 200ms | 位置の滑らかな変化、下部アプリ通知と上部アプリ通知の出現と消失 |
+| `duration-status-highlight` | 1000ms | ステータスバーの強調が通常の背景色へ戻るまで |
+
+変化の終わりに向かって減速させる。OS の「視覚効果を減らす」設定が有効な場合の扱いは [common.md「ステータスバー」](../implementation/common.md#ステータスバー) に記す。
+
+## 画面の大きさ
+
+| トークン | 値 | 用途 |
+|---|---|---|
+| `breakpoint-split` | 768 | これ以上の幅で一覧と詳細を並べる |
+| `breakpoint-short` | 480 | ステータスバーを下部アプリ通知にする場合、これ未満の高さで切り替える |
+
+対応規則：[rules.md「想定する画面」](../rules.md#想定する画面)

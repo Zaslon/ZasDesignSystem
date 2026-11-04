@@ -1,0 +1,54 @@
+---
+title: "UIガイドライン：実装（Android）"
+date: 2026-11-04
+---
+
+Android 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
+
+## 配色
+
+[tokens.md「色の役割」](../local-design-system/tokens.md#色の役割)を、Material の `colorScheme` に次のとおり割り当てる。
+
+| `colorScheme` | トークン |
+|---|---|
+| `primary` / `onPrimary` | `color-accent-fill` / `color-on-accent-fill` |
+| `error` / `onError` | `color-destructive` / `color-on-destructive` |
+| `errorContainer` / `onErrorContainer` | `color-statusbar-error` / `color-statusbar-text` |
+| `background` / `onBackground` | `color-background` / `color-text` |
+| `surface` / `onSurface` | `color-surface` / `color-text` |
+| `outline` | `color-border` |
+
+## 戻る
+
+対応規則：[rules.md「『戻る』『進む』と『上へ』を区別する」](../rules.md#「戻る」「進む」と「上へ」を区別する)
+
+- 上部バー（アプリバー）左端のボタンは「戻る」とし、OS の戻る操作と同じく直前の画面へ移動する。Android 公式の指針でも、アプリ内では両者は同じ動作とされている。
+- 遷移の中心の画面（ホーム）へ一度で移動させたい場合は、「戻る」の動作を変えず、上部バーにホームボタンを別に置く。
+- 入力内容の破棄を伴う画面では、破棄されるものがある間は「戻る」を「キャンセル」の表示に変える。OS の戻る操作も `BackHandler` で受け、「キャンセル」と同じく確認する（[rules.md「破棄を伴う操作を『戻る』と同じ見た目にしない」](../rules.md#破棄を伴う操作を「戻る」と同じ見た目にしない)）。
+
+## ステータスバー
+
+対応規則：[rules.md「ステータスバーで現在の状態を示す」](../rules.md#ステータスバーで現在の状態を示す)
+
+- 縦に狭い画面のステータスバーは、下部アプリ通知とし、Material の Snackbar で実装する。どの画面でも通知が見えるよう、全画面の `Scaffold` に同じ `SnackbarHostState` を渡す。
+- 表示は [common.md「ステータスバー」](common.md#ステータスバー) の SSIP コードとの対応に従う。Semantic と Interruption は `SnackbarVisuals` を実装したクラスで持たせ、`SnackbarHost` の中で `Snackbar` にアイコンと色を与える。`showSnackbar` の文字列だけでは渡せない。
+- 強調する失敗の通知は、`errorContainer` / `onErrorContainer` で色を変える。成功と警告に対応する `colorScheme` は無いため、`color-statusbar-success` / `-warning` を直接使う。
+- R の表示（処理中等）は、`SnackbarDuration.Indefinite` で出し、解決したら取り下げる。
+- 「元に戻す」等のボタン付きの通知は、標準では押すまで消えず、後の通知が出られなくなる。`SnackbarDuration.Long` を指定して消す。
+- Persistence が A のメッセージは Snackbar で出さない。画面内のバナーか `AlertDialog` で示す。
+- 上部アプリ通知は使わない。Android の標準 API である `Toast` は、下部アプリ通知（Snackbar）との併用になるうえ、ボタンを置けないため使わない。
+- Snackbar の影は Material の標準のままでよい（[tokens.md「奥行き」](../local-design-system/tokens.md#奥行き)が許可している）。
+
+## 固定配置ボタン
+
+対応規則：[rules.md「同時に表示する固定配置ボタンは 1 つだけ、右下に置く」](../rules.md#同時に表示する固定配置ボタンは%201%20つだけ、右下に置く)
+
+- `FloatingActionButton` で実装する。
+- 色は `colorScheme.primary` / `onPrimary` とする。`FloatingActionButton` の既定（`primaryContainer`）は淡く、他のボタンに紛れる。
+- `FloatingActionButton` には `enabled` が無い。無効表示にする間は、色を `color-disabled` / `color-on-disabled` にし、押しても何もせず、`semantics { disabled() }` を付ける。`focusProperties { canFocus = false }` も付ける。付けないと Tab で選択できてしまう。
+
+## チェックボックス
+
+対応規則：[rules.md「操作要素を小さくしない」](../rules.md#操作要素を小さくしない)
+
+- 項目名や説明文を押しても切り替わるよう、行全体に `Modifier.toggleable(role = Role.Checkbox)` を付け、`Checkbox` 自体の `onCheckedChange` は `null` にする。

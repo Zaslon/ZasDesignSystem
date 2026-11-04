@@ -1,0 +1,16 @@
+[
+  { "name": "arrow_left_line", "term": "戻る", "source": "DADS イラストレーション・アイコン素材" },
+  { "name": "arrow_right_line", "term": "進む", "source": "DADS イラストレーション・アイコン素材" },
+  { "name": "house_line", "term": "ホーム", "source": "DADS イラストレーション・アイコン素材" },
+  { "name": "close", "term": "キャンセル", "source": "DADS コード例" },
+  { "name": "info", "term": "情報（ノティフィケーションアイコン）", "source": "DADS コード例" },
+  { "name": "success", "term": "成功（ノティフィケーションアイコン）", "source": "DADS コード例" },
+  { "name": "warning", "term": "警告（ノティフィケーションアイコン）", "source": "DADS コード例" },
+  { "name": "error", "term": "エラー（ノティフィケーションアイコン）", "source": "DADS コード例" },
+  { "name": "arrow_back", "term": "戻る（軸のある矢印を採用する場合）", "source": "Material Symbols" },
+  { "name": "arrow_forward", "term": "進む（軸のある矢印を採用する場合）", "source": "Material Symbols" },
+  { "name": "subdirectory_arrow_right_rotated", "term": "上へ", "source": "Material Symbols" },
+  { "name": "undo", "term": "元に戻す", "source": "Material Symbols" },
+  { "name": "redo", "term": "やり直し", "source": "Material Symbols" },
+  { "name": "save", "term": "保存", "source": "Material Symbols" }
+]

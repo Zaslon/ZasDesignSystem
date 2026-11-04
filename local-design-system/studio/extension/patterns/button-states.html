@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通常・ホバー・押下・フォーカス・無効｜ボタンの状態比較</title>
+<link rel="stylesheet" href="../../dads/global.css">
+<link rel="stylesheet" href="../../dads/components/button/button.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../adjustments.css">
+</head>
+<body>
+
+<div style="display: grid; grid-template-columns: auto repeat(5, max-content); gap: 12px; align-items: center; overflow-x: auto; padding: 8px;">
+  <span></span><strong>通常</strong><strong>ホバー</strong><strong>押下</strong><strong>フォーカス</strong><strong>無効</strong>
+
+  <strong style="white-space: nowrap;">塗り</strong>
+  <button class="dads-button" type="button" data-size="sm" data-type="solid-fill" tabindex="-1">ボタン</button>
+  <button class="dads-button is-hover" type="button" data-size="sm" data-type="solid-fill" tabindex="-1">ボタン</button>
+  <button class="dads-button is-active" type="button" data-size="sm" data-type="solid-fill" tabindex="-1">ボタン</button>
+  <button class="dads-button is-focus" type="button" data-size="sm" data-type="solid-fill" tabindex="-1">ボタン</button>
+  <button class="dads-button" type="button" data-size="sm" data-type="solid-fill" disabled>ボタン</button>
+
+  <strong style="white-space: nowrap;">枠</strong>
+  <button class="dads-button" type="button" data-size="sm" data-type="outline" tabindex="-1">ボタン</button>
+  <button class="dads-button is-hover" type="button" data-size="sm" data-type="outline" tabindex="-1">ボタン</button>
+  <button class="dads-button is-active" type="button" data-size="sm" data-type="outline" tabindex="-1">ボタン</button>
+  <button class="dads-button is-focus" type="button" data-size="sm" data-type="outline" tabindex="-1">ボタン</button>
+  <button class="dads-button" type="button" data-size="sm" data-type="outline" disabled>ボタン</button>
+
+  <strong style="white-space: nowrap;">テキスト</strong>
+  <button class="dads-button" type="button" data-size="sm" data-type="text" tabindex="-1">ボタン</button>
+  <button class="dads-button is-hover" type="button" data-size="sm" data-type="text" tabindex="-1">ボタン</button>
+  <button class="dads-button is-active" type="button" data-size="sm" data-type="text" tabindex="-1">ボタン</button>
+  <button class="dads-button is-focus" type="button" data-size="sm" data-type="text" tabindex="-1">ボタン</button>
+  <button class="dads-button" type="button" data-size="sm" data-type="text" disabled>ボタン</button>
+</div>
+
+</body>
+</html>
