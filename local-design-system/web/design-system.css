@@ -7467,15 +7467,16 @@ html {
 }
 
 /*
- * 選択肢リストは背景が未指定でブラウザ既定の Canvas になり、color-scheme 次第で黒くなる。
- * base-select では表示文字が UA の内部要素に入るため text-overflow が効かず、overflow: hidden は padding まで描くので長い選択肢が矢印に重なる。内容領域で切る。DADS 側で直ったら外す。
+ * DADS は幅 160px 固定で、長い選択肢が矢印に重なる。base-select では表示文字が UA の内部要素に入るため text-overflow も効かない。
+ * 全文を出すため幅を内容に合わせる。base-select では最長ではなく選択中の選択肢の幅になり、選ぶたびに幅が変わる。DADS 側で直ったら外す。
  */
-@supports (appearance: base-select) {
-  .dads-search-box__select > select {
-    overflow: clip;
-    overflow-clip-margin: content-box;
-  }
+.dads-search-box__select > select {
+  width: auto;
+  min-width: calc(160 / 16 * 1rem);
+}
 
+/* 選択肢リストは背景が未指定でブラウザ既定の Canvas になり、color-scheme 次第で黒くなる。 */
+@supports (appearance: base-select) {
   .dads-search-box__select > select::picker(select) {
     background-color: var(--color-neutral-white);
   }
