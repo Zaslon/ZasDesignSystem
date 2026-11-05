@@ -7466,8 +7466,16 @@ html {
   color: var(--sw-color-link);
 }
 
-/* 選択肢リストは背景が未指定でブラウザ既定の Canvas になり、color-scheme 次第で黒くなる。 */
+/*
+ * 選択肢リストは背景が未指定でブラウザ既定の Canvas になり、color-scheme 次第で黒くなる。
+ * base-select では表示文字が UA の内部要素に入るため text-overflow が効かず、overflow: hidden は padding まで描くので長い選択肢が矢印に重なる。内容領域で切る。DADS 側で直ったら外す。
+ */
 @supports (appearance: base-select) {
+  .dads-search-box__select > select {
+    overflow: clip;
+    overflow-clip-margin: content-box;
+  }
+
   .dads-search-box__select > select::picker(select) {
     background-color: var(--color-neutral-white);
   }
