@@ -55,6 +55,9 @@ const NUM_GROUPS = [
   ['文字サイズの倍率', '調整層で DADS の部品にも適用します。rem で作られた余白と寸法も比例します。', [
     ['--sw-ui-scale', 'ui-scale', 1, 2, 0.05, '倍']
   ]],
+  ['ダークの背景の階調', '段階 0（黒）と段階 3（gray-800）は固定し、段階 1・2 の明るさ（L*）を 段階 3 の L* ×（段階 ÷ 3）^γ で決めます。', [
+    ['--sw-bg-dark-gamma', 'γ', 0.5, 1.5, 0.05, '']
+  ]],
   ['角丸', '調整層で DADS の部品にも適用します。', [
     ['--sw-radius-control', 'ボタン・入力欄', 0, 32, 1, 'px'],
     ['--sw-radius-chip', 'チップ', 0, 32, 1, 'px'],
@@ -88,6 +91,12 @@ const rgbToHex = a => '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v)))
 const lum = h => hexToRgb(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
   .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
 const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const lstar = y => y > 216 / 24389 ? 116 * Math.cbrt(y) - 16 : y * 24389 / 27;
+function grayFromLstar(l) {
+  const y = l > 8 ? ((l + 16) / 116) ** 3 : l * 27 / 24389;
+  const c = y <= 0.0031308 ? 12.92 * y : 1.055 * y ** (1 / 2.4) - 0.055;
+  return rgbToHex([c * 255, c * 255, c * 255]);
+}
 
 function rgbToHsl([r, g, b]) {
   r /= 255; g /= 255; b /= 255;
@@ -152,7 +161,7 @@ const makeDads = () => ({
     '--sw-color-code-background': dadsHex('--color-neutral-solid-gray-50'),
     '--sw-color-skeleton-base': dadsHex('--color-neutral-solid-gray-100'),
     '--sw-color-skeleton-shine': dadsHex('--color-neutral-solid-gray-50'),
-    '--sw-ui-scale': 1, '--sw-radius-control': 8, '--sw-radius-chip': 8, '--sw-radius-card': 12
+    '--sw-ui-scale': 1, '--sw-bg-dark-gamma': 0.8, '--sw-radius-control': 8, '--sw-radius-chip': 8, '--sw-radius-card': 12
   }
 });
 
@@ -206,24 +215,31 @@ const mirrorStep = s => STEPS[STEPS.length - 1 - STEPS.indexOf(s)];
 /* 黄はフォーカス表示（yellow-300）が全部品で使うため入れ替えない。青はキーカラーに連動する。 */
 const DARK_FAMILIES = ['green', 'red', 'orange', 'cyan', 'magenta', 'purple', 'lime', 'light-blue'];
 
+/* tokens.md「背景の階調」。段階 0 と 3 は固定し、間を L* のべき乗で埋める。 */
+function bgDarkScale(t) {
+  const top = dadsHex('--color-neutral-solid-gray-800'), g = t.tokens['--sw-bg-dark-gamma'];
+  return ['#000000', ...[1, 2].map(n => grayFromLstar(lstar(lum(top)) * (n / 3) ** g)), top];
+}
+
 function darkValues(t) {
   const K = n => t.tokens[`--color-key-${n}`];
   const G = s => dadsHex(`--color-neutral-solid-gray-${s}`);
   const P = (family, s) => dadsHex(`--color-primitive-${family}-${s}`);
+  const bg = bgDarkScale(t);
   return {
-    background: '#000000', text: '#FFFFFF',
-    surface: G(900), surface2: '#262626', surface3: G(800), overlay: DADS['--color-neutral-opacity-gray-700'],
+    background: bg[0], text: '#FFFFFF',
+    surface: bg[1], surface2: bg[2], surface3: bg[3], overlay: DADS['--color-neutral-opacity-gray-700'],
     link: K(300), linkHover: K(200), linkActive: P('orange', 300), linkVisited: P('magenta', 300),
     accentFill: K(600), accentFillHover: K(700), accentFillActive: K(800), onFill: '#FFFFFF', onDisabled: G(300),
     successFill: P('green', 800), warningFill: P('yellow', 900), neutralFill: G(536),
     destructive: P('red', 900), destructiveHover: P('red', 1000), destructiveActive: P('red', 1100),
     destructiveOutline: P('red', 300), destructiveOutlineHover: P('red', 200), destructiveOutlineActive: P('red', 100),
     destructiveOutlineHoverBackground: P('red', 1100), destructiveOutlineActiveBackground: P('red', 1000),
-    statusbarBackground: G(900), statusbarText: '#FFFFFF',
+    statusbarBackground: bg[1], statusbarText: '#FFFFFF',
     statusbarHighlight: K(1000), statusbarSuccess: P('green', 1100), statusbarWarning: P('yellow', 1200), statusbarError: P('red', 1100),
     notificationInfo: G(300), notificationSuccess: P('green', 300), notificationWarning: P('yellow', 300), notificationError: P('red', 300),
     inverseBackground: G(50), inverseText: '#000000', inverseAction: K(700),
-    searchHighlight: P('cyan', 1100), codeBackground: G(900), skeletonBase: G(800), skeletonShine: G(700),
+    searchHighlight: P('cyan', 1100), codeBackground: bg[1], skeletonBase: G(800), skeletonShine: G(700),
     errorText: P('red', 300), errorHover: P('red', 200), successText: P('green', 300),
     warningYellow: P('yellow', 300), warningOrange: P('orange', 300)
   };
@@ -245,15 +261,15 @@ function darkCss(t) {
     `  --color-semantic-warning-yellow-2: ${d.warningYellow};`, `  --color-semantic-warning-orange-2: ${d.warningOrange};`,
     `  --sw-color-link: ${d.link};`, `  --sw-color-link-hover: ${d.linkHover};`, `  --sw-color-link-active: ${d.linkActive};`, `  --sw-color-link-visited: ${d.linkVisited};`,
     `  --sw-color-destructive: ${d.destructive};`, `  --sw-color-destructive-hover: ${d.destructiveHover};`, `  --sw-color-destructive-active: ${d.destructiveActive};`,
-    `  --sw-color-statusbar-background: ${d.statusbarBackground};`, `  --sw-color-statusbar-text: ${d.statusbarText};`,
+    '  --sw-color-statusbar-background: var(--sw-bg-dark-1);', `  --sw-color-statusbar-text: ${d.statusbarText};`,
     `  --sw-color-statusbar-highlight: ${d.statusbarHighlight};`, `  --sw-color-statusbar-success: ${d.statusbarSuccess};`,
     `  --sw-color-statusbar-warning: ${d.statusbarWarning};`, `  --sw-color-statusbar-error: ${d.statusbarError};`,
     `  --sw-color-notification-info: ${d.notificationInfo};`, `  --sw-color-notification-success: ${d.notificationSuccess};`,
     `  --sw-color-notification-warning: ${d.notificationWarning};`, `  --sw-color-notification-error: ${d.notificationError};`,
     `  --sw-color-inverse-background: ${d.inverseBackground};`, `  --sw-color-inverse-text: ${d.inverseText};`, `  --sw-color-inverse-action: ${d.inverseAction};`,
-    `  --sw-color-surface: ${d.surface};`, `  --sw-color-surface-2: ${d.surface2};`, `  --sw-color-surface-3: ${d.surface3};`,
+    '  --sw-color-surface: var(--sw-bg-dark-1);', '  --sw-color-surface-2: var(--sw-bg-dark-2);', '  --sw-color-surface-3: var(--sw-bg-dark-3);',
     `  --sw-color-overlay: ${d.overlay};`,
-    `  --sw-color-search-highlight: ${d.searchHighlight};`, `  --sw-color-code-background: ${d.codeBackground};`,
+    `  --sw-color-search-highlight: ${d.searchHighlight};`, '  --sw-color-code-background: var(--sw-bg-dark-1);',
     `  --sw-color-skeleton-base: ${d.skeletonBase};`, `  --sw-color-skeleton-shine: ${d.skeletonShine};`
   );
   const swappedNames = lines.map(line => line.match(/--[a-z0-9-]+/)?.[0]).filter(Boolean);
@@ -397,7 +413,7 @@ const darkStyleText = t => `@layer theme { ${darkCss(t)} }`;
 
 /* ---- CSS の生成 ---- */
 const tokenValue = (name, value) => {
-  if (name === '--sw-ui-scale') return String(value);
+  if (name === '--sw-ui-scale' || name === '--sw-bg-dark-gamma') return String(value);
   return typeof value === 'number' ? `calc(${value} / 16 * 1rem)` : value;
 };
 
@@ -410,6 +426,7 @@ function themeBlocks(t) {
   if (t.elevation === 'none') for (let i = 1; i <= 8; i++) dads.push(`  --elevation-${i}: none;`);
   const ext = [...EXT_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0]), ...NUM_SPECS.map(s => s[0])]
     .map(name => `  ${name}: ${tokenValue(name, t.tokens[name])};`);
+  bgDarkScale(t).forEach((hex, n) => ext.push(`  --sw-bg-dark-${n}: ${hex};`));
   return { dads, ext };
 }
 function themeCss(t) {
@@ -577,7 +594,7 @@ function darkContrastRows(t) {
     const r = contrast(fg, bg), min = kind === 'text' ? 4.5 : 3;
     rows.push({ origin, g, s, fg, bg, kind, ratio: r, min, pass: r >= min });
   };
-  const S = dadsHex('--color-neutral-solid-gray-900'), Y = P('yellow', 300);
+  const S = d.surface, Y = P('yellow', 300);
   add('塗りボタン', '通常', d.onFill, d.accentFill, 'text');
   add('塗りボタン', 'ホバー', d.onFill, d.accentFillHover, 'text');
   add('塗りボタン', '押下', d.onFill, d.accentFillActive, 'text');
@@ -608,7 +625,7 @@ function darkContrastRows(t) {
   add('警告ボタン', 'ホバー', T, d.destructiveHover, 'text', 'extension');
   add('警告ボタン', '押下', T, d.destructiveActive, 'text', 'extension');
   add('警告ボタン', '面 × 黒', d.destructive, B, 'non-text', 'extension');
-  add('警告ボタン', '面 × 面の色', d.destructive, dadsHex('--color-neutral-solid-gray-900'), 'non-text', 'extension');
+  add('警告ボタン', '面 × 面の色', d.destructive, S, 'non-text', 'extension');
   add('警告ボタン（枠）', '通常', d.destructiveOutline, B, 'text', 'extension');
   add('警告ボタン（枠）', 'ホバー', d.destructiveOutlineHover, d.destructiveOutlineHoverBackground, 'text', 'extension');
   add('警告ボタン（枠）', '押下', d.destructiveOutlineActive, d.destructiveOutlineActiveBackground, 'text', 'extension');
