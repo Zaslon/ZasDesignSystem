@@ -115,6 +115,22 @@ html {
   color: var(--sw-color-link);
 }
 
+/*
+ * DADS は幅 160px 固定で、長い選択肢が矢印に重なる。base-select では表示文字が UA の内部要素に入るため text-overflow も効かない。
+ * 全文を出すため幅を内容に合わせる。base-select では最長ではなく選択中の選択肢の幅になり、選ぶたびに幅が変わる。DADS 側で直ったら外す。
+ */
+.dads-search-box__select > select {
+  width: auto;
+  min-width: calc(160 / 16 * 1rem);
+}
+
+/* 従来の select の幅は Firefox が字間を含めずに計算するため、DADS の 0.02em の分だけ足りず末尾が省略される。 */
+@supports not (appearance: base-select) {
+  .dads-search-box__select > select {
+    letter-spacing: 0;
+  }
+}
+
 /* 選択肢リストは背景が未指定でブラウザ既定の Canvas になり、color-scheme 次第で黒くなる。 */
 @supports (appearance: base-select) {
   .dads-search-box__select > select::picker(select) {
