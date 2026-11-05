@@ -124,6 +124,13 @@ html {
   min-width: calc(160 / 16 * 1rem);
 }
 
+/* 従来の select の幅は Firefox が字間を含めずに計算するため、DADS の 0.02em の分だけ足りず末尾が省略される。 */
+@supports not (appearance: base-select) {
+  .dads-search-box__select > select {
+    letter-spacing: 0;
+  }
+}
+
 /* 選択肢リストは背景が未指定でブラウザ既定の Canvas になり、color-scheme 次第で黒くなる。 */
 @supports (appearance: base-select) {
   .dads-search-box__select > select::picker(select) {
