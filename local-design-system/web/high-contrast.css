@@ -1,0 +1,135 @@
+/*
+ * 高コントラストモード（地を白、図を黒とする組）。design-system.css より後に読み込み、
+ * html に data-theme="light" と data-contrast="high" を付けたときだけ効く。
+ * レイヤーに入れないのは、design-system.css のどのレイヤーの値よりも優先させるため。
+ *
+ * DADS の部品は原色を直接参照するため、原色の側を白と黒に寄せる。
+ * - 明るい段階（50〜300）は地、それより暗い段階は図にする。ホバーや選択の淡い背景は地に溶け、文字は黒のまま読める。
+ * - gray-300 は DADS が無効の背景に使うため、無効要素の色（gray-536）にする。枠に使われることは無い。
+ * - yellow-300 はフォーカス表示に使うため変えない。
+ */
+:root[data-theme="light"][data-contrast="high"] {
+  --color-neutral-white: #ffffff;
+  --color-neutral-black: #000000;
+  --color-neutral-solid-gray-50: #ffffff;
+  --color-neutral-solid-gray-100: #ffffff;
+  --color-neutral-solid-gray-200: #ffffff;
+  --color-neutral-solid-gray-300: #767676;
+  --color-neutral-solid-gray-400: #000000;
+  --color-neutral-solid-gray-420: #000000;
+  --color-neutral-solid-gray-500: #000000;
+  --color-neutral-solid-gray-536: #767676;
+  --color-neutral-solid-gray-600: #000000;
+  --color-neutral-solid-gray-700: #000000;
+  --color-neutral-solid-gray-800: #000000;
+  --color-neutral-solid-gray-900: #000000;
+
+  --color-key-50: #ffffff;
+  --color-key-100: #ffffff;
+  --color-key-200: #ffffff;
+  --color-key-300: #ffffff;
+  --color-key-400: #000000;
+  --color-key-500: #000000;
+  --color-key-600: #000000;
+  --color-key-700: #000000;
+  --color-key-800: #000000;
+  --color-key-900: #000000;
+  --color-key-1000: #000000;
+  --color-key-1100: #000000;
+  --color-key-1200: #000000;
+
+  --color-primitive-red-200: #ffffff;
+  --color-primitive-red-300: #ffffff;
+  --color-primitive-red-800: #000000;
+  --color-primitive-red-900: #000000;
+  --color-primitive-red-1000: #000000;
+  --color-primitive-red-1100: #000000;
+  --color-primitive-red-1200: #000000;
+  --color-primitive-green-800: #000000;
+  --color-primitive-green-900: #000000;
+  --color-primitive-orange-800: #000000;
+  --color-primitive-orange-900: #000000;
+  --color-primitive-magenta-900: #000000;
+  --color-semantic-error-1: #000000;
+  --color-semantic-error-2: #000000;
+  --color-semantic-success-1: #000000;
+  --color-semantic-success-2: #000000;
+  --color-semantic-warning-yellow-1: #000000;
+  --color-semantic-warning-yellow-2: #000000;
+  --color-semantic-warning-orange-1: #000000;
+  --color-semantic-warning-orange-2: #000000;
+
+  --sw-bg-light-0: #ffffff;
+  --sw-bg-light-1: #ffffff;
+  --sw-bg-light-2: #ffffff;
+  --sw-bg-light-3: #ffffff;
+  --sw-color-background: #ffffff;
+  --sw-color-surface: #ffffff;
+  --sw-color-surface-2: #ffffff;
+  --sw-color-surface-3: #ffffff;
+  --sw-color-overlay: transparent;
+  --sw-color-text: #000000;
+  --sw-color-text-secondary: #000000;
+  --sw-color-border: #000000;
+  --sw-color-accent: #000000;
+  --sw-color-accent-fill: #000000;
+  --sw-color-on-accent-fill: #ffffff;
+  --sw-color-selected-background: #000000;
+  --sw-color-input-border: #000000;
+  --sw-color-disabled-text: #767676;
+  --sw-color-error-text: #000000;
+  --sw-color-scrollbar-track: #ffffff;
+  --sw-color-scrollbar-thumb: #000000;
+  --sw-color-link: #000000;
+  --sw-color-link-hover: #000000;
+  --sw-color-link-active: #000000;
+  --sw-color-link-visited: #000000;
+  --sw-color-destructive: #000000;
+  --sw-color-destructive-hover: #000000;
+  --sw-color-destructive-active: #000000;
+  --sw-color-statusbar-background: #ffffff;
+  --sw-color-statusbar-text: #000000;
+  --sw-color-statusbar-highlight: #ffffff;
+  --sw-color-statusbar-success: #ffffff;
+  --sw-color-statusbar-warning: #ffffff;
+  --sw-color-statusbar-error: #ffffff;
+  --sw-color-notification-info: #000000;
+  --sw-color-notification-success: #000000;
+  --sw-color-notification-warning: #000000;
+  --sw-color-notification-error: #000000;
+  --sw-color-inverse-background: #000000;
+  --sw-color-inverse-text: #ffffff;
+  --sw-color-inverse-action: #ffffff;
+  --sw-color-search-highlight: #000000;
+  --sw-color-skeleton-base: #ffffff;
+  --sw-color-skeleton-shine: #ffffff;
+  --sw-elevation-overlay: none;
+  --elevation-1: none;
+  --elevation-2: none;
+  --elevation-3: none;
+}
+
+/* 影と半透明を使わないため、動きも止める。電子ペーパーでは動きが残像になる。 */
+:root[data-contrast="high"] *,
+:root[data-contrast="high"] *::before,
+:root[data-contrast="high"] *::after,
+:root[data-contrast="high"] ::backdrop {
+  transition: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ホバーは淡い背景が地に溶けるため、枠線を太くして示す。 */
+@media (hover: hover) {
+  :root[data-contrast="high"] .dads-button:hover:not(:focus-visible) {
+    outline: calc(2 / 16 * 1rem) solid #000000;
+    outline-offset: calc(-4 / 16 * 1rem);
+  }
+}
+
+/* 一致した文字は図と地を反転する。 */
+:root[data-contrast="high"] mark {
+  background-color: #000000;
+  color: #ffffff;
+}

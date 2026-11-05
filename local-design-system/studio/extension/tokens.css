@@ -49,6 +49,21 @@
   --sw-color-surface-3: var(--sw-bg-light-3);
   --sw-color-overlay: var(--color-neutral-opacity-gray-500);
 
+  /* 基本の役割。アプリの CSS は原色ではなくこれらを参照する。ダークの値はツールの darkCss が定める。 */
+  --sw-color-background: var(--sw-bg-light-0);
+  --sw-color-text: var(--color-neutral-black);
+  --sw-color-text-secondary: var(--color-neutral-solid-gray-600);
+  --sw-color-border: var(--color-neutral-solid-gray-500);
+  --sw-color-accent: var(--color-key-700);
+  --sw-color-accent-fill: var(--color-key-900);
+  --sw-color-on-accent-fill: var(--color-neutral-white);
+  --sw-color-selected-background: var(--color-key-100);
+  --sw-color-input-border: var(--color-neutral-solid-gray-536);
+  --sw-color-disabled-text: var(--color-neutral-solid-gray-300);
+  --sw-color-error-text: var(--color-primitive-red-900);
+  --sw-color-scrollbar-track: var(--color-neutral-solid-gray-100);
+  --sw-color-scrollbar-thumb: var(--color-neutral-solid-gray-536);
+
   --sw-color-search-highlight: var(--color-primitive-cyan-200);
   --sw-color-code-background: var(--color-neutral-solid-gray-50);
   --sw-color-skeleton-base: var(--color-neutral-solid-gray-100);

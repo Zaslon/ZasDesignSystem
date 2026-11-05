@@ -234,6 +234,8 @@ function darkValues(t) {
   const bg = bgDarkScale(t);
   return {
     background: bg[0], text: '#FFFFFF',
+    textSecondary: G(300), border: G(600), selectedBackground: K(1000), inputBorder: G(500), disabledText: G(600),
+    scrollbarTrack: G(800), scrollbarThumb: G(400),
     surface: bg[1], surface2: bg[2], surface3: bg[3], overlay: DADS['--color-neutral-opacity-gray-700'],
     link: K(300), linkHover: K(200), linkActive: P('orange', 300), linkVisited: P('magenta', 300),
     accentFill: K(600), accentFillHover: K(700), accentFillActive: K(800), onFill: '#FFFFFF', onDisabled: G(300),
@@ -275,6 +277,12 @@ function darkCss(t) {
     `  --sw-color-inverse-background: ${d.inverseBackground};`, `  --sw-color-inverse-text: ${d.inverseText};`, `  --sw-color-inverse-action: ${d.inverseAction};`,
     '  --sw-color-surface: var(--sw-bg-dark-1);', '  --sw-color-surface-2: var(--sw-bg-dark-2);', '  --sw-color-surface-3: var(--sw-bg-dark-3);',
     `  --sw-color-overlay: ${d.overlay};`,
+    `  --sw-color-background: ${d.background};`, `  --sw-color-text: ${d.text};`,
+    `  --sw-color-text-secondary: ${d.textSecondary};`, `  --sw-color-border: ${d.border};`,
+    `  --sw-color-accent: ${d.link};`, `  --sw-color-accent-fill: ${d.accentFill};`, `  --sw-color-on-accent-fill: ${d.onFill};`,
+    `  --sw-color-selected-background: ${d.selectedBackground};`, `  --sw-color-input-border: ${d.inputBorder};`,
+    `  --sw-color-disabled-text: ${d.disabledText};`, `  --sw-color-error-text: ${d.errorText};`,
+    `  --sw-color-scrollbar-track: ${d.scrollbarTrack};`, `  --sw-color-scrollbar-thumb: ${d.scrollbarThumb};`,
     `  --sw-color-search-highlight: ${d.searchHighlight};`, '  --sw-color-code-background: var(--sw-bg-dark-1);',
     `  --sw-color-skeleton-base: ${d.skeletonBase};`, `  --sw-color-skeleton-shine: ${d.skeletonShine};`
   );
@@ -947,6 +955,46 @@ function exportBundleText() {
     `/* ---- テーマ ---- */\n${themeStyleText(state)}`].filter(Boolean).join('\n\n') + '\n';
 }
 
+/* セレクタの一覧を、括弧の中のカンマで切らずに分ける。 */
+function splitSelectors(text) {
+  const out = []; let depth = 0, start = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '(' || c === '[') depth++;
+    else if (c === ')' || c === ']') depth--;
+    else if (c === ',' && depth === 0) { out.push(text.slice(start, i)); start = i + 1; }
+  }
+  out.push(text.slice(start));
+  return out.map(s => s.trim()).filter(Boolean);
+}
+
+/* ダークの規則を、ルートに条件を付けた形へ書き換える。:root はそのまま条件付きのルートにし、他のセレクタはその子孫に限る。 */
+function scopeToRoot(css, root) {
+  return css.replace(/(^|[{};])(\s*)([^{}@;]+?)\s*\{/g, (all, before, space, selectors) => {
+    const scoped = splitSelectors(selectors).map(s => (s.startsWith(':root') ? root + s.slice(':root'.length) : `${root} ${s}`));
+    return `${before}${space}${scoped.join(',\n')} {`;
+  });
+}
+
+/* Web アプリ用。CSS 一式に、OS の設定に従うダークを加える。
+ * html の data-theme="light" でダークを止め、data-theme="dark" で OS の設定によらずダークにできる（高コントラストモードで白黒に固定する場合等）。 */
+function exportWebText() {
+  const css = darkCss(state).replace(/\/\*[\s\S]*?\*\//g, '');
+  const followOs = scopeToRoot(css, ':root:not([data-theme="light"])');
+  const forced = scopeToRoot(css, ':root[data-theme="dark"]');
+  return `${exportBundleText()}
+/* ---- ダーク ---- */
+@media (prefers-color-scheme: dark) {
+@layer theme {
+${followOs}
+}
+}
+@layer theme {
+${forced}
+}
+`;
+}
+
 function exportMarkdown() {
   const rows = contrastRows(state);
   const tokenRow = name => `| \`${name}\` | ${TOKENS_MD[name] ? `\`${TOKENS_MD[name]}\`` : '（tokens.md に未定義）'} | \`${state.tokens[name]}\` |`;
@@ -992,6 +1040,7 @@ const EXPORTS = {
   json: { text: () => JSON.stringify(exportObject(), null, 2), file: 'design-system.json', type: 'application/json', hint: '読込で元に戻せます。' },
   theme: { text: exportThemeText, file: 'theme.css', type: 'text/css', hint: 'DADS のコードに触れず、トークンの値だけを差し替える CSS です。' },
   extension: { text: exportExtensionText, file: 'extension.css', type: 'text/css', hint: '独自拡張のトークン、DADS への調整、独自の部品の CSS です。JavaScript と HTML は studio/extension/ を参照してください。' },
+  web: { text: exportWebText, file: 'design-system.css', type: 'text/css', hint: 'CSS 一式にダークを加えた、Web アプリで読み込む CSS です。DADS のライセンス文を含みます。使い方は implementation/web.md に記します。' },
   bundle: { text: exportBundleText, file: 'design-system.css', type: 'text/css', hint: 'DADS、調整、独自拡張、テーマを順序付きのカスケードレイヤーにまとめた CSS です。DADS のライセンス文を含みます。' },
   md: { text: exportMarkdown, file: 'design-system.md', type: 'text/markdown', hint: 'tokens.md へ転記するときの対応表です。' }
 };
