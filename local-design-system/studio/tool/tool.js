@@ -170,15 +170,20 @@ const LOCAL_KEY = {
   50: '#FFE6F7', 100: '#FBDAF1', 200: '#EAC2DE', 300: '#D8AACB', 400: '#C590B6', 500: '#B074A0', 600: '#985387',
   700: '#823B72', 800: '#722D63', 900: '#69235A', 1000: '#561549', 1100: '#49013C', 1200: '#320029'
 };
-const makeLocal = () => {
+/* tokens.md「キーカラーの例：青紫」の値。tokens.md を変えたらここも更新する。 */
+const LOCAL_KEY_BLUE_VIOLET = {
+  50: '#EBEBFC', 100: '#E0E1FF', 200: '#C9C9FF', 300: '#B3B0FF', 400: '#9C93FF', 500: '#8474F8', 600: '#6A56D7',
+  700: '#573DBE', 800: '#4A2DAD', 900: '#4321A3', 1000: '#380C91', 1100: '#29056F', 1200: '#1A024E'
+};
+const makeLocal = (key = LOCAL_KEY) => {
   const t = makeDads();
   t.name = 'ローカルデザインシステム'; t.adjust = true; t.elevation = 'none';
-  for (const n of KEY_STEPS) t.tokens[`--color-key-${n}`] = LOCAL_KEY[n];
+  for (const n of KEY_STEPS) t.tokens[`--color-key-${n}`] = key[n];
   Object.assign(t.tokens, {
     /* DADS の error-2 は error-1 より暗い赤として、ホバーの背景やドロップエリア内の文字に使われる。error-1 を暗くしたら同じだけずらして明暗の関係を保つ。 */
     '--color-semantic-error-1': dadsHex('--color-primitive-red-900'), '--color-semantic-error-2': dadsHex('--color-primitive-red-1000'),
-    '--sw-color-link': LOCAL_KEY[700], '--sw-color-link-hover': LOCAL_KEY[600], '--sw-color-link-active': dadsHex('--color-primitive-orange-900'),
-    '--sw-color-statusbar-highlight': LOCAL_KEY[100], '--sw-color-inverse-action': LOCAL_KEY[300],
+    '--sw-color-link': key[700], '--sw-color-link-hover': key[600], '--sw-color-link-active': dadsHex('--color-primitive-orange-900'),
+    '--sw-color-statusbar-highlight': key[100], '--sw-color-inverse-action': key[300],
     '--sw-radius-control': 8, '--sw-radius-chip': 6, '--sw-radius-card': 12
   });
   return t;
@@ -195,7 +200,8 @@ const fromKeyBase = (base, radius) => {
   return t;
 };
 const PRESETS = {
-  local: makeLocal,
+  local: () => makeLocal(),
+  localBlueViolet: () => makeLocal(LOCAL_KEY_BLUE_VIOLET),
   dads: makeDads,
   navy: () => fromKeyBase('#1B2F5E', [0, 0, 0]),
   green: () => fromKeyBase('#1A6B3C', [24, 16, 24])
