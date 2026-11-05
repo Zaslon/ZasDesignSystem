@@ -992,6 +992,12 @@ ${followOs}
 @layer theme {
 ${forced}
 }
+/* data-theme="light" は color-scheme を宣言しないと、OS がダークのときに select の選択肢リスト等のブラウザ描画が暗くなる。 */
+@layer theme {
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+}
 `;
 }
 
