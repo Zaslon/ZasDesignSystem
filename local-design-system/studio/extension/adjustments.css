@@ -114,3 +114,10 @@ html {
 .dads-link:focus-visible {
   color: var(--sw-color-link);
 }
+
+/* 選択肢リストは背景が未指定でブラウザ既定の Canvas になり、color-scheme 次第で黒くなる。 */
+@supports (appearance: base-select) {
+  .dads-search-box__select > select::picker(select) {
+    background-color: var(--color-neutral-white);
+  }
+}

@@ -7466,6 +7466,13 @@ html {
   color: var(--sw-color-link);
 }
 
+/* 選択肢リストは背景が未指定でブラウザ既定の Canvas になり、color-scheme 次第で黒くなる。 */
+@supports (appearance: base-select) {
+  .dads-search-box__select > select::picker(select) {
+    background-color: var(--color-neutral-white);
+  }
+}
+
 }
 
 /* ---- extension/tokens.css ---- */
@@ -9717,5 +9724,11 @@ html {
 :root[data-theme="dark"] .dads-disclosure__summary:is(:focus-visible, .is-focus) .dads-disclosure__icon {
   --color-key-1000: #561549;
 }
+}
+}
+/* data-theme="light" は color-scheme を宣言しないと、OS がダークのときに select の選択肢リスト等のブラウザ描画が暗くなる。 */
+@layer theme {
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 }
