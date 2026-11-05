@@ -16,6 +16,8 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 | `errorContainer` / `onErrorContainer` | `color-statusbar-error` / `color-statusbar-text` |
 | `background` / `onBackground` | `color-background` / `color-text` |
 | `surface` / `onSurface` | `color-surface` / `color-text` |
+| `surfaceContainerLow` | `color-surface-2`（ドロワー） |
+| `surfaceContainerHigh` | `color-surface-3`（`AlertDialog`） |
 | `outline` | `color-border` |
 
 ## 戻る

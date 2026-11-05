@@ -18,7 +18,7 @@
   border: 1px solid var(--color-neutral-solid-gray-500);
   border-left: calc(6 / 16 * 1rem) solid var(--_accent);
   border-radius: 0 var(--sw-radius-card) var(--sw-radius-card) 0;
-  background-color: var(--color-neutral-solid-gray-50);
+  background-color: var(--sw-color-surface-2);
   box-shadow: var(--sw-elevation-overlay);
   padding: calc(16 / 16 * 1rem) calc(8 / 16 * 1rem) calc(16 / 16 * 1rem) calc(16 / 16 * 1rem);
   color: var(--color-neutral-black);

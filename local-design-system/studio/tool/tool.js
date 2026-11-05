@@ -67,7 +67,7 @@ const NUM_SPECS = NUM_GROUPS.flatMap(g => g[2]);
 const LABELS = Object.fromEntries([
   ...COLOR_GROUPS.flatMap(g => g[2].map(f => [f[0], `${g[0]}／${f[1]}`])),
   ...NUM_SPECS.map(s => [s[0], s[1]]),
-  ['font', '書体'], ['elevation', 'エレベーション'], ['adjust', '調整層']
+  ['font', '書体'], ['elevation', '影'], ['adjust', '調整層']
 ]);
 
 /* tokens.md の同名トークンとの対応。Markdown 書き出しで、手で転記する先を示すために使う。 */
@@ -212,7 +212,7 @@ function darkValues(t) {
   const P = (family, s) => dadsHex(`--color-primitive-${family}-${s}`);
   return {
     background: '#000000', text: '#FFFFFF',
-    surface: G(900), overlay: DADS['--color-neutral-opacity-gray-700'],
+    surface: G(900), surface2: '#262626', surface3: G(800), overlay: DADS['--color-neutral-opacity-gray-700'],
     link: K(300), linkHover: K(200), linkActive: P('orange', 300), linkVisited: P('magenta', 300),
     accentFill: K(600), accentFillHover: K(700), accentFillActive: K(800), onFill: '#FFFFFF', onDisabled: G(300),
     successFill: P('green', 800), warningFill: P('yellow', 900), neutralFill: G(536),
@@ -251,7 +251,8 @@ function darkCss(t) {
     `  --sw-color-notification-info: ${d.notificationInfo};`, `  --sw-color-notification-success: ${d.notificationSuccess};`,
     `  --sw-color-notification-warning: ${d.notificationWarning};`, `  --sw-color-notification-error: ${d.notificationError};`,
     `  --sw-color-inverse-background: ${d.inverseBackground};`, `  --sw-color-inverse-text: ${d.inverseText};`, `  --sw-color-inverse-action: ${d.inverseAction};`,
-    `  --sw-color-surface: ${d.surface};`, `  --sw-color-overlay: ${d.overlay};`,
+    `  --sw-color-surface: ${d.surface};`, `  --sw-color-surface-2: ${d.surface2};`, `  --sw-color-surface-3: ${d.surface3};`,
+    `  --sw-color-overlay: ${d.overlay};`,
     `  --sw-color-search-highlight: ${d.searchHighlight};`, `  --sw-color-code-background: ${d.codeBackground};`,
     `  --sw-color-skeleton-base: ${d.skeletonBase};`, `  --sw-color-skeleton-shine: ${d.skeletonShine};`
   );

@@ -43,10 +43,14 @@ html {
   border-left-color: var(--color-neutral-black);
 }
 
-/* DADS はドロワーとダイアログの面を white で塗るため、ダークで黒の背景と同じ色になる。tokens.md はどちらも color-surface とする。 */
-.dads-drawer,
+/* DADS はドロワーとダイアログの面を white で塗るため、ダークで黒の背景と同じ色になる。
+ * tokens.md の段階に合わせ、ドロワーは 2、ダイアログは 3 の面とする。 */
+.dads-drawer {
+  background-color: var(--sw-color-surface-2);
+}
+
 .dads-modal-dialog__dialog {
-  background-color: var(--sw-color-surface);
+  background-color: var(--sw-color-surface-3);
 }
 
 /* DADS のスクリムはドロワーが黒 10%、ダイアログが黒 60% と異なり、ダークでも濃さが変わらない。

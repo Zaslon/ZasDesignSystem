@@ -31,7 +31,10 @@
   --sw-color-inverse-text: var(--color-neutral-white);
   --sw-color-inverse-action: var(--color-key-300);
 
+  /* 面の段階（エレベーション）。ライトは同じ値で、ダークだけ段階ごとに明るくする。ダークの値はツールが生成する。 */
   --sw-color-surface: var(--color-neutral-solid-gray-50);
+  --sw-color-surface-2: var(--color-neutral-solid-gray-50);
+  --sw-color-surface-3: var(--color-neutral-solid-gray-50);
   --sw-color-overlay: var(--color-neutral-opacity-gray-500);
 
   --sw-color-search-highlight: var(--color-primitive-cyan-200);
