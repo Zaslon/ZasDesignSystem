@@ -212,6 +212,7 @@ function darkValues(t) {
   const P = (family, s) => dadsHex(`--color-primitive-${family}-${s}`);
   return {
     background: '#000000', text: '#FFFFFF',
+    surface: G(900), overlay: DADS['--color-neutral-opacity-gray-700'],
     link: K(300), linkHover: K(200), linkActive: P('orange', 300), linkVisited: P('magenta', 300),
     accentFill: K(600), accentFillHover: K(700), accentFillActive: K(800), onFill: '#FFFFFF', onDisabled: G(300),
     successFill: P('green', 800), warningFill: P('yellow', 900), neutralFill: G(536),
@@ -250,6 +251,7 @@ function darkCss(t) {
     `  --sw-color-notification-info: ${d.notificationInfo};`, `  --sw-color-notification-success: ${d.notificationSuccess};`,
     `  --sw-color-notification-warning: ${d.notificationWarning};`, `  --sw-color-notification-error: ${d.notificationError};`,
     `  --sw-color-inverse-background: ${d.inverseBackground};`, `  --sw-color-inverse-text: ${d.inverseText};`, `  --sw-color-inverse-action: ${d.inverseAction};`,
+    `  --sw-color-surface: ${d.surface};`, `  --sw-color-overlay: ${d.overlay};`,
     `  --sw-color-search-highlight: ${d.searchHighlight};`, `  --sw-color-code-background: ${d.codeBackground};`,
     `  --sw-color-skeleton-base: ${d.skeletonBase};`, `  --sw-color-skeleton-shine: ${d.skeletonShine};`
   );

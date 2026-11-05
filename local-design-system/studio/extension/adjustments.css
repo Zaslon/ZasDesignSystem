@@ -43,6 +43,21 @@ html {
   border-left-color: var(--color-neutral-black);
 }
 
+/* DADS はドロワーとダイアログの面を white で塗るため、ダークで黒の背景と同じ色になる。tokens.md はどちらも color-surface とする。 */
+.dads-drawer,
+.dads-modal-dialog__dialog {
+  background-color: var(--sw-color-surface);
+}
+
+/* DADS のスクリムはドロワーが黒 10%、ダイアログが黒 60% と異なり、ダークでも濃さが変わらない。
+ * 強制カラーでは DADS が別の値を指定しており、後ろのレイヤーで打ち消さないよう通常の表示に限る。 */
+@media not (forced-colors: active) {
+  .dads-drawer::backdrop,
+  .dads-modal-dialog::backdrop {
+    background-color: var(--sw-color-overlay);
+  }
+}
+
 /* DADS のスピナーは円の外周が viewBox の端に接しており、SVG の既定の overflow: hidden だと、表示倍率や位置によって端の 1 ピクセルが切れる。 */
 .dads-progress-indicator__spinner {
   overflow: visible;
