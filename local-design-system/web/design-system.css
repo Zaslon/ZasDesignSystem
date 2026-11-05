@@ -7428,6 +7428,13 @@ html {
   padding: calc(2 / 16 * 1rem);
 }
 
+/* DADS のメニューリストの regular は 44 で、tokens.md の size-target-touch（48）に届かない。 */
+.dads-menu-list__item[data-size="regular"] {
+  min-height: calc(48 / 16 * 1rem);
+  padding-top: calc(12 / 16 * 1rem);
+  padding-bottom: calc(12 / 16 * 1rem);
+}
+
 /*
  * DADS のリンクは原色の青を直接参照しており、キーカラーを変えても追従しない。
  * ボタンの形をしたリンクは、塗った面の上の文字色を DADS が決めている。リンクの色で上書きすると、面と同じ系統の色になって読めない。
