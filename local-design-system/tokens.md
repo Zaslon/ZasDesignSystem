@@ -58,6 +58,27 @@ date: 2026-11-04
 | | | `orange-300` | `#ffa66d` |
 | | | `orange-900` | `#ac3e00` |
 
+### 背景の階調
+
+画面の背景と、重なる面の背景に使う階調。DADS の無彩色は `white`、`black`、`gray-50`〜`gray-900` だけで、`black-100` のような黒寄りの段階は無い。`gray-900` と `gray-800` の間にも段階が無い。そのため背景用の階調を独自に定める。段階の番号は「面の段階（エレベーション）」の段階と同じ。
+
+| 段階 | ライト | 値 | ダーク | 値 |
+|---|---|---|---|---|
+| 0 | `bg-light-0` | `#ffffff` | `bg-dark-0` | `#000000` |
+| 1 | `bg-light-1` | `#f2f2f2` | `bg-dark-1` | `#191919` |
+| 2 | `bg-light-2` | `#f2f2f2` | `bg-dark-2` | `#262626` |
+| 3 | `bg-light-3` | `#f2f2f2` | `bg-dark-3` | `#333333` |
+
+ライトは段階 1〜3 を同じ値（`gray-50` と同じ）とする。白の背景の上では、段階ごとに暗くしなくても枠線と影で前後が分かるため。
+
+ダークの段階 0 と 3 は固定し（`black`、`gray-800` と同じ値）、段階 1 と 2 は `bg-dark-gamma` から計算する。段階 n の明るさ（CIE L\*）を、段階 3 の L\* ×（n ÷ 3）^γ とする。
+
+| トークン | 値 | 範囲 |
+|---|---|---|
+| `bg-dark-gamma` | `0.8` | 0.5〜1.5 |
+
+γ を小さくすると段階 1 が明るくなり、段階 1 と 2 の差が縮む。γ を大きくすると段階 1 が黒に近づき、上の段階ほど差が開く。γ を変えたら「余裕の少ない組み合わせ」を検算し直す。0.8 より小さくすると、`color-destructive` と `color-border` の `color-surface` との比が 3 を下回る。
+
 ## 色の役割
 
 対応規則：[rules.md「配色」](../rules.md#配色)
@@ -70,8 +91,10 @@ date: 2026-11-04
 
 | トークン | 役割 | ライト | ダーク |
 |---|---|---|---|
-| `color-background` | 画面の背景 | `white` | `black` |
-| `color-surface` | パネル・ダイアログの背景 | `gray-50` | `gray-900` |
+| `color-background` | 画面の背景 | `bg-light-0` | `bg-dark-0` |
+| `color-surface` | 段階 1 の面（パネル等）の背景 | `bg-light-1` | `bg-dark-1` |
+| `color-surface-2` | 段階 2 の面（上部アプリ通知、ドロワー）の背景 | `bg-light-2` | `bg-dark-2` |
+| `color-surface-3` | 段階 3 の面（ダイアログ）の背景 | `bg-light-3` | `bg-dark-3` |
 | `color-overlay` | モーダル表示中の背面を覆う色 | `black` 50% | `black` 70% |
 | `color-text` | 本文の文字 | `black` | `white` |
 | `color-text-secondary` | 補足説明の文字 | `gray-600` | `gray-300` |
@@ -96,7 +119,7 @@ date: 2026-11-04
 
 塗りの上の文字と印は、ライトとダークのどちらも `white` とする。ボタンの文字、チェックの印、白抜きのアイコン、チップ、バッジ、選択中の日付が該当する。
 
-- ダークの `color-accent-fill` の `key-600` は、白で 4.5:1 を確保できる最も明るい段階である。`color-surface` との比は 3.25 で、DADS がキーカラーと背景に求める 4.5:1 には届かない。白で両方を満たす段階は無いため、文字以外の基準である 3:1 を満たす値とする。
+- ダークの `color-accent-fill` の `key-600` は、白で 4.5:1 を確保できる最も明るい段階である。`color-surface` との比は 3.28 で、DADS がキーカラーと背景に求める 4.5:1 には届かない。白で両方を満たす段階は無いため、文字以外の基準である 3:1 を満たす値とする。
 - 意味色の塗りは、ライトと同じ値で両方の基準を満たすため、ダークでも変えない。
 - `color-notification-*` はこの定めの対象外とする。図形に穴を開けて背景を見せるアイコンで、穴の色は置く面で決まる。暗い塗りにすると、ステータスバーの強調の色の上で 3:1 に届かない。
 - 下部アプリ通知の面は反転面であり、塗りとして扱わない（[下部アプリ通知](#下部アプリ通知コード読み込み)）。
@@ -164,7 +187,7 @@ date: 2026-11-04
 |---|---|---|---|
 | `color-scrollbar-track` | スクロールバーの溝 | `gray-100` | `gray-800` |
 | `color-scrollbar-thumb` | スクロールバーのつまみ | `gray-536` | `gray-400` |
-| `color-statusbar-background` | ステータスバーの背景 | `gray-50` | `gray-900` |
+| `color-statusbar-background` | ステータスバーの背景 | `gray-50` | `bg-dark-1` |
 | `color-statusbar-text` | ステータスバーの文字 | `black` | `white` |
 | `color-statusbar-highlight` | Semantic が `INF` の通知を強調する色 | `key-100` | `key-1000` |
 | `color-statusbar-success` | Semantic が `SUC` の通知を強調する色 | `green-100` | `green-1100` |
@@ -190,7 +213,7 @@ date: 2026-11-04
 
 対応規則：[rules.md「ステータスバーで現在の状態を示す」](../rules.md#ステータスバーで現在の状態を示す)
 
-専用のトークンは持たない。面は `color-surface`、文字は `color-text`、枠は `color-border`、左端の帯とアイコンは `color-notification-*`、影は `elevation-overlay` とする。
+専用のトークンは持たない。面は `color-surface-2`、文字は `color-text`、枠は `color-border`、左端の帯とアイコンは `color-notification-*`、影は `elevation-overlay` とする。
 
 ### 下部アプリ通知・コード・読み込み
 
@@ -199,32 +222,44 @@ date: 2026-11-04
 | `color-inverse-background` | 下部アプリ通知の面 | `gray-900` | `gray-50` |
 | `color-inverse-text` | 下部アプリ通知の文字 | `white` | `black` |
 | `color-inverse-action` | 下部アプリ通知の操作ボタンの文字 | `key-300` | `key-700` |
-| `color-code-background` | コードの背景 | `gray-50` | `gray-900` |
+| `color-code-background` | コードの背景 | `gray-50` | `bg-dark-1` |
 | `color-skeleton-base` | 読み込み中の表示の地 | `gray-100` | `gray-800` |
 | `color-skeleton-shine` | 読み込み中の表示の光 | `gray-50` | `gray-700` |
 
 ### 余裕の少ない組み合わせ
 
-次の組み合わせは基準に近い。周辺の値を変えるときは検算し直す。
+次の組み合わせは基準に近い。周辺の値を変えるときは検算し直す。ダークの `color-surface` の比は `bg-dark-gamma` が 0.8 のときの値。
 
 | 組み合わせ | テーマ | 比 | 基準 |
 |---|---|---|---|
-| `color-destructive` / `color-surface` | ダーク | 3.00 | 3 |
-| `color-border` / `color-surface` | ダーク | 3.03 | 3 |
-| `color-accent-fill` / `color-surface` | ダーク | 3.25 | 3 |
-| `color-success-fill` / `color-surface` | ダーク | 3.25 | 3 |
-| `color-neutral-fill` / `color-surface` | ダーク | 3.83 | 3 |
-| `color-warning-fill` / `color-surface` | ダーク | 3.84 | 3 |
+| `color-destructive` / `color-surface` | ダーク | 3.03 | 3 |
+| `color-border` / `color-surface` | ダーク | 3.06 | 3 |
+| `color-accent-fill` / `color-surface` | ダーク | 3.28 | 3 |
+| `color-success-fill` / `color-surface` | ダーク | 3.29 | 3 |
+| `color-neutral-fill` / `color-surface` | ダーク | 3.87 | 3 |
+| `color-warning-fill` / `color-surface` | ダーク | 3.88 | 3 |
 | `color-on-accent-fill` / `color-warning-fill` | 両方 | 4.54 | 4.5 |
 | `color-on-accent-fill` / `color-neutral-fill` | 両方 | 4.54 | 4.5 |
 | `color-text-secondary` / `color-surface` | ライト | 5.13 | 4.5 |
 | `color-on-accent-fill` / `color-accent-fill` | ダーク | 5.35 | 4.5 |
-| `color-accent-fill-hover` / `color-surface` | ダーク | 2.34 | 3 |
-| `color-accent-fill-active` / `color-surface` | ダーク | 1.88 | 3 |
-| `color-destructive-hover` / `color-surface` | ダーク | 2.23 | 3 |
-| `color-destructive-active` / `color-surface` | ダーク | 1.66 | 3 |
+| `color-accent-fill-hover` / `color-surface` | ダーク | 2.36 | 3 |
+| `color-accent-fill-active` / `color-surface` | ダーク | 1.90 | 3 |
+| `color-destructive-hover` / `color-surface` | ダーク | 2.25 | 3 |
+| `color-destructive-active` / `color-surface` | ダーク | 1.67 | 3 |
 
 ダークのホバーと押下の背景は `color-surface` との比が基準を下回るが、ポインターを載せている間と押している間だけの表示であり、文字との比は 7.45 以上ある。
+
+`color-surface-2` と `color-surface-3` の上では、塗りと枠線の比が 3:1 を下回る。塗りの値は面の段階によらず変えない。塗りの上の文字との比は 4.5:1 以上あり、ボタン等の形は文字の位置とあわせて読み取れるため。文字の比はどの段階でも 4.5:1 以上ある。
+
+| 組み合わせ | `color-surface-2` | `color-surface-3` |
+|---|---|---|
+| `color-destructive` | 2.61 | 2.18 |
+| `color-border` | 2.64 | 2.20 |
+| `color-accent-fill` | 2.83 | 2.36 |
+| `color-success-fill` | 2.83 | 2.36 |
+| `color-neutral-fill` | 3.33 | 2.78 |
+| `color-warning-fill` | 3.34 | 2.79 |
+| `color-text-secondary` | 7.22 | 6.03 |
 
 ## 高コントラストモード
 
@@ -328,7 +363,22 @@ Noto Serif Display には日本語の字形が無いため、日本語の文字�
 
 影を付けても枠線は省かない。影は重なりを補う表示であり、面の境界は枠線が担う。ダークは背景が黒で影が見えないため、枠線で示す。高コントラストモードでは影を使わない（[rules.md「高コントラストモード」](../rules.md#高コントラストモード)）。
 
-重なりの順は、奥から `color-background`、`color-surface`、`color-overlay`、ダイアログとする。`color-background` と `color-surface` の明暗差はライトで 1.12、ダークで 1.21 しかない。面の境界には必ず `color-border` を引く。
+### 面の段階（エレベーション）
+
+重なる面は段階を持ち、手前の段階ほどダークで背景を明るくする。ダークは背景が黒で影が見えず、面どうしの前後が分かりにくいため。ライトは段階によらず同じ値とし、前後は枠線と、許可した要素の影で示す。
+
+| 段階 | 背景 | 対象 |
+|---|---|---|
+| 0 | `color-background` | 画面の背景 |
+| 1 | `color-surface` | パネル、カード、ステータスバー、コード等、画面に置く面 |
+| 2 | `color-surface-2` | 上部アプリ通知、ドロワー |
+| 3 | `color-surface-3` | ダイアログ |
+
+段階を変えるのは背景だけとする。文字、塗り、枠線の色は段階によらず同じとする。下部アプリ通知は反転面（`color-inverse-background`）のため、段階の対象外とする。段階は影の有無と結び付けない。影を付けてよい要素は上に定めたものに限る。
+
+各段階の値は「背景の階調」に定める。
+
+重なりの順は、奥から段階 0〜2、`color-overlay`、段階 3 とする。隣り合う段階の明暗差はライトで 1.12（段階 0 と 1）、ダークで 1.16〜1.20 しかない。面の境界には必ず `color-border` を引く。
 
 ## 寸法
 
@@ -356,7 +406,7 @@ Noto Serif Display には日本語の字形が無いため、日本語の文字�
 | 形 | マウス操作が中心の画面は、アイコンに「メニュー」の文字を添える。タッチ操作の画面は、アイコンのみとし、操作範囲を `size-target-touch` 以上にする。アイコンのみの場合も、読み上げ用の名前は「メニュー」とする |
 | ドロワー | 画面の端から開くモーダルとする。幅は `size-drawer`。コンテンツはずらさず、その上にドロワーを重ねる。背面は `color-overlay` で覆い、ドロワーの外を押すか Esc で閉じる。内側にも「閉じる」ボタンを置く |
 | 開く側 | ハンバーガーメニューボタンを置いた側から開く（左に置けば左、右に置けば右） |
-| ドロワーの面 | 確認ポップアップなどのダイアログと同じ面と枠線（`size-border`）に、影（`elevation-overlay`）を加えて示す |
+| ドロワーの面 | 段階 2 の面（`color-surface-2`）とし、枠線（`size-border`）と影（`elevation-overlay`）で示す |
 
 固定配置ボタンは非表示にせず、背面の幕とドロワーの後ろに置く。ドロワーが開いている間、背面の操作を禁止する（[rules.md「確認ポップアップはモーダルとする」](../rules.md#確認ポップアップはモーダルとする)と同じ）。
 

@@ -31,6 +31,24 @@
   --sw-color-inverse-text: var(--color-neutral-white);
   --sw-color-inverse-action: var(--color-key-300);
 
+  /* 背景の階調。DADS の原色を参照しないのは、ダークで white と gray-* が入れ替わっても値を保つため。
+     bg-dark-1・2 は bg-dark-gamma からツールが計算して上書きする。ここは γ = 0.8 のときの値。 */
+  --sw-bg-light-0: #ffffff;
+  --sw-bg-light-1: #f2f2f2;
+  --sw-bg-light-2: #f2f2f2;
+  --sw-bg-light-3: #f2f2f2;
+  --sw-bg-dark-gamma: 0.8;
+  --sw-bg-dark-0: #000000;
+  --sw-bg-dark-1: #191919;
+  --sw-bg-dark-2: #262626;
+  --sw-bg-dark-3: #333333;
+
+  /* 面の段階（エレベーション）。ダークではツールが bg-dark-* へ向け直す。 */
+  --sw-color-surface: var(--sw-bg-light-1);
+  --sw-color-surface-2: var(--sw-bg-light-2);
+  --sw-color-surface-3: var(--sw-bg-light-3);
+  --sw-color-overlay: var(--color-neutral-opacity-gray-500);
+
   --sw-color-search-highlight: var(--color-primitive-cyan-200);
   --sw-color-code-background: var(--color-neutral-solid-gray-50);
   --sw-color-skeleton-base: var(--color-neutral-solid-gray-100);
