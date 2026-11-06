@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（Web）"
-date: 2026-11-05
+date: 2026-11-06
 ---
 
 Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -44,6 +44,74 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 | `data-theme="dark"` | 常にダーク |
 
 `<meta name="color-scheme" content="light dark">` を置き、`theme-color` は `color-background` の値（ライト `#ffffff`、ダーク `#181818`）とする。
+
+### Android のナビゲーションバー
+
+Android の Chrome、Firefox 等では、PWA のナビゲーションバー（ジェスチャーバー）の色が `theme-color` とルートの背景色で決まる。`theme-color` がライトの値のまま、またはアプリの設定と OS の設定が食い違うと、ダークで画面下端が白く浮く。次の 3 つで防ぐ（Outline の [PR #13599](https://github.com/outline/outline/pull/13599) と同じ方式）。
+
+1. **初期のメタタグ**：`theme-color` をライト用・ダーク用の 2 つとし、`media` で出し分ける。OS の設定に従う場合はこれだけで足りる。
+2. **起動前のインラインスクリプト**：`<head>` の、メタタグの直後かつ CSS とアプリの JavaScript より前に置く。localStorage に保存したテーマ（`light` / `dark`）があれば、描画前に `data-theme`、両方の `theme-color`、ルートの背景色を確定させる。`media` はアプリの設定を知らないため、両方を同じ値に書き換える。
+3. **切り替え時の同期**：`data-theme` の変化を `MutationObserver` で受け、`theme-color` とルートの背景色を書き換える。「OS の設定に従う」に戻したときは、各メタタグを `media` どおりの値に戻す。
+
+```html
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
+<script>
+  (function () {
+    var colors = { light: "#ffffff", dark: "#181818" };
+    var theme;
+    // プライベートブラウズ等では localStorage へのアクセス自体が例外を投げる
+    try { theme = localStorage.getItem("sw-theme"); } catch (e) {}
+    if (theme !== "light" && theme !== "dark") return;
+    var root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    root.style.backgroundColor = colors[theme];
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", colors[theme]);
+  })();
+</script>
+<link rel="stylesheet" href="design-system.css">
+```
+
+```js
+// インラインスクリプトの値と揃える。CSS の読み込み前に動くため、トークンを参照できない
+const THEME_COLORS = { light: "#ffffff", dark: "#181818" };
+const STORAGE_KEY = "sw-theme";
+const root = document.documentElement;
+
+function syncThemeColor() {
+  const theme = root.dataset.theme;
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  if (theme === "light" || theme === "dark") {
+    root.style.backgroundColor = THEME_COLORS[theme];
+    metas.forEach((m) => m.setAttribute("content", THEME_COLORS[theme]));
+  } else {
+    root.style.removeProperty("background-color");
+    metas.forEach((m) => {
+      m.setAttribute("content", m.media.includes("dark") ? THEME_COLORS.dark : THEME_COLORS.light);
+    });
+  }
+}
+
+/** @param {"light" | "dark" | "system"} theme */
+export function setTheme(theme) {
+  if (theme === "system") delete root.dataset.theme;
+  else root.dataset.theme = theme;
+  try {
+    if (theme === "system") localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, theme);
+  } catch {}
+}
+
+// setTheme 以外から data-theme を書き換えても追従させる
+new MutationObserver(syncThemeColor).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+syncThemeColor();
+```
+
+- 色の値は `color-background` に合わせる。tokens.md の値を変えたら、メタタグ、インラインスクリプト、`THEME_COLORS` の 3 か所を直す。
+- インラインスクリプトは外部ファイルにしない。読み込みを待つ間に一度ライトで描かれ、ナビゲーションバーも白く光る。
+- Content Security Policy で `script-src` を絞っている場合、インラインスクリプトのハッシュを許可に加える。加えないと黙って実行されず、白浮きが戻る。
 
 スクロールバーは `scrollbar-color: var(--sw-color-scrollbar-thumb) var(--sw-color-scrollbar-track)` で色を付ける。
 
