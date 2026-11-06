@@ -411,11 +411,18 @@ const FOCUS_FILL_SELECTORS = (() => {
   return [...new Set(found)];
 })();
 
+/* 面と基本の役割（--sw-color-surface 等）は設定項目ではないため、ライトの値は state でなく tokens.css にある。 */
+const SW_LIGHT_VALUES = Object.fromEntries([...B.files['extension/tokens.css'].replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--sw-[a-z0-9-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
+
 /* 黄の面は入れ替えないため、上に載る文字と子要素のアイコンが明るいままだと読めない。フォーカス中の要素の範囲だけライトの配色に戻す。
  * 親の文字色を継ぐ部品があるため、要素自身の文字は黒に定める。
  * 外枠は他の部品のフォーカスと揃えて白のままにする。状態比較の見本は .is-focus で固定表示するため、同じ指定を当てる。 */
 function darkFocusCss(t, swappedNames) {
-  const lightValue = name => t.tokens[name] ?? dadsHex(name);
+  const lightValue = name => {
+    const value = t.tokens[name] ?? SW_LIGHT_VALUES[name] ?? (DADS[name] && dadsHex(name));
+    if (value === undefined) throw new Error(`${name} のライトの値がありません。`);
+    return value;
+  };
   const light = swappedNames.map(name => [name, lightValue(name)]);
   const blue = KEY_STEPS.map(n => [`--color-primitive-blue-${n}`, t.tokens[`--color-key-${n}`]]);
   const focus = ':is(:focus-visible, .is-focus)';
