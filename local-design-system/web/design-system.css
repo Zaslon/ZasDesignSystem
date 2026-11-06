@@ -7472,7 +7472,46 @@ html {
  */
 .dads-search-box__select > select {
   width: auto;
-  min-width: calc(160 / 16 * 1rem);
+}
+
+/*
+ * DADS は選択欄を縮めず入力欄にも 8rem の幅を持たせるため、狭い画面や文字の倍率が大きいと横並びの合計が親を超えてはみ出す。
+ * 狭いときは縦に積む。端の判定を検索ボックス自身の幅で行うため container にしており、親から幅を受ける配置でしか使えない（内容に合わせて縮む場所では幅 0 になる）。
+ * 22rem は「ダウンロード済み」程度の選択肢と入力欄が並ぶ幅。選択肢がこれより長い場合は、選択欄が縮んで末尾が切れるだけで、はみ出さない。
+ */
+.dads-search-box {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.dads-search-box__select {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.dads-search-box__select > select {
+  min-width: min(calc(160 / 16 * 1rem), 100%);
+  max-width: 100%;
+}
+
+@container (width < 22rem) {
+  /* 横並びでは選択欄の高さを入力欄から伸ばして揃えているため、積んだときは行の高さを揃えて同じ見た目を保つ */
+  .dads-search-box__fields {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .dads-search-box__select > select {
+    width: 100%;
+    border-radius: calc(8 / 16 * 1rem) calc(8 / 16 * 1rem) 0 0;
+  }
+
+  .dads-search-box__input:not(:first-child) > input {
+    width: 100%;
+    margin-top: calc(-1 / 16 * 1rem);
+    margin-left: 0;
+    border-radius: 0 0 calc(8 / 16 * 1rem) calc(8 / 16 * 1rem);
+  }
 }
 
 /* 従来の select の幅は Firefox が字間を含めずに計算するため、DADS の 0.02em の分だけ足りず末尾が省略される。 */
