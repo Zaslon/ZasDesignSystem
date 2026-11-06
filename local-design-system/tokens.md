@@ -35,7 +35,7 @@ Local Design Studio v5.0 で生成（2026/11/6 0:29:47）。基にした DADS：
 | CSS 変数 | tokens.md | 値 |
 |---|---|---|
 | `--sw-ui-scale` | `ui-scale` | `1` |
-| `--sw-bg-dark-gamma` | `bg-dark-gamma` | `0.8` |
+| `--sw-bg-dark-gamma` | `bg-dark-gamma` | `1` |
 | `--sw-radius-control` | `radius-control` | `8` |
 | `--sw-radius-chip` | `radius-chip` | `6` |
 | `--sw-radius-card` | `radius-card` | `12` |

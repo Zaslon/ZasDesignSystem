@@ -43,7 +43,7 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 | `data-theme="light"` | 常にライト |
 | `data-theme="dark"` | 常にダーク |
 
-`<meta name="color-scheme" content="light dark">` を置き、`theme-color` は `color-background` の値（ライト `#ffffff`、ダーク `#000000`）とする。
+`<meta name="color-scheme" content="light dark">` を置き、`theme-color` は `color-background` の値（ライト `#ffffff`、ダーク `#181818`）とする。
 
 スクロールバーは `scrollbar-color: var(--sw-color-scrollbar-thumb) var(--sw-color-scrollbar-track)` で色を付ける。
 

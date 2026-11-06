@@ -32,15 +32,15 @@
   --sw-color-inverse-action: var(--color-key-300);
 
   /* 背景の階調。DADS の原色を参照しないのは、ダークで white と gray-* が入れ替わっても値を保つため。
-     bg-dark-1・2 は bg-dark-gamma からツールが計算して上書きする。ここは γ = 0.8 のときの値。 */
+     bg-dark-1・2 は bg-dark-gamma からツールが計算して上書きする。ここは γ = 1 のときの値。 */
   --sw-bg-light-0: #ffffff;
   --sw-bg-light-1: #f2f2f2;
   --sw-bg-light-2: #f2f2f2;
   --sw-bg-light-3: #f2f2f2;
-  --sw-bg-dark-gamma: 0.8;
-  --sw-bg-dark-0: #000000;
-  --sw-bg-dark-1: #191919;
-  --sw-bg-dark-2: #262626;
+  --sw-bg-dark-gamma: 1;
+  --sw-bg-dark-0: #181818;
+  --sw-bg-dark-1: #212121;
+  --sw-bg-dark-2: #2a2a2a;
   --sw-bg-dark-3: #333333;
 
   /* 面の段階（エレベーション）。ダークではツールが bg-dark-* へ向け直す。 */
