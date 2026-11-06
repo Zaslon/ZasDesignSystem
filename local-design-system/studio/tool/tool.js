@@ -1008,9 +1008,20 @@ ${forced}
 `;
 }
 
+/* ダークの値は darkCss の :root の定義から取る。そこで定義し直さないトークンは、ライトと同じ値のまま使われる。 */
+function darkTokenMap(t) {
+  const bg = bgDarkScale(t), root = darkCss(t).split('\n}')[0];
+  const map = {};
+  for (const m of root.matchAll(/(--[a-z0-9-]+): ([^;]+);/g)) map[m[1]] = m[2].replace(/var\(--sw-bg-dark-(\d)\)/, (_, n) => bg[n]);
+  return map;
+}
+
 function exportMarkdown() {
-  const rows = contrastRows(state);
-  const tokenRow = name => `| \`${name}\` | ${TOKENS_MD[name] ? `\`${TOKENS_MD[name]}\`` : '（tokens.md に未定義）'} | \`${state.tokens[name]}\` |`;
+  const rows = contrastRows(state), darkRows = contrastRows(state, true), dark = darkTokenMap(state), bg = bgDarkScale(state);
+  const tokenRow = name => `| \`${name}\` | ${TOKENS_MD[name] ? `\`${TOKENS_MD[name]}\`` : '（tokens.md に未定義）'} | \`${state.tokens[name]}\` | \`${dark[name] ?? state.tokens[name]}\` |`;
+  const contrastTable = list => `| 由来 | 対象 | 状態 | 前景 | 背景 | 基準 | 比 | 結果 |
+|---|---|---|---|---|---|---|---|
+${list.map(r => `| ${ORIGINS[r.origin][0]} | ${r.g} | ${r.s} | \`${r.fg}\` | \`${r.bg}\` | ${r.kind === 'text' ? '文字' : '非テキスト'} ${r.min}:1 | ${r.ratio.toFixed(2)}:1 | ${r.pass ? '✓ 合格' : '✕ 不足'} |`).join('\n')}`;
   const dadsNames = DADS_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0]);
   const extNames = [...NUM_SPECS.map(s => s[0]), ...EXT_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0])];
   const diff = diffEntries();
@@ -1020,27 +1031,35 @@ Local Design Studio v${VERSION} で生成（${new Date().toLocaleString('ja-JP')
 
 ## DADS のトークン
 
-| CSS 変数 | tokens.md | 値 |
-|---|---|---|
+| CSS 変数 | tokens.md | ライト | ダーク |
+|---|---|---|---|
 ${dadsNames.map(tokenRow).join('\n')}
 
 書体：${state.font} ／ エレベーション：${state.elevation} ／ 調整層：${state.adjust ? '適用' : '不適用'}
 
 ## 独自拡張のトークン
 
+| CSS 変数 | tokens.md | ライト | ダーク |
+|---|---|---|---|
+${extNames.map(tokenRow).join('\n')}
+
+## ダークの背景の階調
+
 | CSS 変数 | tokens.md | 値 |
 |---|---|---|
-${extNames.map(tokenRow).join('\n')}
+${bg.map((hex, n) => `| \`--sw-bg-dark-${n}\` | \`bg-dark-${n}\` | \`${hex}\` |`).join('\n')}
 
 ## DADS 既定との差分（${diff.length} 件）
 
 ${diff.length ? diff.map(c => `- \`${c.name}\`：\`${c.from}\` → \`${c.to}\``).join('\n') : 'なし'}
 
-## コントラスト（状態別）
+## コントラスト（状態別・ライト）
 
-| 由来 | 対象 | 状態 | 前景 | 背景 | 基準 | 比 | 結果 |
-|---|---|---|---|---|---|---|---|
-${rows.map(r => `| ${ORIGINS[r.origin][0]} | ${r.g} | ${r.s} | \`${r.fg}\` | \`${r.bg}\` | ${r.kind === 'text' ? '文字' : '非テキスト'} ${r.min}:1 | ${r.ratio.toFixed(2)}:1 | ${r.pass ? '✓ 合格' : '✕ 不足'} |`).join('\n')}
+${contrastTable(rows)}
+
+## コントラスト（状態別・ダーク）
+
+${contrastTable(darkRows)}
 
 ## 出典
 
