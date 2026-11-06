@@ -49,49 +49,38 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 
 Android の Chrome、Firefox 等では、PWA のナビゲーションバー（ジェスチャーバー）の色が `theme-color` とルートの背景色で決まる。`theme-color` がライトの値のまま、またはアプリの設定と OS の設定が食い違うと、ダークで画面下端が白く浮く。次の 3 つで防ぐ（Outline の [PR #13599](https://github.com/outline/outline/pull/13599) と同じ方式）。
 
-1. **初期のメタタグ**：`theme-color` をライト用・ダーク用の 2 つとし、`media` で出し分ける。OS の設定に従う場合はこれだけで足りる。
-2. **起動前のインラインスクリプト**：`<head>` の、メタタグの直後かつ CSS とアプリの JavaScript より前に置く。localStorage に保存したテーマ（`light` / `dark`）があれば、描画前に `data-theme`、両方の `theme-color`、ルートの背景色を確定させる。`media` はアプリの設定を知らないため、両方を同じ値に書き換える。
-3. **切り替え時の同期**：`data-theme` の変化を `MutationObserver` で受け、`theme-color` とルートの背景色を書き換える。「OS の設定に従う」に戻したときは、各メタタグを `media` どおりの値に戻す。
+1. **初期のメタタグ**：`theme-color` をライト用・ダーク用の 2 つとし、`media` で出し分ける。HTML の属性は CSS 変数を参照できないため、値は `color-background` を直接書く。スクリプトが動いた後は 2 と 3 がトークンの値で上書きする。
+2. **起動前のインラインスクリプト**：`<head>` の、design-system.css の直後かつアプリの JavaScript より前に置く。CSS の後に置くのは、トークンを読めるようにするため（スタイルシートの後のスクリプトは、その読み込みを待ってから動く）。localStorage に保存したテーマ（`light` / `dark`）があれば `data-theme` を付け、描画前に両方の `theme-color` とルートの背景色を `--sw-color-background` で確定させる。`media` はアプリの設定を知らないため、両方を同じ値に書き換える。
+3. **切り替え時の同期**：`data-theme` の変化を `MutationObserver` で、OS の設定の変化を `matchMedia` で受け、`theme-color` を `--sw-color-background` の現在の値に書き換える。ルートの背景色は `var()` で指定してあるため、書き換えずに追従する。
 
 ```html
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="design-system.css">
+<link rel="stylesheet" href="high-contrast.css">
 <script>
   (function () {
-    var colors = { light: "#ffffff", dark: "#181818" };
+    var root = document.documentElement;
     var theme;
     // プライベートブラウズ等では localStorage へのアクセス自体が例外を投げる
     try { theme = localStorage.getItem("sw-theme"); } catch (e) {}
-    if (theme !== "light" && theme !== "dark") return;
-    var root = document.documentElement;
-    root.setAttribute("data-theme", theme);
-    root.style.backgroundColor = colors[theme];
+    if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+    root.style.backgroundColor = "var(--sw-color-background)";
+    var color = getComputedStyle(root).getPropertyValue("--sw-color-background").trim();
     var metas = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", colors[theme]);
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", color);
   })();
 </script>
-<link rel="stylesheet" href="design-system.css">
 ```
 
 ```js
-// インラインスクリプトの値と揃える。CSS の読み込み前に動くため、トークンを参照できない
-const THEME_COLORS = { light: "#ffffff", dark: "#181818" };
 const STORAGE_KEY = "sw-theme";
 const root = document.documentElement;
 
 function syncThemeColor() {
-  const theme = root.dataset.theme;
-  const metas = document.querySelectorAll('meta[name="theme-color"]');
-  if (theme === "light" || theme === "dark") {
-    root.style.backgroundColor = THEME_COLORS[theme];
-    metas.forEach((m) => m.setAttribute("content", THEME_COLORS[theme]));
-  } else {
-    root.style.removeProperty("background-color");
-    metas.forEach((m) => {
-      m.setAttribute("content", m.media.includes("dark") ? THEME_COLORS.dark : THEME_COLORS.light);
-    });
-  }
+  const color = getComputedStyle(root).getPropertyValue("--sw-color-background").trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", color));
 }
 
 /** @param {"light" | "dark" | "system"} theme */
@@ -104,16 +93,19 @@ export function setTheme(theme) {
   } catch {}
 }
 
-// setTheme 以外から data-theme を書き換えても追従させる
-new MutationObserver(syncThemeColor).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+// setTheme 以外から data-theme や data-contrast を書き換えても追従させる
+new MutationObserver(syncThemeColor).observe(root, {
+  attributes: true,
+  attributeFilter: ["data-theme", "data-contrast"],
+});
+// 両方のメタタグを同じ値にしているため、OS の設定の変化は media では反映されない
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor);
 syncThemeColor();
 ```
 
-- 色の値は `color-background` に合わせる。tokens.md の値を変えたら、メタタグ、インラインスクリプト、`THEME_COLORS` の 3 か所を直す。
-- インラインスクリプトは外部ファイルにしない。読み込みを待つ間に一度ライトで描かれ、ナビゲーションバーも白く光る。
+- tokens.md の `color-background` を変えたら、メタタグの初期値も直す。スクリプトの経路はトークンを読むため直さなくてよい。
+- インラインスクリプトは外部ファイルにしない。読み込みを待つ間に一度 OS の設定で描かれ、ナビゲーションバーの色も食い違う。
 - Content Security Policy で `script-src` を絞っている場合、インラインスクリプトのハッシュを許可に加える。加えないと黙って実行されず、白浮きが戻る。
-
-スクロールバーは `scrollbar-color: var(--sw-color-scrollbar-thumb) var(--sw-color-scrollbar-track)` で色を付ける。
 
 ## 高コントラストモード
 
