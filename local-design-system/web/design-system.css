@@ -7472,46 +7472,7 @@ html {
  */
 .dads-search-box__select > select {
   width: auto;
-}
-
-/*
- * DADS は選択欄を縮めず入力欄にも 8rem の幅を持たせるため、狭い画面や文字の倍率が大きいと横並びの合計が親を超えてはみ出す。
- * 狭いときは縦に積む。端の判定を検索ボックス自身の幅で行うため container にしており、親から幅を受ける配置でしか使えない（内容に合わせて縮む場所では幅 0 になる）。
- * 22rem は「ダウンロード済み」程度の選択肢と入力欄が並ぶ幅。選択肢がこれより長い場合は、選択欄が縮んで末尾が切れるだけで、はみ出さない。
- */
-.dads-search-box {
-  container-type: inline-size;
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.dads-search-box__select {
-  flex-shrink: 1;
-  min-width: 0;
-}
-
-.dads-search-box__select > select {
-  min-width: min(calc(160 / 16 * 1rem), 100%);
-  max-width: 100%;
-}
-
-@container (width < 22rem) {
-  /* 横並びでは選択欄の高さを入力欄から伸ばして揃えているため、積んだときは行の高さを揃えて同じ見た目を保つ */
-  .dads-search-box__fields {
-    display: grid;
-    grid-auto-rows: 1fr;
-  }
-
-  .dads-search-box__select > select {
-    width: 100%;
-    border-radius: calc(8 / 16 * 1rem) calc(8 / 16 * 1rem) 0 0;
-  }
-
-  .dads-search-box__input:not(:first-child) > input {
-    width: 100%;
-    margin-top: calc(-1 / 16 * 1rem);
-    margin-left: 0;
-    border-radius: 0 0 calc(8 / 16 * 1rem) calc(8 / 16 * 1rem);
-  }
+  min-width: calc(160 / 16 * 1rem);
 }
 
 /* 従来の select の幅は Firefox が字間を含めずに計算するため、DADS の 0.02em の分だけ足りず末尾が省略される。 */
@@ -8098,6 +8059,256 @@ html {
   .sw-radio-group__input:checked:disabled + .sw-radio-group__label {
     background-color: GrayText;
     color: Canvas;
+  }
+}
+
+}
+
+/* ---- extension/components/search-box/search-box.css ---- */
+@layer ext {
+/*
+ * DADS の検索ボックスと同じ見た目で、狭い幅でもはみ出さないように作り直したもの。
+ * DADS 版は選択欄を縮めず入力欄にも固定の最小幅を持たせるため、横並びの合計が親を超える。
+ *
+ * 幅の判定は自身と入力欄の並び（__fields）の幅で行うため、両方を container にしている。
+ * そのため親から幅を受ける配置でしか使えない（内容に合わせて縮む場所では幅 0 になる）。
+ * container は自身の配置を問い合わせで変えられないため、切り替えはすべて子の側に書く。
+ */
+.sw-search-box {
+  /* DADS 版は横並びの高さを隣の実行ボタンから伸ばして得ている。積んだときも同じ高さにするため、ボタンの高さを明示する。 */
+  --_height: calc(56 / 16 * 1rem);
+  --_pad-y: calc(12 / 16 * 1rem);
+  --_label-pad: calc(20 / 16 * 1rem);
+
+  container: sw-search-box / inline-size;
+  display: grid;
+  grid-template-areas: "fields submit" "detail detail";
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: calc(16 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-900);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+
+.sw-search-box[data-size="md"] {
+  --_height: calc(48 / 16 * 1rem);
+  --_pad-y: calc(11 / 16 * 1rem);
+  --_label-pad: calc(18 / 16 * 1rem);
+}
+
+.sw-search-box[data-size="sm"] {
+  --_height: calc(36 / 16 * 1rem);
+  --_pad-y: calc(7 / 16 * 1rem);
+  --_label-pad: 0;
+}
+
+.sw-search-box__fields {
+  container: sw-search-box-fields / inline-size;
+  grid-area: fields;
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* 選択欄は中身の幅を取り、入力欄に 12rem を残せないときだけ縮んで末尾を省略する。上限は折り返しを防ぐためでもある。 */
+.sw-search-box__select {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 192 / 16 * 1rem);
+}
+
+/* 選択欄の上部の見出し。sm では読み上げ用にだけ残す。 */
+.sw-search-box__select-label {
+  position: absolute;
+  top: calc(50% - 1.25rem);
+  left: calc(17 / 16 * 1rem);
+  z-index: 2;
+  color: var(--color-neutral-solid-gray-700);
+  pointer-events: none;
+}
+
+.sw-search-box[data-size="md"] .sw-search-box__select-label {
+  top: calc(50% - 1.125rem);
+}
+
+.sw-search-box[data-size="sm"] .sw-search-box__select-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * base-select は表示文字が UA の内部要素に入り省略記号を付けられないため、従来の select にする。
+ * 一覧は OS の部品で開くため、スマートフォンでも操作しやすい。
+ */
+.sw-search-box__select-control {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: min(calc(160 / 16 * 1rem), 100%);
+  min-height: var(--_height);
+  margin: 0;
+  overflow: hidden;
+  border: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-600);
+  border-radius: var(--sw-radius-control) 0 0 var(--sw-radius-control);
+  background-color: var(--color-neutral-solid-gray-50);
+  padding: var(--_label-pad) calc(40 / 16 * 1rem) 0 calc(16 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-900);
+  font: inherit;
+  font-size: calc(17 / 16 * 1rem);
+  line-height: 1;
+  /* Firefox は従来の select の幅を字間を含めずに計算し、末尾が欠けるため字間を付けない */
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.sw-search-box__select-icon {
+  position: absolute;
+  top: 0;
+  right: calc(16 / 16 * 1rem);
+  bottom: 0;
+  z-index: 1;
+  margin: auto 0;
+  width: calc(16 / 16 * 1rem);
+  height: calc(16 / 16 * 1rem);
+  pointer-events: none;
+}
+
+.sw-search-box__input {
+  position: relative;
+  display: flex;
+  flex: 1 0 calc(192 / 16 * 1rem);
+  min-width: 0;
+}
+
+.sw-search-box__input-icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(16 / 16 * 1rem);
+  z-index: 2;
+  margin: auto 0;
+  width: calc(24 / 16 * 1rem);
+  height: calc(24 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-600);
+  pointer-events: none;
+}
+
+.sw-search-box__input-control {
+  flex-grow: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--_height);
+  margin: 0;
+  border: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-600);
+  border-radius: var(--sw-radius-control);
+  background-color: var(--color-neutral-white);
+  padding: var(--_pad-y) calc(16 / 16 * 1rem) var(--_pad-y) calc(48 / 16 * 1rem);
+  color: inherit;
+  font: inherit;
+}
+
+.sw-search-box__select + .sw-search-box__input > .sw-search-box__input-control {
+  margin-left: calc(-1 / 16 * 1rem);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.sw-search-box__input-control::-webkit-search-cancel-button {
+  display: none;
+}
+
+.sw-search-box__input-control::placeholder {
+  color: var(--color-neutral-solid-gray-600);
+}
+
+/* 枠を 1px 重ねているため、ホバー中とフォーカス中のものを前に出して枠全体を見せる。 */
+@media (hover: hover) {
+  .sw-search-box__select-control:hover,
+  .sw-search-box__input-control:hover {
+    position: relative;
+    z-index: 1;
+    border-color: var(--color-neutral-black);
+  }
+}
+
+.sw-search-box__select-control:focus-visible,
+.sw-search-box__input-control:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+
+/* 入力欄に 12rem を残して並べられない幅では、選択欄と入力欄を縦に積む。 */
+@container sw-search-box-fields (width < 24rem) {
+  .sw-search-box__select,
+  .sw-search-box__input {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .sw-search-box__select-control {
+    border-radius: var(--sw-radius-control) var(--sw-radius-control) 0 0;
+  }
+
+  .sw-search-box__select + .sw-search-box__input > .sw-search-box__input-control {
+    margin-top: calc(-1 / 16 * 1rem);
+    margin-left: 0;
+    border-radius: 0 0 var(--sw-radius-control) var(--sw-radius-control);
+  }
+}
+
+.sw-search-box__submit {
+  grid-area: submit;
+  align-self: end;
+}
+
+/* ボタンを横に置くと入力欄が 12rem を下回る幅では、ボタンを下の行の右端へ送る。 */
+@container sw-search-box (width < 20rem) {
+  .sw-search-box__fields {
+    grid-column: 1 / -1;
+  }
+
+  .sw-search-box__submit {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: calc(16 / 16 * 1rem);
+  }
+
+  .sw-search-box__detail {
+    grid-row: 3;
+  }
+}
+
+/* 詳細検索。中にはディスクロージャーを置く。開いている間は詳細側の実行ボタンを使うため、上の実行ボタンは隠す。 */
+.sw-search-box__detail {
+  grid-area: detail;
+  margin-top: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+}
+
+.sw-search-box:has(> .sw-search-box__detail details[open]) > .sw-search-box__submit {
+  visibility: hidden;
+}
+
+@media (forced-colors: active) {
+  .sw-search-box__input-icon {
+    color: CanvasText;
   }
 }
 

@@ -76,6 +76,8 @@ export const PATTERN_CARDS = [
 export const EXTENSION_CARDS = [
   { dir: 'radio-group', file: 'radio-group', title: 'ラジオグループ', cat: '入力', wide: true, keywords: 'スイッチ トグル セグメント 切り替え 二択',
     note: 'スイッチの代わりに使う。どちらの状態かを、つまみの位置ではなく選択肢の言葉で示す。' },
+  { dir: 'search-box', file: 'search-box', title: '検索ボックス（独自）', cat: '入力', wide: true, keywords: '検索 絞り込み フィルタ',
+    note: 'DADS の検索ボックスの代わりに使う。狭い幅では選択欄と入力欄を縦に積み、はみ出さない。' },
   { dir: 'statusbar', file: 'statusbar', title: 'ステータスバー', cat: '状態表示', wide: true, keywords: '保存状態 処理中 通知' },
   { dir: 'transient', file: 'snackbar', title: '下部アプリ通知', cat: '状態表示', minHeight: 360, keywords: 'スナックバー 元に戻す 取り消し 通知',
     note: 'ステータスバーの代わりに、縦に狭い画面で使う。上部アプリ通知とは併用しない。' },
