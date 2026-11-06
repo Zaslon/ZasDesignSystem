@@ -86,20 +86,22 @@ date: 2026-11-05
 
 | 段階 | ライト | 値 | ダーク | 値 |
 |---|---|---|---|---|
-| 0 | `bg-light-0` | `#ffffff` | `bg-dark-0` | `#000000` |
-| 1 | `bg-light-1` | `#f2f2f2` | `bg-dark-1` | `#191919` |
-| 2 | `bg-light-2` | `#f2f2f2` | `bg-dark-2` | `#262626` |
+| 0 | `bg-light-0` | `#ffffff` | `bg-dark-0` | `#181818` |
+| 1 | `bg-light-1` | `#f2f2f2` | `bg-dark-1` | `#212121` |
+| 2 | `bg-light-2` | `#f2f2f2` | `bg-dark-2` | `#2a2a2a` |
 | 3 | `bg-light-3` | `#f2f2f2` | `bg-dark-3` | `#333333` |
 
 ライトは段階 1〜3 を同じ値（`gray-50` と同じ）とする。白の背景の上では、段階ごとに暗くしなくても枠線と影で前後が分かるため。
 
-ダークの段階 0 と 3 は固定し（`black`、`gray-800` と同じ値）、段階 1 と 2 は `bg-dark-gamma` から計算する。段階 n の明るさ（CIE L\*）を、段階 3 の L\* ×（n ÷ 3）^γ とする。
+ダークの段階 0 と 3 は固定し、段階 1 と 2 は `bg-dark-gamma` から計算する。段階 n の明るさ（CIE L\*）を、段階 0 の L\* +（段階 3 の L\* − 段階 0 の L\*）×（n ÷ 3）^γ とする。
+
+段階 0 は `black` にせず、グレーとする。真っ黒の背景に白の文字を載せると明暗差が大きすぎ、目が疲れるため。`#181818` より明るくすると、ダークの `color-accent-fill` と `color-success-fill` の `color-surface` との比が 3 を下回る。段階 3 は `gray-800` と同じ値とする。
 
 | トークン | 値 | 範囲 |
 |---|---|---|
-| `bg-dark-gamma` | `0.8` | 0.5〜1.5 |
+| `bg-dark-gamma` | `1` | 0.5〜1.5 |
 
-γ を小さくすると段階 1 が明るくなり、段階 1 と 2 の差が縮む。γ を大きくすると段階 1 が黒に近づき、上の段階ほど差が開く。γ を変えたら「余裕の少ない組み合わせ」を検算し直す。0.8 より小さくすると、`color-destructive` と `color-border` の `color-surface` との比が 3 を下回る。
+γ を小さくすると段階 1 が明るくなり、段階 1 と 2 の差が縮む。γ を大きくすると段階 1 が黒に近づき、上の段階ほど差が開く。γ を変えたら「余裕の少ない組み合わせ」を検算し直す。1 より小さくすると、`color-accent-fill` と `color-success-fill` の `color-surface` との比が 3 を下回る。
 
 ## 色の役割
 
@@ -120,7 +122,7 @@ date: 2026-11-05
 | `color-overlay` | モーダル表示中の背面を覆う色 | `black` 50% | `black` 70% |
 | `color-text` | 本文の文字 | `black` | `white` |
 | `color-text-secondary` | 補足説明の文字 | `gray-600` | `gray-300` |
-| `color-border` | 区切り線・枠線 | `gray-500` | `gray-600` |
+| `color-border` | 区切り線・枠線 | `gray-500` | `gray-536` |
 | `color-accent` | 文字・枠に使うアクセント（選択中の文字、スピナー等） | `key-700` | `key-300` |
 | `color-accent-fill` | 塗りに使うアクセント（主ボタン、チェック・ラジオのオン、プログレスバー、固定配置ボタン） | `key-900` | `key-600` |
 | `color-accent-fill-hover` | `color-accent-fill` のホバー時 | `key-1000` | `key-700` |
@@ -141,8 +143,9 @@ date: 2026-11-05
 
 塗りの上の文字と印は、ライトとダークのどちらも `white` とする。ボタンの文字、チェックの印、白抜きのアイコン、チップ、バッジ、選択中の日付が該当する。
 
-- ダークの `color-accent-fill` の `key-600` は、白で 4.5:1 を確保できる最も明るい段階である。`color-surface` との比は 3.28 で、DADS がキーカラーと背景に求める 4.5:1 には届かない。白で両方を満たす段階は無いため、文字以外の基準である 3:1 を満たす値とする。
+- ダークの `color-accent-fill` の `key-600` は、白で 4.5:1 を確保できる最も明るい段階である。`color-surface` との比は 3.01 で、DADS がキーカラーと背景に求める 4.5:1 には届かない。白で両方を満たす段階は無いため、文字以外の基準である 3:1 を満たす値とする。
 - 意味色の塗りは、ライトと同じ値で両方の基準を満たすため、ダークでも変えない。
+- ダークの `color-destructive` は `red-800` とする。ライトの `red-900` は `color-surface` との比が 2.78 で 3 に届かない。`red-800` の白との比は 4.60 である。
 - `color-notification-*` はこの定めの対象外とする。図形に穴を開けて背景を見せるアイコンで、穴の色は置く面で決まる。暗い塗りにすると、ステータスバーの強調の色の上で 3:1 に届かない。
 - 下部アプリ通知の面は反転面であり、塗りとして扱わない（[下部アプリ通知](#下部アプリ通知コード読み込み)）。
 
@@ -150,19 +153,19 @@ date: 2026-11-05
 
 | トークン | 役割 | ライト | ダーク |
 |---|---|---|---|
-| `color-button` | ボタン背景 | `white` | `black` |
+| `color-button` | ボタン背景 | `white` | `bg-dark-0` |
 | `color-button-text` | ボタン文字 | `key-900` | `key-300` |
 | `color-button-border` | ボタン枠 | `key-900` | `key-300` |
 | `color-button-hover` | ボタンのホバー時の背景 | `key-200` | `key-900` |
 | `color-button-active` | ボタンの押下時の背景 | `key-300` | `key-800` |
 | `color-button-text-hover` | ボタンのホバー時の文字と枠 | `key-1000` | `key-200` |
 | `color-button-text-active` | ボタンの押下時の文字と枠 | `key-1200` | `key-100` |
-| `color-input-background` | テキスト入力欄の背景 | `white` | `black` |
+| `color-input-background` | テキスト入力欄の背景 | `white` | `bg-dark-0` |
 | `color-input-border` | テキスト入力欄の枠 | `gray-536` | `gray-500` |
 | `color-disabled` | 無効要素の背景 | `gray-300` | `gray-700` |
 | `color-on-disabled` | `color-disabled` の上の文字 | `gray-50` | `gray-300` |
 | `color-disabled-text` | 背景を塗らない無効要素の文字 | `gray-300` | `gray-600` |
-| `color-destructive` | 警告ボタン背景 | `red-900` | `red-900` |
+| `color-destructive` | 警告ボタン背景 | `red-900` | `red-800` |
 | `color-destructive-hover` | 警告ボタンのホバー時の背景 | `red-1000` | `red-1000` |
 | `color-destructive-active` | 警告ボタンの押下時の背景 | `red-1200` | `red-1100` |
 | `color-on-destructive` | 警告ボタン文字 | `white` | `white` |
@@ -188,7 +191,7 @@ date: 2026-11-05
 ダークは DADS に定義が無いため、独自に定める。
 
 - 塗りのボタンはライトと同じ白文字とし、ホバーと押下で背景を暗くする。明るくすると文字との比が下がるため。
-- `color-destructive-active` のダークを `red-1200` としないのは、黒の背景との比が 1.52 まで下がり、押している間にボタンの形が見えにくくなるため。
+- `color-destructive-active` のダークを `red-1200` としないのは、`color-surface` との比が 1.16 まで下がり、押している間にボタンの形が見えにくくなるため。
 - 枠のボタンは暗い背景に明るい文字を載せるので、ホバーと押下で文字を明るくする。
 
 トークン名を `warning` としないのは、DADS の警告は黄・橙で、赤はエラーを表すため。rules.md の「警告ボタン」はこのトークンで塗る。
@@ -250,24 +253,25 @@ date: 2026-11-05
 
 ### 余裕の少ない組み合わせ
 
-次の組み合わせは基準に近い。周辺の値を変えるときは検算し直す。ダークの `color-surface` の比は `bg-dark-gamma` が 0.8 のときの値。
+次の組み合わせは基準に近い。周辺の値を変えるときは検算し直す。ダークの `color-surface` の比は `bg-dark-gamma` が 1 のときの値。
 
 | 組み合わせ | テーマ | 比 | 基準 |
 |---|---|---|---|
-| `color-destructive` / `color-surface` | ダーク | 3.03 | 3 |
-| `color-border` / `color-surface` | ダーク | 3.06 | 3 |
-| `color-accent-fill` / `color-surface` | ダーク | 3.28 | 3 |
-| `color-success-fill` / `color-surface` | ダーク | 3.29 | 3 |
-| `color-neutral-fill` / `color-surface` | ダーク | 3.87 | 3 |
-| `color-warning-fill` / `color-surface` | ダーク | 3.88 | 3 |
+| `color-accent-fill` / `color-surface` | ダーク | 3.01 | 3 |
+| `color-success-fill` / `color-surface` | ダーク | 3.01 | 3 |
+| `color-destructive` / `color-surface` | ダーク | 3.50 | 3 |
+| `color-border` / `color-surface` | ダーク | 3.55 | 3 |
+| `color-neutral-fill` / `color-surface` | ダーク | 3.55 | 3 |
+| `color-warning-fill` / `color-surface` | ダーク | 3.55 | 3 |
+| `color-on-accent-fill` / `color-destructive` | ダーク | 4.60 | 4.5 |
 | `color-on-accent-fill` / `color-warning-fill` | 両方 | 4.54 | 4.5 |
 | `color-on-accent-fill` / `color-neutral-fill` | 両方 | 4.54 | 4.5 |
 | `color-text-secondary` / `color-surface` | ライト | 5.13 | 4.5 |
 | `color-on-accent-fill` / `color-accent-fill` | ダーク | 5.35 | 4.5 |
-| `color-accent-fill-hover` / `color-surface` | ダーク | 2.36 | 3 |
-| `color-accent-fill-active` / `color-surface` | ダーク | 1.90 | 3 |
-| `color-destructive-hover` / `color-surface` | ダーク | 2.25 | 3 |
-| `color-destructive-active` / `color-surface` | ダーク | 1.67 | 3 |
+| `color-accent-fill-hover` / `color-surface` | ダーク | 2.16 | 3 |
+| `color-accent-fill-active` / `color-surface` | ダーク | 1.74 | 3 |
+| `color-destructive-hover` / `color-surface` | ダーク | 2.06 | 3 |
+| `color-destructive-active` / `color-surface` | ダーク | 1.53 | 3 |
 
 ダークのホバーと押下の背景は `color-surface` との比が基準を下回るが、ポインターを載せている間と押している間だけの表示であり、文字との比は 7.45 以上ある。
 
@@ -275,13 +279,13 @@ date: 2026-11-05
 
 | 組み合わせ | `color-surface-2` | `color-surface-3` |
 |---|---|---|
-| `color-destructive` | 2.61 | 2.18 |
-| `color-border` | 2.64 | 2.20 |
-| `color-accent-fill` | 2.83 | 2.36 |
-| `color-success-fill` | 2.83 | 2.36 |
-| `color-neutral-fill` | 3.33 | 2.78 |
-| `color-warning-fill` | 3.34 | 2.79 |
-| `color-text-secondary` | 7.22 | 6.03 |
+| `color-accent-fill` | 2.68 | 2.36 |
+| `color-success-fill` | 2.68 | 2.36 |
+| `color-destructive` | 3.12 | 2.75 |
+| `color-border` | 3.16 | 2.78 |
+| `color-neutral-fill` | 3.16 | 2.78 |
+| `color-warning-fill` | 3.16 | 2.79 |
+| `color-text-secondary` | 6.85 | 6.03 |
 
 ## 高コントラストモード
 
@@ -391,11 +395,11 @@ Android では、dp で指定した寸法は `ui-scale` にも OS の文字サ�
 |---|---|---|
 | `elevation-overlay` | `0 4 16 3 rgba(0,0,0,0.1)` と `0 1 6 0 rgba(0,0,0,0.3)` の 2 つを重ねる（DADS の `elevation-3`）。ライトとダークで同じ | 上部アプリ通知、下部アプリ通知、ドロワーの影 |
 
-影を付けても枠線は省かない。影は重なりを補う表示であり、面の境界は枠線が担う。ダークは背景が黒で影が見えないため、枠線で示す。高コントラストモードでは影を使わない（[rules.md「高コントラストモード」](../rules.md#高コントラストモード)）。
+影を付けても枠線は省かない。影は重なりを補う表示であり、面の境界は枠線が担う。ダークは背景が暗く影が見えにくいため、枠線で示す。高コントラストモードでは影を使わない（[rules.md「高コントラストモード」](../rules.md#高コントラストモード)）。
 
 ### 面の段階（エレベーション）
 
-重なる面は段階を持ち、手前の段階ほどダークで背景を明るくする。ダークは背景が黒で影が見えず、面どうしの前後が分かりにくいため。ライトは段階によらず同じ値とし、前後は枠線と、許可した要素の影で示す。
+重なる面は段階を持ち、手前の段階ほどダークで背景を明るくする。ダークは背景が暗く影が見えにくく、面どうしの前後が分かりにくいため。ライトは段階によらず同じ値とし、前後は枠線と、許可した要素の影で示す。
 
 | 段階 | 背景 | 対象 |
 |---|---|---|
@@ -408,7 +412,7 @@ Android では、dp で指定した寸法は `ui-scale` にも OS の文字サ�
 
 各段階の値は「背景の階調」に定める。
 
-重なりの順は、奥から段階 0〜2、`color-overlay`、段階 3 とする。隣り合う段階の明暗差はライトで 1.12（段階 0 と 1）、ダークで 1.16〜1.20 しかない。面の境界には必ず `color-border` を引く。
+重なりの順は、奥から段階 0〜2、`color-overlay`、段階 3 とする。隣り合う段階の明暗差はライトで 1.12（段階 0 と 1）、ダークで 1.10〜1.14 しかない。面の境界には必ず `color-border` を引く。
 
 ## 寸法
 

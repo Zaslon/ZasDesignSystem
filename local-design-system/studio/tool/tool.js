@@ -55,7 +55,7 @@ const NUM_GROUPS = [
   ['文字サイズの倍率', '調整層で DADS の部品にも適用します。rem で作られた余白と寸法も比例します。', [
     ['--sw-ui-scale', 'ui-scale', 1, 2, 0.05, '倍']
   ]],
-  ['ダークの背景の階調', '段階 0（黒）と段階 3（gray-800）は固定し、段階 1・2 の明るさ（L*）を 段階 3 の L* ×（段階 ÷ 3）^γ で決めます。', [
+  ['ダークの背景の階調', '段階 0（#181818）と段階 3（gray-800）は固定し、段階 1・2 の明るさ（L*）を 段階 0 の L* +（段階 3 と段階 0 の L* の差）×（段階 ÷ 3）^γ で決めます。', [
     ['--sw-bg-dark-gamma', 'γ', 0.5, 1.5, 0.05, '']
   ]],
   ['角丸', '調整層で DADS の部品にも適用します。', [
@@ -161,7 +161,7 @@ const makeDads = () => ({
     '--sw-color-code-background': dadsHex('--color-neutral-solid-gray-50'),
     '--sw-color-skeleton-base': dadsHex('--color-neutral-solid-gray-100'),
     '--sw-color-skeleton-shine': dadsHex('--color-neutral-solid-gray-50'),
-    '--sw-ui-scale': 1, '--sw-bg-dark-gamma': 0.8, '--sw-radius-control': 8, '--sw-radius-chip': 8, '--sw-radius-card': 12
+    '--sw-ui-scale': 1, '--sw-bg-dark-gamma': 1, '--sw-radius-control': 8, '--sw-radius-chip': 8, '--sw-radius-card': 12
   }
 });
 
@@ -215,16 +215,20 @@ const INITIAL = makeLocal();
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200];
 /* 段階ごとの写し先。tokens.md の枠のボタン（900→300、1000→200、1200→100）、ホバー背景（200→900）、押下背景（300→800）、選択背景（100→1000）に合わせた。塗りは darkFillCss。 */
 const DARK_KEY = { 50: 1100, 100: 1000, 200: 900, 300: 800, 400: 700, 500: 600, 600: 500, 700: 400, 800: 400, 900: 300, 1000: 200, 1100: 100, 1200: 100 };
-/* 枠と文字は tokens.md（枠 500→600、入力枠 536→500、補足文字 600→300、無効背景 300→700）に合わせた。本文は white。 */
-const DARK_GRAY = { 50: 900, 100: 800, 200: 700, 300: 700, 400: 500, 420: 600, 500: 600, 536: 500, 600: 300, 700: 200, 800: 'white', 900: 'white' };
+/* 枠と文字は tokens.md（枠 500→536、入力枠 536→500、補足文字 600→300、無効背景 300→700）に合わせた。本文は white。
+ * 50 はホバー等の淡い面に使われ、gray-900 では背景の bg-dark-0 と見分けられないため、darkCss で bg-dark-2 に向ける。 */
+const DARK_GRAY = { 50: 900, 100: 800, 200: 700, 300: 700, 400: 500, 420: 600, 500: 536, 536: 500, 600: 300, 700: 200, 800: 'white', 900: 'white' };
 const mirrorStep = s => STEPS[STEPS.length - 1 - STEPS.indexOf(s)];
 /* 黄はフォーカス表示（yellow-300）が全部品で使うため入れ替えない。青はキーカラーに連動する。 */
 const DARK_FAMILIES = ['green', 'red', 'orange', 'cyan', 'magenta', 'purple', 'lime', 'light-blue'];
 
-/* tokens.md「背景の階調」。段階 0 と 3 は固定し、間を L* のべき乗で埋める。 */
+/* tokens.md「背景の階調」。段階 0 と 3 は固定し、間を L* のべき乗で埋める。
+ * 段階 0 は黒にしない。黒は目が疲れるため。これより明るくすると、key-600 等の塗りと color-surface の比が 3 を下回る。 */
+const BG_DARK_0 = '#181818';
 function bgDarkScale(t) {
   const top = dadsHex('--color-neutral-solid-gray-800'), g = t.tokens['--sw-bg-dark-gamma'];
-  return ['#000000', ...[1, 2].map(n => grayFromLstar(lstar(lum(top)) * (n / 3) ** g)), top];
+  const l0 = lstar(lum(BG_DARK_0)), l3 = lstar(lum(top));
+  return [BG_DARK_0, ...[1, 2].map(n => grayFromLstar(l0 + (l3 - l0) * (n / 3) ** g)), top];
 }
 
 function darkValues(t) {
@@ -234,13 +238,13 @@ function darkValues(t) {
   const bg = bgDarkScale(t);
   return {
     background: bg[0], text: '#FFFFFF',
-    textSecondary: G(300), border: G(600), selectedBackground: K(1000), inputBorder: G(500), disabledText: G(600),
+    textSecondary: G(300), border: G(536), selectedBackground: K(1000), inputBorder: G(500), disabledText: G(600),
     scrollbarTrack: G(800), scrollbarThumb: G(400),
     surface: bg[1], surface2: bg[2], surface3: bg[3], overlay: DADS['--color-neutral-opacity-gray-700'],
     link: K(300), linkHover: K(200), linkActive: P('orange', 300), linkVisited: P('magenta', 300),
     accentFill: K(600), accentFillHover: K(700), accentFillActive: K(800), onFill: '#FFFFFF', onDisabled: G(300),
     successFill: P('green', 800), warningFill: P('yellow', 900), neutralFill: G(536),
-    destructive: P('red', 900), destructiveHover: P('red', 1000), destructiveActive: P('red', 1100),
+    destructive: P('red', 800), destructiveHover: P('red', 1000), destructiveActive: P('red', 1100),
     destructiveOutline: P('red', 300), destructiveOutlineHover: P('red', 200), destructiveOutlineActive: P('red', 100),
     destructiveOutlineHoverBackground: P('red', 1100), destructiveOutlineActiveBackground: P('red', 1000),
     statusbarBackground: bg[1], statusbarText: '#FFFFFF',
@@ -254,8 +258,11 @@ function darkValues(t) {
 }
 
 function darkCss(t) {
-  const d = darkValues(t), lines = ['  color-scheme: dark;', '  --color-neutral-white: #000000;', '  --color-neutral-black: #FFFFFF;'];
-  for (const [step, to] of Object.entries(DARK_GRAY)) lines.push(`  --color-neutral-solid-gray-${step}: ${to === 'white' ? '#FFFFFF' : dadsHex(`--color-neutral-solid-gray-${to}`)};`);
+  const d = darkValues(t), lines = ['  color-scheme: dark;', `  --color-neutral-white: ${d.background};`, '  --color-neutral-black: #FFFFFF;'];
+  for (const [step, to] of Object.entries(DARK_GRAY)) {
+    const value = step === '50' ? d.surface2 : to === 'white' ? '#FFFFFF' : dadsHex(`--color-neutral-solid-gray-${to}`);
+    lines.push(`  --color-neutral-solid-gray-${step}: ${value};`);
+  }
   for (const step of STEPS) lines.push(`  --color-key-${step}: ${t.tokens[`--color-key-${DARK_KEY[step]}`]};`);
   for (const family of DARK_FAMILIES) {
     for (const step of STEPS) {
@@ -612,11 +619,11 @@ function darkContrastRows(t) {
   add('塗りボタン', '通常', d.onFill, d.accentFill, 'text');
   add('塗りボタン', 'ホバー', d.onFill, d.accentFillHover, 'text');
   add('塗りボタン', '押下', d.onFill, d.accentFillActive, 'text');
-  add('塗りボタン', '面 × 黒', d.accentFill, B, 'non-text');
+  add('塗りボタン', '面 × 背景', d.accentFill, B, 'non-text');
   add('塗りボタン', '面 × 面の色', d.accentFill, S, 'non-text');
   for (const [label, fill] of [['成功', d.successFill], ['警告', d.warningFill], ['グレー', d.neutralFill]]) {
     add('塗り', `白 × ${label}`, d.onFill, fill, 'text');
-    add('塗り', `${label} × 黒`, fill, B, 'non-text');
+    add('塗り', `${label} × 背景`, fill, B, 'non-text');
     add('塗り', `${label} × 面の色`, fill, S, 'non-text');
   }
   add('フォーカス', '黒の文字 × 黄', '#000000', Y, 'text');
@@ -630,15 +637,15 @@ function darkContrastRows(t) {
   add('リンク', '訪問済み', d.linkVisited, B, 'text');
   add('リンク', 'ホバー', d.linkHover, B, 'text');
   add('リンク', '押下', d.linkActive, B, 'text');
-  add('エラー', '文字 × 黒', d.errorText, B, 'text');
-  add('エラー', '枠 × 黒', d.errorText, B, 'non-text');
-  add('成功', '文字 × 黒', d.successText, B, 'text');
-  add('警告', '文字（黄）× 黒', d.warningYellow, B, 'text');
-  add('警告', '文字（橙）× 黒', d.warningOrange, B, 'text');
+  add('エラー', '文字 × 背景', d.errorText, B, 'text');
+  add('エラー', '枠 × 背景', d.errorText, B, 'non-text');
+  add('成功', '文字 × 背景', d.successText, B, 'text');
+  add('警告', '文字（黄）× 背景', d.warningYellow, B, 'text');
+  add('警告', '文字（橙）× 背景', d.warningOrange, B, 'text');
   add('警告ボタン', '通常', T, d.destructive, 'text', 'extension');
   add('警告ボタン', 'ホバー', T, d.destructiveHover, 'text', 'extension');
   add('警告ボタン', '押下', T, d.destructiveActive, 'text', 'extension');
-  add('警告ボタン', '面 × 黒', d.destructive, B, 'non-text', 'extension');
+  add('警告ボタン', '面 × 背景', d.destructive, B, 'non-text', 'extension');
   add('警告ボタン', '面 × 面の色', d.destructive, S, 'non-text', 'extension');
   add('警告ボタン（枠）', '通常', d.destructiveOutline, B, 'text', 'extension');
   add('警告ボタン（枠）', 'ホバー', d.destructiveOutlineHover, d.destructiveOutlineHoverBackground, 'text', 'extension');
@@ -1001,9 +1008,20 @@ ${forced}
 `;
 }
 
+/* ダークの値は darkCss の :root の定義から取る。そこで定義し直さないトークンは、ライトと同じ値のまま使われる。 */
+function darkTokenMap(t) {
+  const bg = bgDarkScale(t), root = darkCss(t).split('\n}')[0];
+  const map = {};
+  for (const m of root.matchAll(/(--[a-z0-9-]+): ([^;]+);/g)) map[m[1]] = m[2].replace(/var\(--sw-bg-dark-(\d)\)/, (_, n) => bg[n]);
+  return map;
+}
+
 function exportMarkdown() {
-  const rows = contrastRows(state);
-  const tokenRow = name => `| \`${name}\` | ${TOKENS_MD[name] ? `\`${TOKENS_MD[name]}\`` : '（tokens.md に未定義）'} | \`${state.tokens[name]}\` |`;
+  const rows = contrastRows(state), darkRows = contrastRows(state, true), dark = darkTokenMap(state), bg = bgDarkScale(state);
+  const tokenRow = name => `| \`${name}\` | ${TOKENS_MD[name] ? `\`${TOKENS_MD[name]}\`` : '（tokens.md に未定義）'} | \`${state.tokens[name]}\` | \`${dark[name] ?? state.tokens[name]}\` |`;
+  const contrastTable = list => `| 由来 | 対象 | 状態 | 前景 | 背景 | 基準 | 比 | 結果 |
+|---|---|---|---|---|---|---|---|
+${list.map(r => `| ${ORIGINS[r.origin][0]} | ${r.g} | ${r.s} | \`${r.fg}\` | \`${r.bg}\` | ${r.kind === 'text' ? '文字' : '非テキスト'} ${r.min}:1 | ${r.ratio.toFixed(2)}:1 | ${r.pass ? '✓ 合格' : '✕ 不足'} |`).join('\n')}`;
   const dadsNames = DADS_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0]);
   const extNames = [...NUM_SPECS.map(s => s[0]), ...EXT_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0])];
   const diff = diffEntries();
@@ -1013,27 +1031,35 @@ Local Design Studio v${VERSION} で生成（${new Date().toLocaleString('ja-JP')
 
 ## DADS のトークン
 
-| CSS 変数 | tokens.md | 値 |
-|---|---|---|
+| CSS 変数 | tokens.md | ライト | ダーク |
+|---|---|---|---|
 ${dadsNames.map(tokenRow).join('\n')}
 
 書体：${state.font} ／ エレベーション：${state.elevation} ／ 調整層：${state.adjust ? '適用' : '不適用'}
 
 ## 独自拡張のトークン
 
+| CSS 変数 | tokens.md | ライト | ダーク |
+|---|---|---|---|
+${extNames.map(tokenRow).join('\n')}
+
+## ダークの背景の階調
+
 | CSS 変数 | tokens.md | 値 |
 |---|---|---|
-${extNames.map(tokenRow).join('\n')}
+${bg.map((hex, n) => `| \`--sw-bg-dark-${n}\` | \`bg-dark-${n}\` | \`${hex}\` |`).join('\n')}
 
 ## DADS 既定との差分（${diff.length} 件）
 
 ${diff.length ? diff.map(c => `- \`${c.name}\`：\`${c.from}\` → \`${c.to}\``).join('\n') : 'なし'}
 
-## コントラスト（状態別）
+## コントラスト（状態別・ライト）
 
-| 由来 | 対象 | 状態 | 前景 | 背景 | 基準 | 比 | 結果 |
-|---|---|---|---|---|---|---|---|
-${rows.map(r => `| ${ORIGINS[r.origin][0]} | ${r.g} | ${r.s} | \`${r.fg}\` | \`${r.bg}\` | ${r.kind === 'text' ? '文字' : '非テキスト'} ${r.min}:1 | ${r.ratio.toFixed(2)}:1 | ${r.pass ? '✓ 合格' : '✕ 不足'} |`).join('\n')}
+${contrastTable(rows)}
+
+## コントラスト（状態別・ダーク）
+
+${contrastTable(darkRows)}
 
 ## 出典
 
