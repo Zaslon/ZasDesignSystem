@@ -1,13 +1,13 @@
 ---
 title: "UIガイドライン：実装（Android）"
-date: 2026-11-04
+date: 2026-11-07
 ---
 
-Android 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
+Android 固有の実装方針。共通事項は [common.md](common.md) に従う。
 
 ## 配色
 
-[tokens.md「色の役割」](../local-design-system/tokens.md#色の役割)を、Material の `colorScheme` に次のとおり割り当てる。
+Material の `colorScheme` に、共通トークンを割り当てる。
 
 | `colorScheme` | トークン |
 |---|---|
@@ -20,42 +20,31 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 | `surfaceContainerHigh` | `color-surface-3`（`AlertDialog`） |
 | `outline` | `color-border` |
 
-## 戻る
+## 戻るとキャンセル
 
-対応規則：[rules.md「『戻る』『進む』と『上へ』を区別する」](../rules.md#「戻る」「進む」と「上へ」を区別する)
+- アプリバー左端の戻るは OS の戻る操作と同じ動作にする。
+- 画面遷移の中心へ戻るときは、戻る動作は変えず、ホームへ戻る操作を別に置く。
+- 破棄を伴う画面では、「戻る」を「キャンセル」に見せる。OS の戻る操作も確認を入れる。
 
-- 上部バー（アプリバー）左端のボタンは「戻る」とし、OS の戻る操作と同じく直前の画面へ移動する。Android 公式の指針でも、アプリ内では両者は同じ動作とされている。
-- 遷移の中心の画面（ホーム）へ一度で移動させたい場合は、「戻る」の動作を変えず、上部バーにホームボタンを別に置く。
-- 入力内容の破棄を伴う画面では、破棄されるものがある間は「戻る」を「キャンセル」の表示に変える。OS の戻る操作も `BackHandler` で受け、「キャンセル」と同じく確認する（[rules.md「破棄を伴う操作を『戻る』と同じ見た目にしない」](../rules.md#破棄を伴う操作を「戻る」と同じ見た目にしない)）。
+## 通知
 
-## ステータスバー
-
-対応規則：[rules.md「ステータスバーで現在の状態を示す」](../rules.md#ステータスバーで現在の状態を示す)
-
-- 縦に狭い画面のステータスバーは、下部アプリ通知とし、Material の Snackbar で実装する。どの画面でも通知が見えるよう、全画面の `Scaffold` に同じ `SnackbarHostState` を渡す。
-- 表示は [common.md「ステータスバー」](common.md#ステータスバー) の SSIP コードとの対応に従う。Semantic と Interruption は `SnackbarVisuals` を実装したクラスで持たせ、`SnackbarHost` の中で `Snackbar` にアイコンと色を与える。`showSnackbar` の文字列だけでは渡せない。
-- 強調する失敗の通知は、`errorContainer` / `onErrorContainer` で色を変える。成功と警告に対応する `colorScheme` は無いため、`color-statusbar-success` / `-warning` を直接使う。
-- R の表示（処理中等）は、`SnackbarDuration.Indefinite` で出し、解決したら取り下げる。
-- 「元に戻す」等のボタン付きの通知は、標準では押すまで消えず、後の通知が出られなくなる。`SnackbarDuration.Long` を指定して消す。
-- Persistence が A のメッセージは Snackbar で出さない。画面内のバナーか `AlertDialog` で示す。
-- 上部アプリ通知は使わない。Android の標準 API である `Toast` は、下部アプリ通知（Snackbar）との併用になるうえ、ボタンを置けないため使わない。
-- Snackbar の影は Material の標準のままでよい（[tokens.md「奥行き」](../local-design-system/tokens.md#奥行き)が許可している）。
+- 縦に狭い画面では Snackbar を使う。画面遷移後も通知が見えるよう、画面間で同じ `SnackbarHostState` を共有する。
+- SSIP の Semantic と Interruption は通知の見た目に渡し、Snackbar のアイコンと色を切り替える。`showSnackbar` の文字列だけではこの情報を渡せないため、`SnackbarVisuals` を実装した型などで保持する。
+- 強調する失敗には `errorContainer` / `onErrorContainer` を使い、成功・警告には `color-statusbar-success` / `color-statusbar-warning` を使う。
+- `R` は `SnackbarDuration.Indefinite`、ボタン付き通知は `Long` で表示する。
+- `A` は Snackbar では出さず、画面内バナーまたは `AlertDialog` で出す。
+- `Toast` は使わない。Snackbar と通知が二重になり、操作ボタンも付けられない。
+- Snackbar の影は Material 標準を使ってよい。
 
 ## 固定配置ボタン
 
-固定配置ボタンは、画面の上に浮かび、画面をスクロールしても位置の変わらない丸いボタンを指す（Material Design の FAB に当たる）。
-
-- 【推奨】同時に 1 つだけ表示する。画面の右下に置き、アクセントカラー（塗り用）で塗る。
-- 【必須】その画面で最も望まれる典型的な操作を割り当てる。例えば辞書アプリの単語の一覧では「単語を追加」、例文の一覧では「例文を追加」とする。
-- 【必須】一覧と詳細を横に並べる広い画面でも、画面全体で 1 つとする。
-- 【任意】操作が使えない間は、無効表示にするか隠す。一時的に操作不能なら「操作不可の要素も隠さず、状態を示す」（[rules.md](../rules.md#操作不可の要素も隠さず、状態を示す)）に従い無効表示が望ましい。その画面では不要な機能（例：設定画面内の通常画面の機能）に割り当てられているなら非表示でよい。
-
-- `FloatingActionButton` で実装する。
-- 色は `colorScheme.primary` / `onPrimary` とする。`FloatingActionButton` の既定（`primaryContainer`）は淡く、他のボタンに紛れる。
-- `FloatingActionButton` には `enabled` が無い。無効表示にする間は、色を `color-disabled` / `color-on-disabled` にし、押しても何もせず、`semantics { disabled() }` を付ける。`focusProperties { canFocus = false }` も付ける。付けないと Tab で選択できてしまう。
+- 画面右下に 1 つだけ置く。
+- 画面で最も典型的な操作を割り当てる（例：一覧で項目を追加する）。一覧と詳細を並べる場合も画面全体で 1 つとする。
+- 操作不能時は無効表示にし、Tab でも選択できないようにする。
+- 実装は `FloatingActionButton`。色は `colorScheme.primary` / `onPrimary` とする。
+- `FloatingActionButton` に `enabled` がない場合、無効状態ではクリック処理を行わず、`semantics { disabled() }` と `focusProperties { canFocus = false }` を設定する。
 
 ## チェックボックス
 
-対応規則：[rules.md「操作要素を小さくしない」](../rules.md#操作要素を小さくしない)
-
-- 項目名や説明文を押しても切り替わるよう、行全体に `Modifier.toggleable(role = Role.Checkbox)` を付け、`Checkbox` 自体の `onCheckedChange` は `null` にする。
+- 項目名や説明文を押しても切り替わるようにする。
+- 行全体に `Modifier.toggleable(role = Role.Checkbox)` を付け、`Checkbox` 自体の `onCheckedChange` は `null` にする。
