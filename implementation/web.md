@@ -1,64 +1,143 @@
 ---
 title: "UIガイドライン：実装（Web）"
-date: 2026-11-07
+date: 2026-11-06
 ---
 
-Web 固有の実装方針。共通事項は [common.md](common.md) に従う。
+Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
 
-## 使う素材
+## 読み込むファイル
 
-- [../local-design-system/web/design-system.css](../local-design-system/web/design-system.css) を基準にする
-- [../local-design-system/web/high-contrast.css](../local-design-system/web/high-contrast.css) を高コントラスト用に使う
-- 独自部品は [../local-design-system/studio/extension/](../local-design-system/studio/extension/) の見本に合わせ、必要な CSS / JavaScript も同梱する
-- アイコンは [../local-design-system/icons/README.md](../local-design-system/icons/README.md) の SVG を使う
-- アプリには必要なファイルの写しを置き、直接編集しない。tokens は Local Design Studio の「エクスポート」>「Markdown」で出力し、CSS は [studio/README.md](../local-design-system/studio/README.md) の手順で再生成・出力する。
-- CSS は `design-system.css`、`high-contrast.css`、アプリの CSS の順で読み込む。アプリ側では見た目を上書きせず、配置・余白・幅を調整する。
-- 同梱するライセンス表示は [../local-design-system/README.md](../local-design-system/README.md) に従う。`design-system.css` 冒頭のライセンス文は削除しない。
+| ファイル | 内容 | 出所 |
+|---|---|---|
+| [design-system.css](../local-design-system/web/design-system.css) | DADS の部品、調整層、独自の部品、テーマ（ライト・ダーク） | Local Design Studio の書き出し「Web 用」 |
+| [high-contrast.css](../local-design-system/web/high-contrast.css) | 高コントラストモード | 手書き |
+| `studio/extension/components/*/*.js` | 独自の部品の JavaScript（上部アプリ通知、下部アプリ通知等） | [studio/extension/](../local-design-system/studio/extension/) |
+| `icons/svg/*.svg` | アイコン | [icons/](../local-design-system/icons/README.md) |
 
-## 実装ルール
+アプリには写しを置き、直接編集しない。値を変える場合は、Local Design Studio で調整して tokens.md を書き出し直したうえで、写し直す。design-system.css は、Local Design Studio を `node build.mjs` で生成し直したうえで、「書き出し」の「Web 用」で作る。
 
-- アプリの CSS は見た目を上書きせず、配置や間隔だけを調整する。
-- DADS 部品はクラス名・`data-*` 属性・読み上げ用要素を省略しない。
-- `command` / `commandfor` を使う場合は対応ブラウザを前提にする。ダイアログやドロワーは `showModal()` / `close()` を使う。
-- `color-background` を基準にしてテーマ切り替えを行う。
-- CSS では原色でなく役割トークン `--sw-color-*` を使う（例：`color-text` は `--sw-color-text`）。
+読み込みの順は design-system.css、high-contrast.css、アプリの CSS とする。design-system.css はカスケードレイヤー（`dads`、`adjust`、`ext`、`theme`）に入っているため、レイヤーに入れないアプリの CSS がどの値よりも優先される。
 
-## テーマ
+同梱するライセンス文と出典の表示は [README.md「出典とライセンス」](../local-design-system/README.md#出典とライセンス) に従う。design-system.css は DADS のライセンス文を先頭に含むので、消さない。
 
-- `data-theme` が無い場合は OS 設定に従い、固定する場合は HTML に `data-theme="light"` または `data-theme="dark"` を付ける。
-- `<meta name="color-scheme" content="light dark">` を置く。
-- `theme-color` は `color-background` の現在値に同期する。
-- Android の PWA では、初回描画前にルート背景と `theme-color` を揃える。初期メタタグで OS のライト・ダーク別の色を指定し、CSS の後・アプリの JavaScript より前に置いたインラインスクリプトで保存済みテーマを反映してから、両方の `theme-color` を現在の `--sw-color-background` に更新する。
-- テーマ切り替え時は `data-theme` と OS の `prefers-color-scheme` の変化を監視して `theme-color` を同期する。アプリ設定が OS 設定を上書きする場合、初期メタタグの `media` 判定だけでは切り替え後の値が揃わないため、両方のメタタグを更新する。
-- テーマを `localStorage` に保存する場合は、保存値が `light` / `dark` のときだけ適用する。プライベートブラウズ等でストレージにアクセスできない場合も、初期表示や画面操作が失敗しないように扱う。
-- `color-background` を変更した場合は、初期 `theme-color` の値も更新する。CSP でインラインスクリプトを制限するときは、そのスクリプトのハッシュ等を許可する。
+## 部品
+
+対応規則：[README.md「コンポーネント」](../local-design-system/README.md#コンポーネント)
+
+- DADS にある部品は、[DADS のコード例](../local-design-system/studio/dads/)のマークアップをそのまま使う。クラス名、`data-*` 属性、読み上げ用の要素を省かない。
+- DADS のコード例の `command` / `commandfor` 属性は、ポリフィルを読み込まずに使えないブラウザがある。ダイアログとドロワーは `showModal()` と `close()` を JavaScript から呼んで開閉する。
+- 独自の部品は [studio/extension/components/](../local-design-system/studio/extension/components/) の見本のマークアップに従う。
+- アプリの CSS は、部品の見た目を上書きしない。配置（余白、並び、幅）だけを書く。
+
+## 色
+
+対応規則：[rules.md「配色」](../rules.md#配色)
+
+アプリの CSS は、原色（`--color-primitive-*`、`--color-key-*` 等）ではなく、役割のトークン `--sw-color-*` を参照する。名前は tokens.md の役割名に `--sw-` を前置したもの（`color-text` は `--sw-color-text`）である。
+
+ダークは OS の設定に従う。html の属性で次のとおり切り替えられる。
+
+| 属性 | 表示 |
+|---|---|
+| なし | OS の設定に従う |
+| `data-theme="light"` | 常にライト |
+| `data-theme="dark"` | 常にダーク |
+
+`<meta name="color-scheme" content="light dark">` を置き、`theme-color` は `color-background` の値（ライト `#ffffff`、ダーク `#181818`）とする。
+
+### Android のナビゲーションバー
+
+Android の Chrome、Firefox 等では、PWA のナビゲーションバー（ジェスチャーバー）の色が `theme-color` とルートの背景色で決まる。`theme-color` がライトの値のまま、またはアプリの設定と OS の設定が食い違うと、ダークで画面下端が白く浮く。次の 3 つで防ぐ（Outline の [PR #13599](https://github.com/outline/outline/pull/13599) と同じ方式）。
+
+1. **初期のメタタグ**：`theme-color` をライト用・ダーク用の 2 つとし、`media` で出し分ける。HTML の属性は CSS 変数を参照できないため、値は `color-background` を直接書く。スクリプトが動いた後は 2 と 3 がトークンの値で上書きする。
+2. **起動前のインラインスクリプト**：`<head>` の、design-system.css の直後かつアプリの JavaScript より前に置く。CSS の後に置くのは、トークンを読めるようにするため（スタイルシートの後のスクリプトは、その読み込みを待ってから動く）。localStorage に保存したテーマ（`light` / `dark`）があれば `data-theme` を付け、描画前に両方の `theme-color` とルートの背景色を `--sw-color-background` で確定させる。`media` はアプリの設定を知らないため、両方を同じ値に書き換える。
+3. **切り替え時の同期**：`data-theme` の変化を `MutationObserver` で、OS の設定の変化を `matchMedia` で受け、`theme-color` を `--sw-color-background` の現在の値に書き換える。ルートの背景色は `var()` で指定してあるため、書き換えずに追従する。
 
 ```html
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="design-system.css">
+<link rel="stylesheet" href="high-contrast.css">
+<script>
+  (function () {
+    var root = document.documentElement;
+    var theme;
+    // プライベートブラウズ等では localStorage へのアクセス自体が例外を投げる
+    try { theme = localStorage.getItem("sw-theme"); } catch (e) {}
+    if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+    root.style.backgroundColor = "var(--sw-color-background)";
+    var color = getComputedStyle(root).getPropertyValue("--sw-color-background").trim();
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", color);
+  })();
+</script>
 ```
 
-## 高コントラスト
+```js
+const STORAGE_KEY = "sw-theme";
+const root = document.documentElement;
 
-- `data-theme="light"` と `data-contrast="high"` を付ける。
-- `high-contrast.css` で原色・役割トークンを白黒中心に寄せ、影と動きを抑える。現在は白背景の組を対象とする。
-- 高コントラスト時に選択背景を黒にする場合、文字色は反転用トークン `--sw-color-on-accent-fill` にする。
-- `forced-colors: active` では DADS 部品の対応を活用する。アプリ独自のアイコンや印は `CanvasText` などのシステム色を使い、必要な要素に限って `forced-color-adjust: none` を指定する。
+function syncThemeColor() {
+  const color = getComputedStyle(root).getPropertyValue("--sw-color-background").trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", color));
+}
 
-## 寸法とアイコン
+/** @param {"light" | "dark" | "system"} theme */
+export function setTheme(theme) {
+  if (theme === "system") delete root.dataset.theme;
+  else root.dataset.theme = theme;
+  try {
+    if (theme === "system") localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, theme);
+  } catch {}
+}
 
-- 寸法は `rem` で指定し、トークンの px 値を使う場合はルート文字サイズを基準に換算する。文字倍率に追従させる寸法も `rem` にする。
-- `size-control-*` は `height` で固定せず `min-height` を使う。
-- アイコン SVG は文字色で塗れるよう、インライン SVG または CSS `mask` と `currentColor` を使う。オフライン利用では mask の SVG も事前取得する。
-- 意味を持つ SVG には `role="img"` とアクセシブルな名前を、装飾アイコンには `aria-hidden="true"` を付ける。
+// setTheme 以外から data-theme や data-contrast を書き換えても追従させる
+new MutationObserver(syncThemeColor).observe(root, {
+  attributes: true,
+  attributeFilter: ["data-theme", "data-contrast"],
+});
+// 両方のメタタグを同じ値にしているため、OS の設定の変化は media では反映されない
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor);
+syncThemeColor();
+```
 
-## ステータスバーとダイアログ
+- tokens.md の `color-background` を変えたら、メタタグの初期値も直す。スクリプトの経路はトークンを読むため直さなくてよい。
+- インラインスクリプトは外部ファイルにしない。読み込みを待つ間に一度 OS の設定で描かれ、ナビゲーションバーの色も食い違う。
+- Content Security Policy で `script-src` を絞っている場合、インラインスクリプトのハッシュを許可に加える。加えないと黙って実行されず、白浮きが戻る。
 
-- ステータスバーは `.sw-statusbar` を画面下端に固定し、本文に重ならない余白を確保する。iOS では `env(safe-area-inset-bottom)` も加える。
-- 上部アプリ通知は `<sw-toast-region>`、下部アプリ通知は `<sw-snackbar-region>` を使い、同時には使わない。
-- 確認ダイアログは DADS のモーダルダイアログを使う。ブラウザ標準の `alert()` / `confirm()` / `prompt()` は、文言や配色を統一できないため使わない。
+## 高コントラストモード
 
-## 注意点
+対応規則：[rules.md「高コントラストモード」](../rules.md#高コントラストモード)
 
-- `theme-color` とルート背景色がズレると、Android のナビゲーションバーが白く浮く。
+html に `data-theme="light"` と `data-contrast="high"` を付ける。high-contrast.css が原色と役割のトークンを白と黒に寄せ、影と動きを止める。現在は地を白とする組のみを用意している。
+
+選択中の項目は、`--sw-color-selected-background`（高コントラストモードでは黒）を背景にする場合、文字を `--sw-color-on-accent-fill` にして反転させる。
+
+OS の強制カラーモード（`forced-colors: active`）では、DADS の部品が自ら対応する。アプリで描くアイコンや印は、`forced-color-adjust: none` と `CanvasText` で塗る。
+
+## 寸法と文字の倍率
+
+対応規則：[rules.md「文字の倍率を備え、拡大しても破綻させない」](../rules.md#文字の倍率を備え拡大しても破綻させない)
+
+- 寸法は rem で書く。px の値は `calc(16 / 16 * 1rem)` のように 16 で割る。
+- 文字の倍率は html の `--sw-ui-scale`（1.0〜2.0）で変える。調整層がルートの文字サイズに掛けるため、rem で書いた余白と寸法も比例する。
+- `size-control-*` は `min-height` で指定し、`height` で固定しない。
+
+## アイコン
+
+アイコンの SVG は、文字色で塗るため `<img>` で読み込まない。次のどちらかとする。
+
+- `<svg>` を HTML に直接書く。
+- SVG ファイルを CSS の `mask` に指定し、`background-color: currentcolor` で塗る。オフラインで使うアプリでは、ファイルを先に取っておく対象に含める。
+
+意味を持つアイコンには `role="img"` と `aria-label` を付け、飾りのアイコンには `aria-hidden="true"` を付ける。
+
+## ステータスバーと通知
+
+対応規則：[common.md「ステータスバー」](common.md#ステータスバー)
+
+- ステータスバーは `.sw-statusbar` を `position: fixed` で画面の下端に置き、本文の下に高さ分の余白を取る。iOS では `env(safe-area-inset-bottom)` を足す。
+- 上部アプリ通知は `<sw-toast-region>`、下部アプリ通知は `<sw-snackbar-region>`（transient.js）を使う。どちらか一方だけを使う。
+- 確認ポップアップは DADS のモーダルダイアログで作る。ブラウザの `alert()`、`confirm()`、`prompt()` は使わない。ボタンの文言を変えられず、アプリの配色にも従わない。

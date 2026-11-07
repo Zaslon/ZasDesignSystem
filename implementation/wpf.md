@@ -1,42 +1,58 @@
 ---
 title: "UIガイドライン：実装（WPF）"
-date: 2026-11-07
+date: 2026-11-04
 ---
 
-WPF 固有の実装方針。共通事項は [common.md](common.md) に従う。
+WPF 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
 
-## 文字列と省略
+## 文字の折り返しと省略
 
-- `TextWrapping="Wrap"` は、暗黙のスタイルだけでなくキー付きの `TextBlock` スタイルにも明示する。
-- `TextTrimming="CharacterEllipsis"` は `TextWrapping="NoWrap"` と組み合わせる。折り返しが有効だと省略記号が出ない。
-- 横スクロールは使わず、折り返しと省略で収める。パネル類の `ScrollViewer` では `HorizontalScrollBarVisibility="Disabled"` にする。
-- URL やパスの途中省略は、自前で制御する。
+対応規則：[rules.md「長い文字列は折り返すか省略する」](../rules.md#長い文字列は折り返すか省略する)
 
-## 影と描画
+- 暗黙の `TextBlock` スタイルで `TextWrapping="Wrap"` を指定していても、明示的に `Style` を指定した `TextBlock` には効かない。キー付きのスタイル側でも `TextWrapping="Wrap"` を宣言し直す。宣言しないと長い文の末尾が切れる。
+- `TextTrimming="CharacterEllipsis"` は `TextWrapping="NoWrap"` と組み合わせて書く。折り返しが有効なままだと省略記号が出ない。
+- 横のはみ出しは折り返しと省略で吸収し、パネル類の `ScrollViewer` は `HorizontalScrollBarVisibility="Disabled"` とする。
+- URL やパスの途中省略は標準機能に無いため、自前で実装する。
 
-- `DropShadowEffect` は文字を含む要素に付けない。文字がにじむ。
-- 影を使う場合は、文字を含まない背景に付けて、文字を前に重ねる。
+## 影
 
-## ライト・ダーク
+`DropShadowEffect` などの `Effect` は、文字を含む要素に付けない。要素がビットマップ化され、文字がにじむ。
 
-- 色・ブラシと、スタイル・テンプレートを別の `ResourceDictionary` に分ける。スタイル内の `StaticResource` は辞書読み込み時に値が結び付くため、配色を差し替えても反映されないことがある。
-- ライト・ダークの配色辞書は同じキーを持たせ、起動時に選んだ辞書を外見の辞書より先に読み込む。
-- 起動中に配色を切り替える場合は参照に `DynamicResource` を使う。起動時だけ切り替える場合は、その制約を設定欄に示す。
-- OS のアプリモードは `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` の `AppsUseLightTheme`（1 はライト）を参照する。
-- 暗黙の `TextBlock` スタイルで文字色を固定すると、ボタン内の文字も親の文字色を継がない。親の色を継がせる箇所では空のスタイルを指定し、暗黙のスタイルを外す。
+影を許可した要素（上部アプリ通知、ドロワー）では、文字を含まない背景だけの `Border` に `DropShadowEffect` を付け、その手前に文字を含む要素を重ねる。
 
-## 視覚効果の抑制
+対応：[tokens.md「奥行き」](../local-design-system/tokens.md#奥行き)
 
-- Windows の「アニメーション効果」は `SystemParameters.ClientAreaAnimation` で読む。
-- 抑制時はアニメーションを省略する。
+## ライト・ダークの切り替え
+
+対応規則：[rules.md「全要素に配色標準を適用する」](../rules.md#全要素に配色標準を適用する)
+
+- 配色（色とブラシ）と外見（スタイル・テンプレート）は別の `ResourceDictionary` に分ける。外見の辞書の中に色を書くと、同じ辞書の中の `StaticResource` はビルド時に結び付き、差し替えが届かない。
+- 配色の辞書はライト用・ダーク用で同じキーを持たせ、起動時に選んだ方を、外見の辞書より先にコードで読み込む。`App.xaml` で配色と外見を並べて読み込むと、外見を読み込んだ時点で先の配色に結び付き、後から配色を差し替えてもスタイルに届かない。
+- 配色を起動中に切り替えるには、参照をすべて `DynamicResource` にする必要がある。起動時だけ切り替える場合は、その旨を設定欄に書く（[rules.md「再起動が必要な設定はその旨を示す」](../rules.md#再起動が必要な設定はその旨を示す)）。
+- OS のアプリモードは、レジストリ `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` の `AppsUseLightTheme`（1 がライト）で読む。
+- 暗黙の `TextBlock` スタイルで文字色を指定すると、ボタン等の中に置いた `TextBlock` もその色に固定され、親（ボタン）の文字色を継がない。ダークでは本文色が白のため警告ボタンの白文字と見分けが付かず、ライトにして初めて気づく。親の文字色を継がせる `TextBlock` には、空のスタイルを明示して暗黙のスタイルを外す。
+
+## 視覚効果を減らす設定
+
+対応規則：[rules.md「OS の視覚効果を減らす設定に従う」](../rules.md#os-の視覚効果を減らす設定に従う)
+
+Windows の「アニメーション効果」は `SystemParameters.ClientAreaAnimation` で読む（オフで `false`）。
 
 ## 元に戻す
 
-- `TextBox` 自身の Ctrl+Z / Ctrl+Y は優先する。
-- 入力欄にフォーカスがあるときは、アプリ全体の元に戻すをショートカットで実行しない。入力欄に戻せる履歴がないとき、キーが親まで届いてアプリのデータを戻す場合がある。メニューからの実行は妨げない。
+対応規則：[rules.md「操作を取り消せるようにする」](../rules.md#操作を取り消せるようにする)
 
-## TabItem とウィンドウキャプチャ
+- `TextBox` は自分の Ctrl+Z / Ctrl+Y を持つ。戻せる履歴が無いときはキーが親まで届くため、ウィンドウで受けたキーをそのままアプリの「元に戻す」に回すと、入力中に意図せずデータが戻る。編集可能な入力欄にフォーカスがある間は、ショートカットからはアプリの「元に戻す」を実行しない（メニューからは実行できる）。
 
-- `TabItem` のカスタムテンプレートでは、見出しの `ContentPresenter` に `ContentSource="Header"` を付ける。省略するとページ内容が見出し枠に描かれ、スクロールや `FlowDocument` の表示に問題が起きることがある。
-- OBS 等のウィンドウキャプチャを前提とする場合、別ウィンドウになる `MessageBox`、`ContextMenu`、`ComboBox` のプルダウン、`Popup`、`ToolTip`、ファイルダイアログは配信画面に映らない。確認・通知・メニューなど必要な UI はメインウィンドウ内に描く。
-- `WindowStyle="None"` でタイトルバーを隠す場合、未保存状態などタイトルバーに載せていた情報もウィンドウ内に表示する。
+## TabItem のテンプレート
+
+`TabItem` のカスタムテンプレートでは、見出し用の `ContentPresenter` に必ず `ContentSource="Header"` を付ける。省略すると、ページ本体が見出し枠に描かれる。その結果、内側の `ScrollViewer` がスクロールできなくなるうえ、`FlowDocument` を含む場合はプロセスが落ちる（`try`/`catch` で捕捉できない）。
+
+## ウィンドウキャプチャで配信するアプリ
+
+OBS 等のウィンドウキャプチャは対象ウィンドウ（HWND）だけを取り込むため、別ウィンドウとして生成される UI は配信に映らない。配信を前提とするアプリでは次に従う。
+
+- `MessageBox`、`ContextMenu`、`ComboBox` のプルダウン、`Popup` は使わない。確認ポップアップ、上部アプリ通知、メニューはメインウィンドウ内の層に描く。
+- `ToolTip` も映らない（[rules.md「ツールチップだけに情報を持たせない」](../rules.md#ツールチップだけに情報を持たせない)）。
+- `WindowStyle="None"` で標準の枠を消すと、タイトルバーに出していた情報（未保存の印等）はウィンドウ内に描かれない。必要な情報はウィンドウ内に描く。
+- ファイルダイアログは OS のウィンドウのため映らない。
