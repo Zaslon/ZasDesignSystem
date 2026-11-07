@@ -9,18 +9,45 @@ date: 2026-11-04
 
 ## 構成
 
-抽象度の異なる 4 層に分けて記す。上位の層ほど変更が少なく、下位の層は上位の層に従う。
+抽象度の異なる 5 層に分けて記す。上位の層ほど変更が少なく、下位の層は上位の層に従う。
 
 | 文書 | 内容 | 読む場面 |
 |---|---|---|
 | [principles.md](principles.md) | 原則（なぜそうするか） | 設計方針の判断、規則の例外判断 |
-| [rules.md](rules.md) | 規則（UI がどう振る舞うか。プラットフォーム非依存） | 画面設計 |
+| [rules.md](rules.md) | 規則（UI がどう振る舞うか。プラットフォーム非依存） | 画面設計、レビュー観点の基準 |
+| [implementation/common.md](implementation/common.md) | 共通実装（プラットフォーム共通の実装方針） | 実装方針の定義 |
+| [implementation/web.md](implementation/web.md) / [implementation/android.md](implementation/android.md) / [implementation/wpf.md](implementation/wpf.md) | プラットフォーム別実装 | 実装、差分の明確化 |
 | [local-design-system/](local-design-system/README.md) | デザイントークン（色、文字、寸法の具体値。デジタル庁デザインシステムが基） | 見た目の設計、値の参照 |
-| [implementation/](implementation/common.md) | 実装（どう作るか。プラットフォームごとの技術） | コーディング |
+| [implementation/review-checklist.md](implementation/review-checklist.md) | レビュー観点（チェックリスト） | 設計レビュー、実装レビュー、品質担保 |
 
 原則と規則は独自の指針であり、特定のデザインシステムに依存しない。
 
 規則同士が衝突した場合や、規則に当てはまらない場面では、原則に立ち返って判断する。原則同士が衝突した場合は、上位の原則を優先する。
+
+## 使い方
+
+- 企画・設計の開始時: [principles.md](principles.md) と [rules.md](rules.md) を読む
+- 画面構成の決定: [rules.md](rules.md) と [implementation/common.md](implementation/common.md) を参照する
+- 実装中: [implementation/web.md](implementation/web.md) / [implementation/android.md](implementation/android.md) 等を参照する
+- 実装レビュー: [implementation/review-checklist.md](implementation/review-checklist.md) を使う
+- 見た目の値を確認したいとき: [local-design-system/](local-design-system/README.md) を参照する
+
+## 優先順位と例外判断
+
+判断に迷った場合は、次の順で優先する。
+
+1. ユーザの目的
+2. 予測可能性
+3. 失敗の負担を減らすこと
+4. アクセシビリティと一貫性
+5. 実装の簡便さ
+6. 既存の慣習やデザイントークンの制約
+
+例外は、必ず理由を書いて判断する。理由が説明できない規則の例外は、原則に立ち返って再設計する。
+
+## 品質の確認方法
+
+本ガイドは、単なる記述ではなく、レビュー時に「どこを確認するか」を持つ設計書として使う。設計レビューや実装レビューでは、少なくとも [implementation/review-checklist.md](implementation/review-checklist.md) の項目を確認する。
 
 ## 規則の強さ
 
