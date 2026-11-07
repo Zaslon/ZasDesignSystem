@@ -1081,7 +1081,7 @@ const EXPORTS = {
   extension: { text: exportExtensionText, file: 'extension.css', type: 'text/css', hint: '独自拡張のトークン、DADS への調整、独自の部品の CSS です。JavaScript と HTML は studio/extension/ を参照してください。' },
   web: { text: exportWebText, file: 'design-system.css', type: 'text/css', hint: 'CSS 一式にダークを加えた、Web アプリで読み込む CSS です。DADS のライセンス文を含みます。使い方は implementation/web.md に記します。' },
   bundle: { text: exportBundleText, file: 'design-system.css', type: 'text/css', hint: 'DADS、調整、独自拡張、テーマを順序付きのカスケードレイヤーにまとめた CSS です。DADS のライセンス文を含みます。' },
-  md: { text: exportMarkdown, file: 'design-system.md', type: 'text/markdown', hint: 'tokens.md へ転記するときの対応表です。' }
+  md: { text: exportMarkdown, file: 'sw-tokens.md', type: 'text/markdown', hint: 'tokens.md へ転記するときの対応表です。' }
 };
 let expFmt = 'json';
 function renderExport() { $('#expText').value = EXPORTS[expFmt].text(); $('#expHint').textContent = EXPORTS[expFmt].hint; }

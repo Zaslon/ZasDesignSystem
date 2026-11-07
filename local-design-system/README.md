@@ -5,7 +5,7 @@ date: 2026-11-04
 
 ## 位置づけ
 
-デジタル庁デザインシステム（以下 DADS）を基に、作成するソフトの見た目の具体値を定める[ローカルデザインシステム](https://design.digital.go.jp/dads/guidance/local-design-system/)である。値は [tokens.md](tokens.md) に定める。[local-design-studio-v5.0.html](local-design-studio-v5.0.html) は、部品の見本を見ながらトークンの値を調整するためのツールである。初期値は tokens.md の値とし、調整した値は tokens.md へ手で反映する。ツールの構成と更新手順は [studio/README.md](studio/README.md) に記す。
+デジタル庁デザインシステム（以下 DADS）を基に、作成するソフトの見た目の具体値を定める[ローカルデザインシステム](https://design.digital.go.jp/dads/guidance/local-design-system/)である。値は [tokens.md](tokens.md) に定める。[local-design-studio-v5.0.html](local-design-studio-v5.0.html) は、部品の見本を見ながらトークンの値を調整するためのツールである。初期値は tokens.md の値とし、調整した値は tokens.md へ手で反映する。ツールの値の対応表とコントラストの表は、ツールの「エクスポート」の「Markdown」で書き出し、[sw-tokens.md](sw-tokens.md) として置く。sw-tokens.md は手で編集しない。ツールの構成と更新手順は [studio/README.md](studio/README.md) に記す。
 
 [principles.md](../principles.md) と [rules.md](../rules.md) は UI の振る舞いを定める独自の指針であり、DADS に依存しない。DADS に関する事項と具体値はこのフォルダに書き、指針へ持ち込まない。
 

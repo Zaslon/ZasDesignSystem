@@ -103,4 +103,4 @@ DADS と同じ形に揃える。
 | `--color-key-*` | `key-*` |
 | `--sw-color-*`、`--sw-bg-*`、`--sw-radius-*`、`--sw-ui-scale` | `--sw-` を除いた同名のトークン |
 
-ツールの初期値は [tool/tool.js](tool/tool.js) の `makeLocal` に tokens.md から写している。tokens.md を変えたら、ここも変える。エクスポートの Markdown に対応表が出る。
+ツールの初期値は [tool/tool.js](tool/tool.js) の `makeLocal` に tokens.md から写している。tokens.md を変えたら、ここも変える。エクスポートの Markdown に対応表が出る。書き出したものは [sw-tokens.md](../sw-tokens.md) として置く。
