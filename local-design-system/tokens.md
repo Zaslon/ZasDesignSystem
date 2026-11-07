@@ -3,7 +3,7 @@ title: "UIガイドライン：デザイントークン"
 date: 2026-11-07
 ---
 
-このファイルは Local Design Studio v5.0 が [default.md](default.md) から生成した（2026/11/7 7:03:52、基にした DADS：v20261021、commit caa50d7）。手で編集しない。
+このファイルは Local Design Studio v5.0 が [default.md](default.md) から生成した（2026/11/7 7:19:18、基にした DADS：v20261021、commit caa50d7）。手で編集しない。
 
 ローカルデザインシステムの具体値を定める。位置づけと、値を編集するときに下回ってはならない骨格は [README.md](README.md) に記す。
 
@@ -25,7 +25,7 @@ date: 2026-11-07
 
 段階の作り方は次のとおり。
 
-- 各段階の相対輝度を DADS の `purple` の同じ段階に揃える。そのため、「色の役割」の割り当てと「余裕の少ない組み合わせ」の比は、色相を変えてもほぼそのまま成り立つ。
+- 各段階の相対輝度を DADS の `purple` の同じ段階に揃える。そのため、「色の役割」の割り当てとコントラスト比は、色相を変えてもほぼそのまま成り立つ。
 - 色相は全段階で同じとする。CIE L\*C\*h で揃えると、青紫は暗い段階ほど青へずれるため、OKLCH で揃える。
 - 彩度（OKLCH の C）は DADS の `purple` の同じ段階の値とし、0.19 を上限とする。上限を超えると、暗い段階が元の色より派手になる。
 
@@ -87,7 +87,7 @@ date: 2026-11-07
 |---|---|---|
 | `bg-dark-gamma` | `1` | 0.5〜1.5 |
 
-γ を小さくすると段階 1 が明るくなり、段階 1 と 2 の差が縮む。γ を大きくすると段階 1 が黒に近づき、上の段階ほど差が開く。γ を変えたら「余裕の少ない組み合わせ」を検算し直す。1 より小さくすると、`color-accent-fill` と `color-success-fill` の `color-surface` との比が 3 を下回る。
+γ を小さくすると段階 1 が明るくなり、段階 1 と 2 の差が縮む。γ を大きくすると段階 1 が黒に近づき、上の段階ほど差が開く。γ を変えたら、付録のコントラストの表で比を確かめる。1 より小さくすると、`color-accent-fill` と `color-success-fill` の `color-surface` との比が 3 を下回る。
 
 ## 色の役割
 
@@ -236,42 +236,6 @@ date: 2026-11-07
 | `color-code-background` | コードの背景 | `gray-50` | `bg-dark-1` |
 | `color-skeleton-base` | 読み込み中の表示の地 | `gray-100` | `gray-800` |
 | `color-skeleton-shine` | 読み込み中の表示の光 | `gray-50` | `gray-700` |
-
-### 余裕の少ない組み合わせ
-
-次の組み合わせは基準に近い。周辺の値を変えるときは検算し直す。ダークの `color-surface` の比は `bg-dark-gamma` が 1 のときの値。
-
-| 組み合わせ | テーマ | 比 | 基準 |
-|---|---|---|---|
-| `color-accent-fill` / `color-surface` | ダーク | 3.01 | 3 |
-| `color-success-fill` / `color-surface` | ダーク | 3.01 | 3 |
-| `color-destructive` / `color-surface` | ダーク | 3.50 | 3 |
-| `color-border` / `color-surface` | ダーク | 3.55 | 3 |
-| `color-neutral-fill` / `color-surface` | ダーク | 3.55 | 3 |
-| `color-warning-fill` / `color-surface` | ダーク | 3.55 | 3 |
-| `color-on-accent-fill` / `color-destructive` | ダーク | 4.60 | 4.5 |
-| `color-on-accent-fill` / `color-warning-fill` | 両方 | 4.54 | 4.5 |
-| `color-on-accent-fill` / `color-neutral-fill` | 両方 | 4.54 | 4.5 |
-| `color-text-secondary` / `color-surface` | ライト | 5.13 | 4.5 |
-| `color-on-accent-fill` / `color-accent-fill` | ダーク | 5.35 | 4.5 |
-| `color-accent-fill-hover` / `color-surface` | ダーク | 2.16 | 3 |
-| `color-accent-fill-active` / `color-surface` | ダーク | 1.74 | 3 |
-| `color-destructive-hover` / `color-surface` | ダーク | 2.06 | 3 |
-| `color-destructive-active` / `color-surface` | ダーク | 1.53 | 3 |
-
-ダークのホバーと押下の背景は `color-surface` との比が基準を下回るが、ポインターを載せている間と押している間だけの表示であり、文字との比は 7.45 以上ある。
-
-`color-surface-2` と `color-surface-3` の上では、塗りと枠線の比が 3:1 を下回る。塗りの値は面の段階によらず変えない。塗りの上の文字との比は 4.5:1 以上あり、ボタン等の形は文字の位置とあわせて読み取れるため。文字の比はどの段階でも 4.5:1 以上ある。
-
-| 組み合わせ | `color-surface-2` | `color-surface-3` |
-|---|---|---|
-| `color-accent-fill` | 2.68 | 2.36 |
-| `color-success-fill` | 2.68 | 2.36 |
-| `color-destructive` | 3.12 | 2.75 |
-| `color-border` | 3.16 | 2.78 |
-| `color-neutral-fill` | 3.16 | 2.78 |
-| `color-warning-fill` | 3.16 | 2.79 |
-| `color-text-secondary` | 6.85 | 6.03 |
 
 ## 高コントラストモード
 
