@@ -86,7 +86,7 @@ DADS と同じ形に揃える。
 
 ダークの値は編集できない。キーカラーの段階と DADS の原色から決まる。コントラストの表は、表示モードに合わせてライトとダークを切り替える。「DADS との比較」の左側は、DADS にダークが無いため常にライトとする。
 
-実装は [tool/tool.js](tool/tool.js) の `darkValues`、`darkCss`、`darkFillCss`、`darkFocusCss` と `darkContrastRows` にある。tokens.md のダークの列を変えたら、ここも変える。
+実装は [tool/tool.js](tool/tool.js) の `darkValues`、`darkCss`、`darkFillCss`、`darkFocusCss` と `darkContrastRows` にある。default.md のダークの列を変えたら、ここも変える。
 
 ## DADS の更新
 
@@ -102,5 +102,8 @@ DADS と同じ形に揃える。
 |---|---|
 | `--color-key-*` | `key-*` |
 | `--sw-color-*`、`--sw-bg-*`、`--sw-radius-*`、`--sw-ui-scale` | `--sw-` を除いた同名のトークン |
+| `--color-semantic-error-1` | `color-error-text` |
 
-ツールの初期値は [tool/tool.js](tool/tool.js) の `makeLocal` に tokens.md から写している。tokens.md を変えたら、ここも変える。エクスポートの Markdown に対応表が出る。書き出したものは [sw-tokens.md](../sw-tokens.md) として置く。
+エクスポートの Markdown は、[default.md](../default.md) に今の値を差し込んで tokens.md の全体を作り、末尾に対応表とコントラストの表を付ける。差し込むのは、上の表のトークンの行の値と、キーカラーと背景の階調の表である。default.md は生成時に本体へ取り込むため、default.md を変えたら生成し直す。
+
+ツールの初期値は、キーカラーを default.md の表から読み、それ以外を [tool/tool.js](tool/tool.js) の `makeLocal` に default.md から写している。default.md のキーカラー以外の値を変えたら、`makeLocal` も変える。

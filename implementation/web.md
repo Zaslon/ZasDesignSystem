@@ -14,7 +14,7 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 | `studio/extension/components/*/*.js` | 独自の部品の JavaScript（上部アプリ通知、下部アプリ通知等） | [studio/extension/](../local-design-system/studio/extension/) |
 | `icons/svg/*.svg` | アイコン | [icons/](../local-design-system/icons/README.md) |
 
-アプリには写しを置き、直接編集しない。値を変える場合は、tokens.md と Local Design Studio を直してから書き出し直し、写し直す。design-system.css は、Local Design Studio を `node build.mjs` で生成し直したうえで、「書き出し」の「Web 用」で作る。
+アプリには写しを置き、直接編集しない。値を変える場合は、Local Design Studio で調整して tokens.md を書き出し直したうえで、写し直す。design-system.css は、Local Design Studio を `node build.mjs` で生成し直したうえで、「書き出し」の「Web 用」で作る。
 
 読み込みの順は design-system.css、high-contrast.css、アプリの CSS とする。design-system.css はカスケードレイヤー（`dads`、`adjust`、`ext`、`theme`）に入っているため、レイヤーに入れないアプリの CSS がどの値よりも優先される。
 
