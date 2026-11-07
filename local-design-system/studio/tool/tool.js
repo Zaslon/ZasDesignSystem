@@ -167,13 +167,13 @@ const makeDads = () => ({
 
 /* tokens.md の現在の値（ライト）。tokens.md を変えたらここも更新する。ダークは darkValues。 */
 const LOCAL_KEY = {
-  50: '#FFE6F7', 100: '#FBDAF1', 200: '#EAC2DE', 300: '#D8AACB', 400: '#C590B6', 500: '#B074A0', 600: '#985387',
-  700: '#823B72', 800: '#722D63', 900: '#69235A', 1000: '#561549', 1100: '#49013C', 1200: '#320029'
-};
-/* tokens.md「キーカラーの例：青紫」の値。tokens.md を変えたらここも更新する。 */
-const LOCAL_KEY_BLUE_VIOLET = {
   50: '#EBEBFC', 100: '#E0E1FF', 200: '#C9C9FF', 300: '#B3B0FF', 400: '#9C93FF', 500: '#8474F8', 600: '#6A56D7',
   700: '#573DBE', 800: '#4A2DAD', 900: '#4321A3', 1000: '#380C91', 1100: '#29056F', 1200: '#1A024E'
+};
+/* tokens.md「キーカラーの例：赤紫」の値。tokens.md を変えたらここも更新する。 */
+const LOCAL_KEY_RED_PURPLE = {
+  50: '#FFE6F7', 100: '#FBDAF1', 200: '#EAC2DE', 300: '#D8AACB', 400: '#C590B6', 500: '#B074A0', 600: '#985387',
+  700: '#823B72', 800: '#722D63', 900: '#69235A', 1000: '#561549', 1100: '#49013C', 1200: '#320029'
 };
 const makeLocal = (key = LOCAL_KEY) => {
   const t = makeDads();
@@ -201,7 +201,7 @@ const fromKeyBase = (base, radius) => {
 };
 const PRESETS = {
   local: () => makeLocal(),
-  localBlueViolet: () => makeLocal(LOCAL_KEY_BLUE_VIOLET),
+  localRedPurple: () => makeLocal(LOCAL_KEY_RED_PURPLE),
   dads: makeDads,
   navy: () => fromKeyBase('#1B2F5E', [0, 0, 0]),
   green: () => fromKeyBase('#1A6B3C', [24, 16, 24])
@@ -848,7 +848,7 @@ function onFieldInput(e) {
   } else if (el.classList.contains('ui-hex')) {
     let v = el.value.trim(); if (/^[0-9A-Fa-f]{6}$/.test(v)) v = '#' + v;
     if (HEX_RE.test(v)) { v = upper(v); state.tokens[name] = v; $('#' + id + '-pick').value = v; err.textContent = ''; el.removeAttribute('aria-invalid'); update(); }
-    else { err.textContent = '#RRGGBB 形式（例：#561549）で入力してください。'; el.setAttribute('aria-invalid', 'true'); }
+    else { err.textContent = '#RRGGBB 形式（例：#7F6DF2）で入力してください。'; el.setAttribute('aria-invalid', 'true'); }
   } else if (el.type === 'range' || el.type === 'number') {
     const [, , min, max, step] = NUM_SPECS.find(s => s[0] === name);
     const v = Number(el.value);
@@ -1170,7 +1170,7 @@ function init() {
   $('#keyBase').addEventListener('input', e => { if (HEX_RE.test(e.target.value.trim())) { $('#keyBasePick').value = e.target.value.trim(); $('#keyBase-err').textContent = ''; } });
   $('#keyGenerate').addEventListener('click', () => {
     let v = $('#keyBase').value.trim(); if (/^[0-9A-Fa-f]{6}$/.test(v)) v = '#' + v;
-    if (!HEX_RE.test(v)) { $('#keyBase-err').textContent = '#RRGGBB 形式（例：#561549）で入力してください。'; return; }
+    if (!HEX_RE.test(v)) { $('#keyBase-err').textContent = '#RRGGBB 形式（例：#7F6DF2）で入力してください。'; return; }
     Object.assign(state.tokens, generateKeyScale(upper(v)));
     syncEditor(); syncBase(upper(v)); update();
     toast('キーカラーの 13 段階を生成しました。');
