@@ -27,13 +27,13 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 - DADS にある部品は、[DADS のコード例](../local-design-system/studio/dads/)のマークアップをそのまま使う。クラス名、`data-*` 属性、読み上げ用の要素を省かない。
 - DADS のコード例の `command` / `commandfor` 属性は、ポリフィルを読み込まずに使えないブラウザがある。ダイアログとドロワーは `showModal()` と `close()` を JavaScript から呼んで開閉する。
 - 独自の部品は [studio/extension/components/](../local-design-system/studio/extension/components/) の見本のマークアップに従う。
-- アプリの CSS は、部品の見た目を上書きしない。配置（余白、並び、幅）だけを書く。
+- アプリの CSS は、部品の見た目を上書きしない。配置（余白、並び、幅）だけを書く。例外は[他のサービスのブランドカラー](#他のサービスのブランドカラー)に記す。
 
 ## 色
 
 対応規則：[rules.md「配色」](../rules.md#配色)
 
-アプリの CSS は、原色（`--color-primitive-*`、`--color-key-*` 等）ではなく、役割のトークン `--sw-color-*` を参照する。名前は tokens.md の役割名に `--sw-` を前置したもの（`color-text` は `--sw-color-text`）である。
+アプリの CSS は、原色（`--color-primitive-*`、`--color-key-*` 等）ではなく、役割のトークン `--sw-color-*` を参照する。名前は tokens.md の役割名に `--sw-` を前置したもの（`color-text` は `--sw-color-text`）である。例外は[他のサービスのブランドカラー](#他のサービスのブランドカラー)に限る。
 
 ダークは OS の設定に従う。html の属性で次のとおり切り替えられる。
 
@@ -106,6 +106,33 @@ syncThemeColor();
 - tokens.md の `color-background` を変えたら、メタタグの初期値も直す。スクリプトの経路はトークンを読むため直さなくてよい。
 - インラインスクリプトは外部ファイルにしない。読み込みを待つ間に一度 OS の設定で描かれ、ナビゲーションバーの色も食い違う。
 - Content Security Policy で `script-src` を絞っている場合、インラインスクリプトのハッシュを許可に加える。加えないと黙って実行されず、白浮きが戻る。
+
+### 他のサービスのブランドカラー
+
+対応規則：[rules.md「他のサービスを示すものはそのサービスの色とする」](../rules.md#他のサービスを示すものはそのサービスの色とする)
+
+- ブランドカラーは tokens.md に無いため、アプリの CSS に値を直接書く。値は各サービスのブランドガイドラインから取り、他の用途に流用しない。
+- ボタンに使う場合は、ボタンの差し替え口（`--button-color`、`--button-hover-color`、`--button-active-color`、`--button-outline-hover-bg-color`、`--button-outline-active-bg-color`）に渡す。`color` や `border-color` を直接上書きすると、ホバーや押下の状態ごとに DADS の指定に負ける。
+- ブランドカラーが黒のロゴ（X 等）は `--sw-color-text` を渡す。ダークで白の版になる。
+- 強制カラーでは OS の配色に従わせるため、`@media not (forced-colors: active)` の中に書く。
+- リンクのコピー等、ソフト自身の操作のボタンには付けない。
+
+例：共有ボタン。各項目の `li` に `share-<サービス名>` を付け、枠のボタン（`data-type="outline"`）を置く。
+
+```css
+@media not (forced-colors: active) {
+  .share-buttons :is(.share-x, .share-facebook, .share-line) .dads-button {
+    --button-color: var(--_brand);
+    --button-hover-color: var(--_brand);
+    --button-active-color: var(--_brand);
+    --button-outline-hover-bg-color: color-mix(in srgb, var(--_brand) 12%, transparent);
+    --button-outline-active-bg-color: color-mix(in srgb, var(--_brand) 24%, transparent);
+  }
+  .share-x        { --_brand: var(--sw-color-text); } /* 黒のロゴ。ダークでは白 */
+  .share-facebook { --_brand: #0866FF; }
+  .share-line     { --_brand: #06C755; }
+}
+```
 
 ## 高コントラストモード
 
