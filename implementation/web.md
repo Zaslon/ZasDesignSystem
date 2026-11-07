@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（Web）"
-date: 2026-11-06
+date: 2026-11-07
 ---
 
 Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -141,3 +141,4 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 - ステータスバーは `.sw-statusbar` を `position: fixed` で画面の下端に置き、本文の下に高さ分の余白を取る。iOS では `env(safe-area-inset-bottom)` を足す。
 - 上部アプリ通知は `<sw-toast-region>`、下部アプリ通知は `<sw-snackbar-region>`（transient.js）を使う。どちらか一方だけを使う。
 - 確認ポップアップは DADS のモーダルダイアログで作る。ブラウザの `alert()`、`confirm()`、`prompt()` は使わない。ボタンの文言を変えられず、アプリの配色にも従わない。
+- 確認ポップアップの見出しには `tabindex="-1"` と `autofocus` を付ける（[confirm-dialogs.html](../local-design-system/studio/extension/patterns/confirm-dialogs.html)）。`showModal()` は、`autofocus` の付いた要素が無いと最初のボタンにフォーカスを置く（[rules.md「確認ポップアップの初期フォーカスをボタンに置かない」](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)）。

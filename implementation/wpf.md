@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（WPF）"
-date: 2026-11-04
+date: 2026-11-07
 ---
 
 WPF 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -43,6 +43,14 @@ Windows の「アニメーション効果」は `SystemParameters.ClientAreaAnim
 対応規則：[rules.md「操作を取り消せるようにする」](../rules.md#操作を取り消せるようにする)
 
 - `TextBox` は自分の Ctrl+Z / Ctrl+Y を持つ。戻せる履歴が無いときはキーが親まで届くため、ウィンドウで受けたキーをそのままアプリの「元に戻す」に回すと、入力中に意図せずデータが戻る。編集可能な入力欄にフォーカスがある間は、ショートカットからはアプリの「元に戻す」を実行しない（メニューからは実行できる）。
+
+## 確認ポップアップ
+
+対応規則：[rules.md「確認ポップアップの初期フォーカスをボタンに置かない」](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)
+
+- `MessageBox` は使わない。ボタンの文言を変えられず、既定のボタンにフォーカスが置かれる。独自の `Window` を `ShowDialog()` で開く。
+- 見出しの `TextBlock` に `Focusable="True"` と `KeyboardNavigation.IsTabStop="False"` を付け、ウィンドウの `FocusManager.FocusedElement` に指定する。
+- 「キャンセル」側のボタンに `IsCancel="True"` を付け、Esc で閉じられるようにする。`IsDefault` はどのボタンにも付けない。付けると、フォーカスの位置によらず Enter でそのボタンが実行される。
 
 ## TabItem のテンプレート
 

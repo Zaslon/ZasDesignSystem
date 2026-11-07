@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（Android）"
-date: 2026-11-04
+date: 2026-11-07
 ---
 
 Android 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -40,6 +40,15 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 - Persistence が A のメッセージは Snackbar で出さない。画面内のバナーか `AlertDialog` で示す。
 - 上部アプリ通知は使わない。Android の標準 API である `Toast` は、下部アプリ通知（Snackbar）との併用になるうえ、ボタンを置けないため使わない。
 - Snackbar の影は Material の標準のままでよい（[tokens.md「奥行き」](../local-design-system/tokens.md#奥行き)が許可している）。
+
+## 確認ポップアップ
+
+対応規則：[rules.md「確認ポップアップの初期フォーカスをボタンに置かない」](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)
+
+- `AlertDialog` で作る。開いたときに `FocusRequester` でボタンへフォーカスを移さない。
+- `title` の `Text` に `Modifier.semantics { heading() }` を付け、確認文の見出しとして支援技術に伝える。
+- 「キャンセル」側は `dismissButton`、実行側は `confirmButton` に置く。`AlertDialog` は `dismissButton` を先に並べるため、キーボードでフォーカスがボタンへ入る場合も、先に「キャンセル」側に入る。
+- `onDismissRequest`（OS の戻る操作、ダイアログの外側のタップ）は「キャンセル」と同じ動作とする。
 
 ## 固定配置ボタン
 
