@@ -18,7 +18,8 @@ date: 2026-11-04
 | [implementation/common.md](implementation/common.md) | 共通実装（プラットフォーム共通の実装方針） | 実装方針の定義 |
 | [implementation/web.md](implementation/web.md) / [implementation/android.md](implementation/android.md) / [implementation/wpf.md](implementation/wpf.md) | プラットフォーム別実装 | 実装、差分の明確化 |
 | [local-design-system/](local-design-system/README.md) | デザイントークン（色、文字、寸法の具体値。デジタル庁デザインシステムが基） | 見た目の設計、値の参照 |
-| [implementation/review-checklist.md](implementation/review-checklist.md) | レビュー観点（チェックリスト） | 設計レビュー、実装レビュー、品質担保 |
+
+レビュー観点は、これらの層を横断するチェックリストとして [implementation/review-checklist.md](implementation/review-checklist.md) にまとめる。
 
 原則と規則は独自の指針であり、特定のデザインシステムに依存しない。
 
@@ -34,16 +35,7 @@ date: 2026-11-04
 
 ## 優先順位と例外判断
 
-判断に迷った場合は、次の順で優先する。
-
-1. ユーザの目的
-2. 予測可能性
-3. 失敗の負担を減らすこと
-4. アクセシビリティと一貫性
-5. 実装の簡便さ
-6. 既存の慣習やデザイントークンの制約
-
-例外は、必ず理由を書いて判断する。理由が説明できない規則の例外は、原則に立ち返って再設計する。
+判断に迷った場合の優先順位と、例外を設けるときの手続きは [principles.md「優先順位と例外判断」](principles.md#優先順位と例外判断) に従う。
 
 ## 品質の確認方法
 
@@ -58,4 +50,5 @@ date: 2026-11-04
 | 必須 | 必ず従う。 |
 | 推奨 | 従うことが望ましい。従わない場合は理由を説明できるようにする。 |
 | 任意 | 必要に応じて従う。 |
-| 禁止 | してはならない。 |
+
+してはならないことは、「【必須】〜しない。」と書く。「禁止」と否定の文言が重なる二重否定を避けるため。
