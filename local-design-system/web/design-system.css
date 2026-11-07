@@ -7549,6 +7549,7 @@ html {
   --sw-color-text: var(--color-neutral-black);
   --sw-color-text-secondary: var(--color-neutral-solid-gray-600);
   --sw-color-border: var(--color-neutral-solid-gray-500);
+  --sw-color-divider: var(--color-neutral-solid-gray-200);
   --sw-color-accent: var(--color-key-700);
   --sw-color-accent-fill: var(--color-key-900);
   --sw-color-on-accent-fill: var(--color-neutral-white);
@@ -9129,6 +9130,7 @@ html {
   --sw-color-text: #FFFFFF;
   --sw-color-text-secondary: #B3B3B3;
   --sw-color-border: #767676;
+  --sw-color-divider: #4D4D4D;
   --sw-color-accent: #D8AACB;
   --sw-color-accent-fill: #985387;
   --sw-color-on-accent-fill: #FFFFFF;
@@ -9318,7 +9320,8 @@ html {
 :root:not([data-theme="light"]) .dads-hamburger-menu-button:is(:focus-visible, .is-focus),
 :root:not([data-theme="light"]) .dads-horizontal-menu__item-inner:is(:focus-visible, .is-focus),
 :root:not([data-theme="light"]) .dads-utility-link:is(:focus-visible, .is-focus),
-:root:not([data-theme="light"]) .dads-hamburger-menu-icon-button:is(:focus-visible, .is-focus) {
+:root:not([data-theme="light"]) .dads-hamburger-menu-icon-button:is(:focus-visible, .is-focus),
+:root:not([data-theme="light"]) .sw-search-box__select-control option:not(:checked):is(:focus-visible, .is-focus) {
   --color-neutral-white: #FFFFFF;
   --color-neutral-black: #000000;
   --color-neutral-solid-gray-50: #F2F2F2;
@@ -9483,6 +9486,7 @@ html {
   --sw-color-text: var(--color-neutral-black);
   --sw-color-text-secondary: var(--color-neutral-solid-gray-600);
   --sw-color-border: var(--color-neutral-solid-gray-500);
+  --sw-color-divider: var(--color-neutral-solid-gray-200);
   --sw-color-accent: var(--color-key-700);
   --sw-color-accent-fill: var(--color-key-900);
   --sw-color-on-accent-fill: var(--color-neutral-white);
@@ -9690,6 +9694,7 @@ html {
   --sw-color-text: #FFFFFF;
   --sw-color-text-secondary: #B3B3B3;
   --sw-color-border: #767676;
+  --sw-color-divider: #4D4D4D;
   --sw-color-accent: #D8AACB;
   --sw-color-accent-fill: #985387;
   --sw-color-on-accent-fill: #FFFFFF;
@@ -9879,7 +9884,8 @@ html {
 :root[data-theme="dark"] .dads-hamburger-menu-button:is(:focus-visible, .is-focus),
 :root[data-theme="dark"] .dads-horizontal-menu__item-inner:is(:focus-visible, .is-focus),
 :root[data-theme="dark"] .dads-utility-link:is(:focus-visible, .is-focus),
-:root[data-theme="dark"] .dads-hamburger-menu-icon-button:is(:focus-visible, .is-focus) {
+:root[data-theme="dark"] .dads-hamburger-menu-icon-button:is(:focus-visible, .is-focus),
+:root[data-theme="dark"] .sw-search-box__select-control option:not(:checked):is(:focus-visible, .is-focus) {
   --color-neutral-white: #FFFFFF;
   --color-neutral-black: #000000;
   --color-neutral-solid-gray-50: #F2F2F2;
@@ -10044,6 +10050,7 @@ html {
   --sw-color-text: var(--color-neutral-black);
   --sw-color-text-secondary: var(--color-neutral-solid-gray-600);
   --sw-color-border: var(--color-neutral-solid-gray-500);
+  --sw-color-divider: var(--color-neutral-solid-gray-200);
   --sw-color-accent: var(--color-key-700);
   --sw-color-accent-fill: var(--color-key-900);
   --sw-color-on-accent-fill: var(--color-neutral-white);

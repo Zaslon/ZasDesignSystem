@@ -109,6 +109,7 @@ date: 2026-11-07
 | `color-text` | 本文の文字 | `black` | `white` |
 | `color-text-secondary` | 補足説明の文字 | `gray-600` | `gray-300` |
 | `color-border` | 区切り線・枠線 | `gray-500` | `gray-536` |
+| `color-divider` | 一覧の行の間等、並びの中の弱い区切り線 | `gray-200` | `gray-700` |
 | `color-accent` | 文字・枠に使うアクセント（選択中の文字、スピナー等） | `key-700` | `key-300` |
 | `color-accent-fill` | 塗りに使うアクセント（主ボタン、チェック・ラジオのオン、プログレスバー、固定配置ボタン） | `key-900` | `key-600` |
 | `color-accent-fill-hover` | `color-accent-fill` のホバー時 | `key-1000` | `key-700` |
@@ -124,6 +125,8 @@ date: 2026-11-07
 | `color-error-text` | 入力欄の検証メッセージ等、失敗を示す文字 | `red-900` | `red-300` |
 
 `color-accent` と `color-accent-fill` を分けるのは、ライトの `key-900` が暗く、文字として使うと本文の黒と見分けにくいため。塗りには `key-900`、文字には色相の分かる `key-700` を使う。
+
+`color-divider` は、一覧の行の間等、並びを見やすくするための補助の線に使う。背景との比は 3:1 に届かない。行ごとに `color-border` を引くと、線が文字より目立つためである。そのため、線が無くても余白と文字の位置で区切りが分かる箇所に限って使い、面・入力欄・ボタンの境界には使わない（境界は `color-border` とする）。ダークの `gray-700` は、`color-surface-3`（`gray-800` と同じ値）の上でも見える段階である。
 
 `color-link-active` のライトは DADS の `orange-800` ではなく `orange-900` とし、`color-error-text` のライトは DADS の `red-800` ではなく `red-900` とする。DADS の値は `color-surface` との比が 4.5 に届かない。
 
