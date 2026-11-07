@@ -265,6 +265,7 @@ const bundle = {
   files,
   cards,
   compare,
+  tokensTemplate: await readText('../default.md'),
 };
 
 const fill = (template, values) => template.replace(/\/\*__([A-Z_]+)__\*\//g, (_, name) => values[name]);

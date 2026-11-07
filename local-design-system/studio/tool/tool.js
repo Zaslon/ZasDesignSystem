@@ -73,7 +73,7 @@ const LABELS = Object.fromEntries([
   ['font', '書体'], ['elevation', '影'], ['adjust', '調整層']
 ]);
 
-/* tokens.md の同名トークンとの対応。Markdown 書き出しで、手で転記する先を示すために使う。 */
+/* tokens.md の同名トークンとの対応。Markdown 書き出しで、雛形の表の行を探すために使う。 */
 const TOKENS_MD = {
   ...Object.fromEntries([...EXT_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0]), ...NUM_SPECS.map(s => s[0])].map(name => [name, name.replace('--sw-', '')])),
   '--color-semantic-error-1': 'color-error-text',
@@ -165,15 +165,17 @@ const makeDads = () => ({
   }
 });
 
-/* tokens.md の現在の値（ライト）。tokens.md を変えたらここも更新する。ダークは darkValues。 */
-const LOCAL_KEY = {
+/* 初期値のキーカラーは default.md の表から読む。手で写すと、雛形と初期値がずれるため。 */
+const templateKey = () => {
+  const out = {};
+  for (const m of B.tokensTemplate.matchAll(/`key-(\d+)` \| `(#[0-9a-fA-F]{6})`/g)) out[m[1]] = upper(m[2]);
+  return out;
+};
+const LOCAL_KEY = templateKey();
+/* アイコンの紫 #561549 を key-1000 に置き、同じ色相で作った段階。key-1000 以外の明るさは DADS の purple に揃え、明るい段階は派手なピンクに寄らないよう彩度を落としてある。 */
+const LOCAL_KEY_RED_PURPLE = {
   50: '#FFE6F7', 100: '#FBDAF1', 200: '#EAC2DE', 300: '#D8AACB', 400: '#C590B6', 500: '#B074A0', 600: '#985387',
   700: '#823B72', 800: '#722D63', 900: '#69235A', 1000: '#561549', 1100: '#49013C', 1200: '#320029'
-};
-/* tokens.md「キーカラーの例：青紫」の値。tokens.md を変えたらここも更新する。 */
-const LOCAL_KEY_BLUE_VIOLET = {
-  50: '#EBEBFC', 100: '#E0E1FF', 200: '#C9C9FF', 300: '#B3B0FF', 400: '#9C93FF', 500: '#8474F8', 600: '#6A56D7',
-  700: '#573DBE', 800: '#4A2DAD', 900: '#4321A3', 1000: '#380C91', 1100: '#29056F', 1200: '#1A024E'
 };
 const makeLocal = (key = LOCAL_KEY) => {
   const t = makeDads();
@@ -201,7 +203,7 @@ const fromKeyBase = (base, radius) => {
 };
 const PRESETS = {
   local: () => makeLocal(),
-  localBlueViolet: () => makeLocal(LOCAL_KEY_BLUE_VIOLET),
+  localRedPurple: () => makeLocal(LOCAL_KEY_RED_PURPLE),
   dads: makeDads,
   navy: () => fromKeyBase('#1B2F5E', [0, 0, 0]),
   green: () => fromKeyBase('#1A6B3C', [24, 16, 24])
@@ -783,7 +785,7 @@ function validate(input) {
     else if (v < min || v > max) errors.push(`${name}（${label}）: ${v} は範囲外です（${min}〜${max}）。`);
     else out.tokens[name] = v;
   }
-  if (missing) notes.push(`未指定の ${missing} 項目は tokens.md の値を使用しました。`);
+  if (missing) notes.push(`未指定の ${missing} 項目は default.md の値を使用しました。`);
   return errors.length ? { errors } : { value: out, notes };
 }
 
@@ -848,7 +850,7 @@ function onFieldInput(e) {
   } else if (el.classList.contains('ui-hex')) {
     let v = el.value.trim(); if (/^[0-9A-Fa-f]{6}$/.test(v)) v = '#' + v;
     if (HEX_RE.test(v)) { v = upper(v); state.tokens[name] = v; $('#' + id + '-pick').value = v; err.textContent = ''; el.removeAttribute('aria-invalid'); update(); }
-    else { err.textContent = '#RRGGBB 形式（例：#561549）で入力してください。'; el.setAttribute('aria-invalid', 'true'); }
+    else { err.textContent = '#RRGGBB 形式（例：#7F6DF2）で入力してください。'; el.setAttribute('aria-invalid', 'true'); }
   } else if (el.type === 'range' || el.type === 'number') {
     const [, , min, max, step] = NUM_SPECS.find(s => s[0] === name);
     const v = Number(el.value);
@@ -1023,52 +1025,91 @@ function darkTokenMap(t) {
   return map;
 }
 
+/* DADS の原色の名前と値。雛形の表のセルを、値に合う原色の名前で書くために使う。 */
+const primitiveNames = t => {
+  const list = [...KEY_STEPS.map(n => [`key-${n}`, t.tokens[`--color-key-${n}`]]), ...bgDarkScale(t).map((hex, n) => [`bg-dark-${n}`, hex])];
+  for (const [k, v] of Object.entries(DADS)) {
+    const m = k.match(/^--color-(?:neutral-(white|black)|neutral-solid-(gray-\d+)|primitive-([a-z]+-\d+))$/);
+    if (m && HEX_RE.test(v)) list.push([m[1] || m[2] || m[3], upper(v)]);
+  }
+  return list;
+};
+
+/* default.md に値を差し込み、tokens.md の全体を作る。値が雛形の名前と同じなら雛形の書き方を残し、違えば合う原色の名前、無ければ HEX にする。 */
 function exportMarkdown() {
   const rows = contrastRows(state), darkRows = contrastRows(state, true), dark = darkTokenMap(state), bg = bgDarkScale(state);
-  const tokenRow = name => `| \`${name}\` | ${TOKENS_MD[name] ? `\`${TOKENS_MD[name]}\`` : '（tokens.md に未定義）'} | \`${state.tokens[name]}\` | \`${dark[name] ?? state.tokens[name]}\` |`;
+  const prims = primitiveNames(state), byName = Object.fromEntries(prims);
+  const cell = (hex, current) => {
+    const want = upper(hex), cur = current.match(/^`([a-z0-9-]+)`$/);
+    if (cur && byName[cur[1]] === want) return current;
+    const hit = prims.find(([, v]) => v === want);
+    return hit ? `\`${hit[0]}\`` : `\`${want.toLowerCase()}\``;
+  };
+  const missing = [];
+  let lines = B.tokensTemplate.replace(/^<!--[\s\S]*?-->\n\n?/m, '').split('\n');
+  const editRow = (token, edit) => {
+    const i = lines.findIndex(l => l.startsWith(`| \`${token}\` |`));
+    if (i < 0) { missing.push(token); return; }
+    const c = lines[i].split('|').map(x => x.trim());
+    edit(c);
+    lines[i] = c.join(' | ').trim();
+  };
+  for (const name of COLOR_NAMES) {
+    const token = TOKENS_MD[name];
+    if (!token || name.startsWith('--color-key-')) continue;
+    editRow(token, c => { c[3] = cell(state.tokens[name], c[3]); c[4] = cell(dark[name] ?? state.tokens[name], c[4]); });
+  }
+  for (const name of ['--sw-radius-card', '--sw-radius-control', '--sw-radius-chip']) editRow(TOKENS_MD[name], c => { c[3] = String(state.tokens[name]); });
+  editRow('bg-dark-gamma', c => { c[2] = `\`${state.tokens['--sw-bg-dark-gamma']}\``; });
+  let md = lines.join('\n')
+    .replace(/`key-(\d+)` \| `#[0-9a-fA-F]{6}`/g, (_, n) => `\`key-${n}\` | \`${state.tokens[`--color-key-${n}`].toLowerCase()}\``)
+    .replace(/^(\| (\d) \| `bg-light-\d` \| `#[0-9a-f]{6}` \| `bg-dark-\d` \| )`#[0-9a-f]{6}`/gm, (_, head, n) => `${head}\`${bg[n].toLowerCase()}\``);
+  if (missing.length) return `書き出せません。default.md に次のトークンの行がありません：${missing.join('、')}`;
+
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  md = md.replace(/^date: .*$/m, `date: ${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`)
+    .replace(/^---\n\n/m, `---\n\nこのファイルは Local Design Studio v${VERSION} が [default.md](default.md) から生成した（${now.toLocaleString('ja-JP')}、基にした DADS：${B.source.tag}、commit ${B.source.commit.slice(0, 7)}）。手で編集しない。\n\n`);
+
+  const tokenRow = name => `| \`${name}\` | ${TOKENS_MD[name] ? `\`${TOKENS_MD[name]}\`` : '（定義なし）'} | \`${state.tokens[name]}\` | \`${dark[name] ?? state.tokens[name]}\` |`;
   const contrastTable = list => `| 由来 | 対象 | 状態 | 前景 | 背景 | 基準 | 比 | 結果 |
 |---|---|---|---|---|---|---|---|
 ${list.map(r => `| ${ORIGINS[r.origin][0]} | ${r.g} | ${r.s} | \`${r.fg}\` | \`${r.bg}\` | ${r.kind === 'text' ? '文字' : '非テキスト'} ${r.min}:1 | ${r.ratio.toFixed(2)}:1 | ${r.pass ? '✓ 合格' : '✕ 不足'} |`).join('\n')}`;
   const dadsNames = DADS_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0]);
   const extNames = [...NUM_SPECS.map(s => s[0]), ...EXT_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0])];
   const diff = diffEntries();
-  return `# ${state.name}
+  return `${md.replace(/\n+$/, '')}
 
-Local Design Studio v${VERSION} で生成（${new Date().toLocaleString('ja-JP')}）。基にした DADS：${B.source.tag}（commit ${B.source.commit.slice(0, 7)}）。
+## 付録：Local Design Studio の値
 
-## DADS のトークン
+ツールの CSS 変数とトークンの対応、およびツールが測ったコントラスト比である。
 
-| CSS 変数 | tokens.md | ライト | ダーク |
+### DADS のトークン
+
+| CSS 変数 | トークン | ライト | ダーク |
 |---|---|---|---|
 ${dadsNames.map(tokenRow).join('\n')}
 
 書体：${state.font} ／ エレベーション：${state.elevation} ／ 調整層：${state.adjust ? '適用' : '不適用'}
 
-## 独自拡張のトークン
+### 独自拡張のトークン
 
-| CSS 変数 | tokens.md | ライト | ダーク |
+| CSS 変数 | トークン | ライト | ダーク |
 |---|---|---|---|
 ${extNames.map(tokenRow).join('\n')}
 
-## ダークの背景の階調
-
-| CSS 変数 | tokens.md | 値 |
-|---|---|---|
-${bg.map((hex, n) => `| \`--sw-bg-dark-${n}\` | \`bg-dark-${n}\` | \`${hex}\` |`).join('\n')}
-
-## DADS 既定との差分（${diff.length} 件）
+### DADS 既定との差分（${diff.length} 件）
 
 ${diff.length ? diff.map(c => `- \`${c.name}\`：\`${c.from}\` → \`${c.to}\``).join('\n') : 'なし'}
 
-## コントラスト（状態別・ライト）
+### コントラスト（状態別・ライト）
 
 ${contrastTable(rows)}
 
-## コントラスト（状態別・ダーク）
+### コントラスト（状態別・ダーク）
 
 ${contrastTable(darkRows)}
 
-## 出典
+### 出典
 
 ${ATTRIB}
 https://github.com/${B.source.repository}
@@ -1081,7 +1122,7 @@ const EXPORTS = {
   extension: { text: exportExtensionText, file: 'extension.css', type: 'text/css', hint: '独自拡張のトークン、DADS への調整、独自の部品の CSS です。JavaScript と HTML は studio/extension/ を参照してください。' },
   web: { text: exportWebText, file: 'design-system.css', type: 'text/css', hint: 'CSS 一式にダークを加えた、Web アプリで読み込む CSS です。DADS のライセンス文を含みます。使い方は implementation/web.md に記します。' },
   bundle: { text: exportBundleText, file: 'design-system.css', type: 'text/css', hint: 'DADS、調整、独自拡張、テーマを順序付きのカスケードレイヤーにまとめた CSS です。DADS のライセンス文を含みます。' },
-  md: { text: exportMarkdown, file: 'design-system.md', type: 'text/markdown', hint: 'tokens.md へ転記するときの対応表です。' }
+  md: { text: exportMarkdown, file: 'tokens.md', type: 'text/markdown', hint: 'default.md に今の値を差し込んだ tokens.md です。local-design-system/ に置きます。' }
 };
 let expFmt = 'json';
 function renderExport() { $('#expText').value = EXPORTS[expFmt].text(); $('#expHint').textContent = EXPORTS[expFmt].hint; }
@@ -1170,7 +1211,7 @@ function init() {
   $('#keyBase').addEventListener('input', e => { if (HEX_RE.test(e.target.value.trim())) { $('#keyBasePick').value = e.target.value.trim(); $('#keyBase-err').textContent = ''; } });
   $('#keyGenerate').addEventListener('click', () => {
     let v = $('#keyBase').value.trim(); if (/^[0-9A-Fa-f]{6}$/.test(v)) v = '#' + v;
-    if (!HEX_RE.test(v)) { $('#keyBase-err').textContent = '#RRGGBB 形式（例：#561549）で入力してください。'; return; }
+    if (!HEX_RE.test(v)) { $('#keyBase-err').textContent = '#RRGGBB 形式（例：#7F6DF2）で入力してください。'; return; }
     Object.assign(state.tokens, generateKeyScale(upper(v)));
     syncEditor(); syncBase(upper(v)); update();
     toast('キーカラーの 13 段階を生成しました。');

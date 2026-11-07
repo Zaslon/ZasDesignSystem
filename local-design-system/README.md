@@ -5,7 +5,7 @@ date: 2026-11-04
 
 ## 位置づけ
 
-デジタル庁デザインシステム（以下 DADS）を基に、作成するソフトの見た目の具体値を定める[ローカルデザインシステム](https://design.digital.go.jp/dads/guidance/local-design-system/)である。値は [tokens.md](tokens.md) に定める。[local-design-studio-v5.0.html](local-design-studio-v5.0.html) は、部品の見本を見ながらトークンの値を調整するためのツールである。初期値は tokens.md の値とし、調整した値は tokens.md へ手で反映する。ツールの構成と更新手順は [studio/README.md](studio/README.md) に記す。
+デジタル庁デザインシステム（以下 DADS）を基に、作成するソフトの見た目の具体値を定める[ローカルデザインシステム](https://design.digital.go.jp/dads/guidance/local-design-system/)である。値は [tokens.md](tokens.md) に定める。[local-design-studio-v5.0.html](local-design-studio-v5.0.html) は、部品の見本を見ながらトークンの値を調整するためのツールである。tokens.md は、ツールの「エクスポート」の「Markdown」で生成し、手で編集しない。生成の雛形とツールの初期値は [default.md](default.md) である。ツールで変えない部分は default.md を編集し、ツールを生成し直してから書き出す。ツールの構成と更新手順は [studio/README.md](studio/README.md) に記す。
 
 [principles.md](../principles.md) と [rules.md](../rules.md) は UI の振る舞いを定める独自の指針であり、DADS に依存しない。DADS に関する事項と具体値はこのフォルダに書き、指針へ持ち込まない。
 
@@ -43,7 +43,7 @@ date: 2026-11-04
 
 | 項目 | DADS の初期値 | このシステム |
 |---|---|---|
-| キーカラー | 青 | アイコンの紫から作った独自の段階 |
+| キーカラー | 青 | 生成した tokens.md の値を用いる |
 | リンク文字 | 青 | キーカラー。リンクは下線で示すため、色相を増やさない |
 | リンクの押下、エラーの色 | `orange-800`、`red-800` | `orange-900`、`red-900`。`color-surface` の上でも 4.5:1 を確保する |
 | ダークモード | 定義なし | 独自に定義する。背景は黒ではなくグレー（`#181818`）とする |
