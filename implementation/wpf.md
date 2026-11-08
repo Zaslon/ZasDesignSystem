@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（WPF）"
-date: 2026-11-07
+date: 2026-11-09
 ---
 
 WPF 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -51,6 +51,12 @@ Windows の「アニメーション効果」は `SystemParameters.ClientAreaAnim
 - `MessageBox` は使わない。ボタンの文言を変えられず、既定のボタンにフォーカスが置かれる。独自の `Window` を `ShowDialog()` で開く。
 - 見出しの `TextBlock` に `Focusable="True"` と `KeyboardNavigation.IsTabStop="False"` を付け、ウィンドウの `FocusManager.FocusedElement` に指定する。
 - 「キャンセル」側のボタンに `IsCancel="True"` を付け、Esc で閉じられるようにする。`IsDefault` はどのボタンにも付けない。付けると、フォーカスの位置によらず Enter でそのボタンが実行される。
+
+## ボタンの並び
+
+対応規則：[rules.md「ボタンは戻る側を左、進む側を右に並べる」](../rules.md#ボタンは戻る側を左進む側を右に並べる)
+
+- Tab の移動順は、見た目の位置ではなく XAML に書いた順になる。`DockPanel` で `DockPanel.Dock="Right"` の要素を先に書くと、右端にあるのに最初に選ばれる。並びは XAML の記述順を見た目の左から右と一致させ、端に寄せる要素は `Grid` の列で置く。
 
 ## TabItem のテンプレート
 
