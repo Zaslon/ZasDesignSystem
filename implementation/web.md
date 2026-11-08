@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（Web）"
-date: 2026-11-07
+date: 2026-11-08
 ---
 
 Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -152,6 +152,19 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 - 文字の倍率は html の `--sw-ui-scale`（1.0〜2.0）で変える。調整層がルートの文字サイズに掛けるため、rem で書いた余白と寸法も比例する。
 - `size-control-*` は `min-height` で指定し、`height` で固定しない。
 
+## 画面の端（PWA）
+
+ホーム画面に追加した PWA（`display: standalone`）では、Android も iOS も、ページがナビゲーションバー（ジェスチャーバー）やステータスバー、切り欠きの裏まで描画されることがある。そのままだと画面の下端に置いた要素がバーの裏に潜る。
+
+- viewport のメタタグに `viewport-fit=cover` を付ける。付けないと `env(safe-area-inset-*)` が常に 0 になり、余白を足しても効かない。
+
+  ```html
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  ```
+
+- 画面の端に接する要素は、その辺の `env(safe-area-inset-*)` を内側の余白に足す。背景色をバーの裏まで伸ばすため、外側の余白ではなく `padding` に足す。下端のステータスバーは `padding-bottom: env(safe-area-inset-bottom)` とする。上端と左右は、画面全体を包む要素に `padding-top`、`padding-left`、`padding-right` で足す。
+- 画面の高さは `100dvh` で指定し、未対応のブラウザ向けに `100vh` を先に書く。`100vh` はモバイルブラウザのアドレスバーを含む高さになり、下端の要素が隠れる。
+
 ## アイコン
 
 アイコンの SVG は、文字色で塗るため `<img>` で読み込まない。次のどちらかとする。
@@ -165,7 +178,7 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 
 対応規則：[common.md「ステータスバー」](common.md#ステータスバー)
 
-- ステータスバーは `.sw-statusbar` を `position: fixed` で画面の下端に置き、本文の下に高さ分の余白を取る。iOS では `env(safe-area-inset-bottom)` を足す。
+- ステータスバーは `.sw-statusbar` を `position: fixed` で画面の下端に置き、本文の下に高さ分の余白を取る。PWA で端末のバーの裏に潜らないよう、[画面の端（PWA）](#画面の端pwa)に従って `env(safe-area-inset-bottom)` を足す。
 - 上部アプリ通知は `<sw-toast-region>`、下部アプリ通知は `<sw-snackbar-region>`（transient.js）を使う。どちらか一方だけを使う。
 - 確認ポップアップは DADS のモーダルダイアログで作る。ブラウザの `alert()`、`confirm()`、`prompt()` は使わない。ボタンの文言を変えられず、アプリの配色にも従わない。
 - 確認ポップアップの見出しには `tabindex="-1"` と `autofocus` を付ける（[confirm-dialogs.html](../local-design-system/studio/extension/patterns/confirm-dialogs.html)）。`showModal()` は、`autofocus` の付いた要素が無いと最初のボタンにフォーカスを置く（[rules.md「確認ポップアップの初期フォーカスをボタンに置かない」](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)）。
