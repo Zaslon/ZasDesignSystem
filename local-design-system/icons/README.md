@@ -32,5 +32,4 @@ WPF で 24 以外の大きさにする場合は、`Path` の `Stretch` を使わ
 | DADS イラストレーション・アイコン素材 | [LICENSE-dads-assets.txt](LICENSE-dads-assets.txt) | 塗りを `currentColor` に変更し、描画に影響しないクリップを除去 |
 | DADS コード例 | [LICENSE-dads-code.txt](LICENSE-dads-code.txt) | notification-banner から取り出して SVG ファイルにしただけで、形は同じ。`info`、`success`、`warning`、`error` は、2 色の図形を 1 色の切り抜きに変換 |
 | Material Symbols | [LICENSE-material-symbols.txt](LICENSE-material-symbols.txt) | 塗りを `currentColor` に変更。`subdirectory_arrow_right_rotated` は左へ 90 度回転 |
-
 Android と WPF のファイルは、上記を各形式に変換したものである。

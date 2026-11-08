@@ -7438,26 +7438,29 @@ html {
 /*
  * DADS のリンクは原色の青を直接参照しており、キーカラーを変えても追従しない。
  * ボタンの形をしたリンクは、塗った面の上の文字色を DADS が決めている。リンクの色で上書きすると、面と同じ系統の色になって読めない。
+ * メニュー・タブ等の項目と目次のリンクも、DADS が文字を本文の色（inherit）にし、現在地だけをキーカラーにしている。
+ * この層は DADS より後に読まれるので、除外しないと詳細度に関係なくリンクの色が勝ち、本文の色と現在地の色が消える。
+ * a に文字色を指定している DADS の部品を使い始めたら、ここで除外するか確かめること。4 つの規則の除外は揃えておく。
  */
-:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button):any-link,
-.dads-link:any-link {
+:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button, .dads-horizontal-menu__item-inner, .dads-menu-list__item, .dads-tab__tab, .dads-step-navigation__header, .dads-card-example-5__link, .dads-resource-list__body, .dads-page-navigation__arrow-button):any-link,
+.dads-link:not(.dads-toc .dads-link):any-link {
   color: var(--sw-color-link);
 }
 
-:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button):visited,
-.dads-link:visited {
+:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button, .dads-horizontal-menu__item-inner, .dads-menu-list__item, .dads-tab__tab, .dads-step-navigation__header, .dads-card-example-5__link, .dads-resource-list__body, .dads-page-navigation__arrow-button):visited,
+.dads-link:not(.dads-toc .dads-link):visited {
   color: var(--sw-color-link-visited);
 }
 
 @media (hover: hover) {
-  :where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button):hover,
-  .dads-link:hover {
+  :where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button, .dads-horizontal-menu__item-inner, .dads-menu-list__item, .dads-tab__tab, .dads-step-navigation__header, .dads-card-example-5__link, .dads-resource-list__body, .dads-page-navigation__arrow-button):hover,
+  .dads-link:not(.dads-toc .dads-link):hover {
     color: var(--sw-color-link-hover);
   }
 }
 
-:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button):active,
-.dads-link:active {
+:where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button, .dads-horizontal-menu__item-inner, .dads-menu-list__item, .dads-tab__tab, .dads-step-navigation__header, .dads-card-example-5__link, .dads-resource-list__body, .dads-page-navigation__arrow-button):active,
+.dads-link:not(.dads-toc .dads-link):active {
   color: var(--sw-color-link-active);
 }
 

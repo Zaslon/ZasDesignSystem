@@ -117,7 +117,7 @@ syncThemeColor();
 - 強制カラーでは OS の配色に従わせるため、`@media not (forced-colors: active)` の中に書く。
 - リンクのコピー等、ソフト自身の操作のボタンには付けない。
 
-例：共有ボタン。各項目の `li` に `share-<サービス名>` を付け、枠のボタン（`data-type="outline"`）を置く。
+例：共有ボタン。見出し「このページを共有」の下に、アイコンだけの枠のボタン（`data-type="outline"`）を並べ、`aria-label` に「X で共有」等を書く（[rules.md「見出しで示した行為を項目ごとに繰り返さない」](../rules.md#見出しで示した行為を項目ごとに繰り返さない)）。各項目の `li` に `share-<サービス名>` を付ける。
 
 ```css
 @media not (forced-colors: active) {
