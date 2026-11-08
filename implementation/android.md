@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（Android）"
-date: 2026-11-08
+date: 2026-11-09
 ---
 
 Android 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -50,6 +50,15 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 | `surfaceContainerHigh` | `color-surface-3`（`AlertDialog`） |
 | `outline` | `color-border` |
 | `outlineVariant` | `color-divider` |
+
+## 文字の倍率
+
+対応規則：[rules.md「文字の倍率を備え、拡大しても破綻させない」](../rules.md#文字の倍率を備え拡大しても破綻させない)
+
+- Material3 の `TopAppBar` の高さ（既定 64dp）は最小値ではなく固定値で、タイトルの中身が高くなっても伸びない。タイトルに 2 行（ファイル名と件数等）を置くと、文字を大きくしたとき下の行が潰れる。
+- 2 行以上を置く場合は、`expandedHeight`（Material3 1.3.0 以降）に、各行の `lineHeight` を `LocalDensity` で dp に換算した和と上下の余白を渡す。`TopAppBarDefaults.TopAppBarExpandedHeight` を下限とする。`CenterAlignedTopAppBar` も同じ。`MediumTopAppBar` / `LargeTopAppBar` は `collapsedHeight` も同様に扱う。
+- sp から dp への換算は `Density.toDp()` で行う。Android 14 以降の非線形の文字拡大は大きい文字ほど倍率が下がるため、`fontScale` を dp に掛けて求めると値がずれる。
+- 端末ごとに文字サイズの段階や既定値が違い、画面幅でタイトルの省略のされ方も変わる。1 台で収まっても他の端末で潰れることがあるため、スマートフォンとタブレットの両方で、文字サイズを最大にして確かめる。
 
 ## 戻る
 
