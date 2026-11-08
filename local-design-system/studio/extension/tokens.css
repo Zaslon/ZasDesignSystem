@@ -54,6 +54,7 @@
   --sw-color-text: var(--color-neutral-black);
   --sw-color-text-secondary: var(--color-neutral-solid-gray-600);
   --sw-color-border: var(--color-neutral-solid-gray-500);
+  --sw-color-divider: var(--color-neutral-solid-gray-200);
   --sw-color-accent: var(--color-key-700);
   --sw-color-accent-fill: var(--color-key-900);
   --sw-color-on-accent-fill: var(--color-neutral-white);

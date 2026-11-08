@@ -19,6 +19,7 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 | `surfaceContainerLow` | `color-surface-2`（ドロワー） |
 | `surfaceContainerHigh` | `color-surface-3`（`AlertDialog`） |
 | `outline` | `color-border` |
+| `outlineVariant` | `color-divider` |
 
 ## 戻る
 

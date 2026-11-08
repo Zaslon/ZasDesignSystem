@@ -19,5 +19,7 @@
   { "name": "folder", "term": "フォルダ", "source": "Material Symbols" },
   { "name": "library_books", "term": "本の集まり（ライブラリ等）", "source": "Material Symbols" },
   { "name": "lock", "term": "隠している・保護している", "source": "Material Symbols" },
-  { "name": "cloud", "term": "サーバーにだけある（端末に未保存）", "source": "Material Symbols" }
+  { "name": "cloud", "term": "サーバーにだけある（端末に未保存）", "source": "Material Symbols" },
+  { "name": "light_mode", "term": "ライトモードにする", "source": "Material Symbols" },
+  { "name": "dark_mode", "term": "ダークモードにする", "source": "Material Symbols" }
 ]

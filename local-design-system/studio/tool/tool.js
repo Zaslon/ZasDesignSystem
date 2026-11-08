@@ -240,7 +240,7 @@ function darkValues(t) {
   const bg = bgDarkScale(t);
   return {
     background: bg[0], text: '#FFFFFF',
-    textSecondary: G(300), border: G(536), selectedBackground: K(1000), inputBorder: G(500), disabledText: G(600),
+    textSecondary: G(300), border: G(536), divider: G(700), selectedBackground: K(1000), inputBorder: G(500), disabledText: G(600),
     scrollbarTrack: G(800), scrollbarThumb: G(400),
     surface: bg[1], surface2: bg[2], surface3: bg[3], overlay: DADS['--color-neutral-opacity-gray-700'],
     link: K(300), linkHover: K(200), linkActive: P('orange', 300), linkVisited: P('magenta', 300),
@@ -287,7 +287,7 @@ function darkCss(t) {
     '  --sw-color-surface: var(--sw-bg-dark-1);', '  --sw-color-surface-2: var(--sw-bg-dark-2);', '  --sw-color-surface-3: var(--sw-bg-dark-3);',
     `  --sw-color-overlay: ${d.overlay};`,
     `  --sw-color-background: ${d.background};`, `  --sw-color-text: ${d.text};`,
-    `  --sw-color-text-secondary: ${d.textSecondary};`, `  --sw-color-border: ${d.border};`,
+    `  --sw-color-text-secondary: ${d.textSecondary};`, `  --sw-color-border: ${d.border};`, `  --sw-color-divider: ${d.divider};`,
     `  --sw-color-accent: ${d.link};`, `  --sw-color-accent-fill: ${d.accentFill};`, `  --sw-color-on-accent-fill: ${d.onFill};`,
     `  --sw-color-selected-background: ${d.selectedBackground};`, `  --sw-color-input-border: ${d.inputBorder};`,
     `  --sw-color-disabled-text: ${d.disabledText};`, `  --sw-color-error-text: ${d.errorText};`,
