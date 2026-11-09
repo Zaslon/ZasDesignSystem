@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：Local Design Studio のソース"
-date: 2026-11-04
+date: 2026-11-09
 ---
 
 [local-design-studio-v5.0.html](../local-design-studio-v5.0.html) を生成するソースである。生成物を直接編集せず、ここを編集して生成し直す。
@@ -27,7 +27,7 @@ DADS のコードと独自拡張を、フォルダ、接頭辞、カスケード
 1. DADS のトークンの値を変えれば済む場合は、テーマで変える。部品の CSS に触れずに済むため、最初に検討する。
 2. 値が変数になっていない場合は、`adjustments.css` で上書きする。理由をコメントに書く。
 3. DADS に該当する部品が無い場合は、`extension/components/` に部品を作る。
-4. DADS に部品があるなら、独自に作り直さない。ただし DADS の部品のままでは rules.md を満たせず、調整層でも直せない場合は、見た目を DADS に合わせて作り直し、[README.md「コンポーネント」](../README.md#コンポーネント)の表に理由を書く。
+4. DADS に部品があるなら、独自に作り直さない。ただし DADS の部品のままでは rules.md を満たせず、調整層でも直せない場合は、見た目を DADS に合わせて作り直し、[components.md「区分」](../components.md#区分)の表に理由を書く。
 
 ### 独自の部品の作り方
 
@@ -39,7 +39,7 @@ DADS と同じ形に揃える。
 - 寸法は `calc(16 / 16 * 1rem)` の形で書く。`ui-scale` に比例させるため。
 - JavaScript に言語依存の文字列を持たせず、文言は HTML に書く。
 
-追加したら [catalog.mjs](catalog.mjs) に登録する。
+追加したら [catalog.mjs](catalog.mjs) に登録し、[components.md「独自の部品」](../components.md#独自の部品)の表に加える。部品の目的と振る舞いは components.md に書き、見本はそれに従わせる。
 
 ## 生成時の検査
 

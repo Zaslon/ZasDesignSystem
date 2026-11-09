@@ -87,3 +87,17 @@ OBS 等のウィンドウキャプチャは対象ウィンドウ（HWND）だけ
 - `ToolTip` も映らない（[rules.md「ツールチップだけに情報を持たせない」](../rules.md#ツールチップだけに情報を持たせない)）。
 - `WindowStyle="None"` で標準の枠を消すと、タイトルバーに出していた情報（未保存の印等）はウィンドウ内に描かれない。必要な情報はウィンドウ内に描く。
 - ファイルダイアログは OS のウィンドウのため映らない。
+
+## ラジオグループ
+
+定め：[components.md「ラジオグループ」](../local-design-system/components.md#ラジオグループ)
+
+WPF には該当する標準の部品が無いため、`RadioButton` のテンプレートを置き換えて作る。
+
+- 選択肢は同じ `GroupName` の `RadioButton` とし、`UniformGrid Rows="1"` 等で横に並べる。読み上げでは標準のラジオボタンとして伝わる。見出しの `TextBlock` を並びの容器の `AutomationProperties.LabeledBy` に指定する。
+- 並びの容器に `KeyboardNavigation.TabNavigation="Once"` と `KeyboardNavigation.DirectionalNavigation="Cycle"` を付ける。既定では選択肢ごとに Tab で止まる。
+- 外枠の `Border`（`color-border`、`radius-control`）は、子の背景を角丸で切り抜かない。両端の選択肢の背景には、外枠の丸みから枠の太さを引いた角丸を、外側の角にだけ付ける。
+- ホバーと押下は `IsMouseOver` / `IsPressed` のトリガーで、`IsChecked` が偽の間だけ変える。選択中の印（標準の丸）はテンプレートに描かない。
+- フォーカス表示は[フォーカス表示](#フォーカス表示)のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を上げる。
+- `SystemParameters.HighContrast` が真の間は、選択中を `SystemColors.HighlightBrush` / `HighlightTextBrush` で塗る。
+- 高さは `size-control-sm` とする。

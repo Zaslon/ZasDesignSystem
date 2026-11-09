@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン"
-date: 2026-11-07
+date: 2026-11-09
 ---
 
 ## 位置づけ
@@ -17,7 +17,7 @@ date: 2026-11-07
 | [rules.md](rules.md) | 規則（UI がどう振る舞うか。プラットフォーム非依存） | 画面設計、レビュー観点の基準 |
 | [implementation/common.md](implementation/common.md) | 共通実装（プラットフォーム共通の実装方針） | 実装方針の定義 |
 | [implementation/web.md](implementation/web.md) / [implementation/android.md](implementation/android.md) / [implementation/wpf.md](implementation/wpf.md) | プラットフォーム別実装 | 実装、差分の明確化 |
-| [local-design-system/](local-design-system/README.md) | デザイントークン（色、文字、寸法の具体値。デジタル庁デザインシステムが基） | 見た目の設計、値の参照 |
+| [local-design-system/](local-design-system/README.md) | デザイントークン（色、文字、寸法の具体値。デジタル庁デザインシステムが基）と[部品](local-design-system/components.md)（使う部品と独自の部品の定め） | 見た目の設計、値と部品の参照 |
 
 レビュー観点は、これらの層を横断するチェックリストとして [implementation/review-checklist.md](implementation/review-checklist.md) にまとめる。
 
@@ -32,6 +32,7 @@ date: 2026-11-07
 - 実装中: [implementation/web.md](implementation/web.md) / [implementation/android.md](implementation/android.md) 等を参照する
 - 実装レビュー: [implementation/review-checklist.md](implementation/review-checklist.md) を使う
 - 見た目の値を確認したいとき: [local-design-system/](local-design-system/README.md) を参照する
+- 部品を選ぶとき: [local-design-system/components.md](local-design-system/components.md) を参照する
 
 ## 優先順位と例外判断
 
