@@ -75,8 +75,8 @@ DADS の部品は、ここに無いものもそのまま使う。HTML で作る�
 | 状態 | 背景 | 文字 |
 |---|---|---|
 | 選択していない | `color-button` | `color-text` |
-| ホバー | `color-button-hover` | `color-button-text-hover`、下線 |
-| 押下 | `color-button-active` | `color-button-text-active`、下線 |
+| ホバー | `color-button-hover` | `color-button-text-hover`、下線（WPF を除く） |
+| 押下 | `color-button-active` | `color-button-text-active`、下線（WPF を除く） |
 | 選択中 | `color-accent-fill` | `color-on-accent-fill` |
 | 無効 | `color-button` | `color-disabled-text` |
 | 選択中かつ無効 | `color-disabled` | `color-on-disabled` |

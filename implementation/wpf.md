@@ -11,8 +11,29 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 - 暗黙の `TextBlock` スタイルで `TextWrapping="Wrap"` を指定していても、明示的に `Style` を指定した `TextBlock` には効かない。キー付きのスタイル側でも `TextWrapping="Wrap"` を宣言し直す。宣言しないと長い文の末尾が切れる。
 - `TextTrimming="CharacterEllipsis"` は `TextWrapping="NoWrap"` と組み合わせて書く。折り返しが有効なままだと省略記号が出ない。
-- 横のはみ出しは折り返しと省略で吸収し、パネル類の `ScrollViewer` は `HorizontalScrollBarVisibility="Disabled"` とする。
+- 横のはみ出しは折り返しと省略で吸収し、パネル類の `ScrollViewer` は `HorizontalScrollBarVisibility="Disabled"` とする。`DataGrid` や、コード、ログを表示する欄のように、規則が横スクロールを許す要素は、その要素の中で `Auto` とする。
 - URL やパスの途中省略は標準機能に無いため、自前で実装する。
+
+## 主要な移動先
+
+対応規則：[rules.md「主要な移動先は画面の大きさによらず同じ項目と順とする」](../rules.md#主要な移動先は画面の大きさによらず同じ項目と順とする)
+
+- 主要な移動先は、メインウィンドウ上部の `TabControl` のタブとして並べる。Windows のアプリで画面を切り替える場所として見慣れた形であり、水平メニューの見た目はリンクの並びに見える。
+- ハンバーガーメニューボタンとドロワーは使わない。ウィンドウの最小幅を、全てのタブが 1 行に収まる幅とする。
+
+## 書体
+
+[tokens.md「書体」](../local-design-system/tokens.md#書体)の Noto フォントは同梱しなくてよい。
+
+- 本文と UI は `SystemFonts.MessageFontFamily` とする。日本語の Windows では Yu Gothic UI で、OS の他の画面と揃う。
+- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md「文字スタイル」](../local-design-system/tokens.md#文字スタイル)に従う。
+- 同梱する場合は、[README.md「出典とライセンス」](../local-design-system/README.md#出典とライセンス)のとおり OFL の全文も同梱する。
+
+## 文字の倍率
+
+対応規則：[rules.md「文字の倍率を備え、拡大しても破綻させない」](../rules.md#文字の倍率を備え拡大しても破綻させない)
+
+- 倍率はアプリ内に設ける。Windows の「テキストのサイズ」の設定は WPF の文字に反映されない。ディスプレイの拡大縮小（DPI）は全体を拡大するが、ユーザがアプリの文字だけを大きくする手段にならない。
 
 ## 影
 
@@ -73,7 +94,8 @@ Windows の「アニメーション効果」は `SystemParameters.ClientAreaAnim
 
 - `MessageBox` は使わない。ボタンの文言を変えられず、既定のボタンにフォーカスが置かれる。独自の `Window` を `ShowDialog()` で開く。
 - 見出しの `TextBlock` に `Focusable="True"` と `KeyboardNavigation.IsTabStop="False"` を付け、ウィンドウの `FocusManager.FocusedElement` に指定する。
-- 「キャンセル」側のボタンに `IsCancel="True"` を付け、Esc で閉じられるようにする。`IsDefault` はどのボタンにも付けない。付けると、フォーカスの位置によらず Enter でそのボタンが実行される。
+- 「キャンセル」側のボタンに `IsCancel="True"` を付け、Esc で閉じられるようにする。
+- `IsDefault` を付けると、フォーカスの位置によらず Enter でそのボタンが実行される。付ける場合は、取り消せない操作を実行しない側のボタンに限る（[rules.md](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)）。
 
 ## ボタンの並び
 
