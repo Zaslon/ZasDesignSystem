@@ -76,6 +76,24 @@
     </span>
   </div>
 
+  <div class="sw-radio-group" role="radiogroup" aria-labelledby="sort-legend" data-orientation="vertical">
+    <span class="sw-radio-group__legend" id="sort-legend">並び順</span>
+    <span class="sw-radio-group__options">
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="sort" value="added" checked>
+        <span class="sw-radio-group__label">追加した順</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="sort" value="headword">
+        <span class="sw-radio-group__label">見出し語の順</span>
+      </label>
+      <label class="sw-radio-group__option">
+        <input class="sw-radio-group__input" type="radio" name="sort" value="updated" disabled>
+        <span class="sw-radio-group__label">更新した順</span>
+      </label>
+    </span>
+  </div>
+
   <div class="sw-radio-group" role="radiogroup" aria-labelledby="sync-legend" aria-disabled="true">
     <span class="sw-radio-group__legend" id="sync-legend">同期</span>
     <span class="sw-radio-group__options">

@@ -55,6 +55,12 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 Windows の「アニメーション効果」は `SystemParameters.ClientAreaAnimation` で読む（オフで `false`）。
 
+## ステータスバー
+
+対応規則：[rules.md「ステータスバーで現在の状態を示す」](../rules.md#ステータスバーで現在の状態を示す)
+
+- ステータスバーを使い、下部アプリ通知は使わない。表示は [common.md「ステータスバー」](common.md#ステータスバー) に従う。
+
 ## 元に戻す
 
 対応規則：[rules.md「操作を取り消せるようにする」](../rules.md#操作を取り消せるようにする)
@@ -87,3 +93,19 @@ OBS 等のウィンドウキャプチャは対象ウィンドウ（HWND）だけ
 - `ToolTip` も映らない（[rules.md「ツールチップだけに情報を持たせない」](../rules.md#ツールチップだけに情報を持たせない)）。
 - `WindowStyle="None"` で標準の枠を消すと、タイトルバーに出していた情報（未保存の印等）はウィンドウ内に描かれない。必要な情報はウィンドウ内に描く。
 - ファイルダイアログは OS のウィンドウのため映らない。
+
+## ラジオグループ
+
+定め：[components.md「ラジオグループ」](../local-design-system/components.md#ラジオグループ)
+
+WPF には該当する標準の部品が無いため、`RadioButton` のテンプレートを置き換えて作る。
+
+- 選択肢は同じ `GroupName` の `RadioButton` とし、`UniformGrid Rows="1"` 等で横に並べる。読み上げでは標準のラジオボタンとして伝わる。見出しの `TextBlock` を並びの容器の `AutomationProperties.LabeledBy` に指定する。
+- 既定では選択肢ごとに Tab で止まる。`IsChecked` が真の選択肢だけ `IsTabStop` を真にするトリガーをスタイルに書き、Tab では選択中の選択肢にだけ止まるようにする。
+- 矢印キーは並びの容器の `PreviewKeyDown` で受け、次の有効な選択肢に `Focus()` と `IsChecked = true` を行う。`IsTabStop` が偽の選択肢を矢印キーの方向移動に任せると、移動先として扱われるかが保証されないため、自前で移す。
+- 外枠の `Border`（`color-border`、`radius-control`）は、子の背景を角丸で切り抜かない。両端の選択肢の背景には、外枠の丸みから枠の太さを引いた角丸を、外側の角にだけ付ける。
+- ホバーと押下は `IsMouseOver` / `IsPressed` のトリガーで、`IsChecked` が偽の間だけ変える。選択中の印（標準の丸）はテンプレートに描かない。
+- フォーカス表示は[フォーカス表示](#フォーカス表示)のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を上げる。
+- `SystemParameters.HighContrast` が真の間は、選択中を `SystemColors.HighlightBrush` / `HighlightTextBrush` で塗る。
+- 高さは `size-control-sm` とする。
+- 縦一列は `UniformGrid Columns="1"` 等で縦に積み、区切り線を上の辺に、角の丸みを一番上と一番下の選択肢の外側に付ける。文字は左に寄せる。

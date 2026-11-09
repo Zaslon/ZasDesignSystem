@@ -1,11 +1,11 @@
 ---
 title: "UIガイドライン：ローカルデザインシステム"
-date: 2026-11-04
+date: 2026-11-09
 ---
 
 ## 位置づけ
 
-デジタル庁デザインシステム（以下 DADS）を基に、作成するソフトの見た目の具体値を定める[ローカルデザインシステム](https://design.digital.go.jp/dads/guidance/local-design-system/)である。値は [tokens.md](tokens.md) に定める。[local-design-studio-v5.0.html](local-design-studio-v5.0.html) は、部品の見本を見ながらトークンの値を調整するためのツールである。tokens.md は、ツールの「エクスポート」の「Markdown」で生成し、手で編集しない。生成の雛形とツールの初期値は [default.md](default.md) である。ツールで変えない部分は default.md を編集し、ツールを生成し直してから書き出す。ツールの構成と更新手順は [studio/README.md](studio/README.md) に記す。
+デジタル庁デザインシステム（以下 DADS）を基に、作成するソフトの見た目の具体値を定める[ローカルデザインシステム](https://design.digital.go.jp/dads/guidance/local-design-system/)である。値は [tokens.md](tokens.md) に定める。使う部品と独自の部品の定めは [components.md](components.md) に定める。[local-design-studio-v5.0.html](local-design-studio-v5.0.html) は、部品の見本を見ながらトークンの値を調整し、書き出すためのツールである。ツールが表示する独自の部品の見本は、Web の参照実装を兼ねる。部品の定めは components.md にあり、ツールの見本はそれに従う。tokens.md は、ツールの「エクスポート」の「Markdown」で生成し、手で編集しない。生成の雛形とツールの初期値は [default.md](default.md) である。ツールで変えない部分は default.md を編集し、ツールを生成し直してから書き出す。ツールの構成と更新手順は [studio/README.md](studio/README.md) に記す。
 
 [principles.md](../principles.md) と [rules.md](../rules.md) は UI の振る舞いを定める独自の指針であり、DADS に依存しない。DADS に関する事項と具体値はこのフォルダに書き、指針へ持ち込まない。
 
@@ -14,7 +14,7 @@ date: 2026-11-04
 | 文書 | 参照先 |
 |---|---|
 | このフォルダ | DADS、rules.md |
-| [implementation/](../implementation/common.md) | rules.md、tokens.md |
+| [implementation/](../implementation/common.md) | rules.md、tokens.md、components.md |
 | principles.md、rules.md | DADS を参照しない。rules.md から tokens.md へは役割名とリンクのみ |
 
 ## 基にする版
@@ -56,19 +56,7 @@ date: 2026-11-04
 
 ## コンポーネント
 
-コンポーネントの詳細な仕様は定めない。HTML で作る場合は [DADS のコード例](https://design.digital.go.jp/dads/html/)を改変せずに使い、独自に実装しない。スクリーンリーダーへの対応などが織り込まれているためである。値は [tokens.md](tokens.md) のものに差し替える。WPF や Android では DADS のコンポーネントを見た目の参考とし、tokens.md の値で作る。
-
-| 区分 | 対象 | 理由 |
-|---|---|---|
-| 選ばない | スイッチ | rules.md がスライドトグルを禁止している |
-| 独自に定義する | ステータスバー、固定配置ボタン | rules.md が求めており、DADS の一覧に無い |
-| DADS の部品を使う | ハンバーガーメニューボタン、ドロワー | 定めは [tokens.md「ハンバーガーメニューとドロワー」](tokens.md#ハンバーガーメニューとドロワー)。DADS が影で示す縁には枠線を加え、影は `elevation-overlay` に置き換える。44 のアイコンボタンは 48 の操作範囲に編集する |
-| DADS の部品を使う | 水平メニュー | 定めは [tokens.md「水平メニュー」](tokens.md#水平メニュー) |
-| DADS の部品を使う | メニューリスト | 定めは [tokens.md「メニューリスト」](tokens.md#メニューリスト)。`regular` の高さ 44 は 48 の操作範囲に編集する |
-| 独自に定義する | ラジオグループ | スイッチの代わり。ネイティブのラジオを横につなげた形で、状態を選択肢の言葉で示す |
-| 独自に定義する | 検索ボックス | DADS の部品は選択欄と入力欄の横並びが縮まず、狭い幅で親からはみ出す（[rules.md「子要素を親要素からはみ出させない」](../rules.md#子要素を親要素からはみ出させない)）。見た目は DADS に合わせ、狭い幅では 2 行に積む |
-
-DADS のコードと独自拡張の分け方は [studio/README.md](studio/README.md) に記す。
+使う部品の区分と独自の部品の定めは [components.md](components.md) に記す。DADS のコードと独自拡張の分け方は [studio/README.md](studio/README.md) に記す。
 
 ## 出典とライセンス
 

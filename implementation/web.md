@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（Web）"
-date: 2026-11-08
+date: 2026-11-09
 ---
 
 Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -22,7 +22,7 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 
 ## 部品
 
-対応規則：[README.md「コンポーネント」](../local-design-system/README.md#コンポーネント)
+対応：[components.md](../local-design-system/components.md)
 
 - DADS にある部品は、[DADS のコード例](../local-design-system/studio/dads/)のマークアップをそのまま使う。クラス名、`data-*` 属性、読み上げ用の要素を省かない。
 - DADS のコード例の `command` / `commandfor` 属性は、ポリフィルを読み込まずに使えないブラウザがある。ダイアログとドロワーは `showModal()` と `close()` を JavaScript から呼んで開閉する。
