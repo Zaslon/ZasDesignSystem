@@ -38,7 +38,7 @@ DADS の部品は、ここに無いものもそのまま使う。HTML で作る�
 |---|---|---|---|---|
 | [ラジオグループ](#ラジオグループ) | 選択肢から 1 つを選ぶ。横一列はスイッチの代わり | [radio-group](studio/extension/components/radio-group/radio-group.html) | [android.md](../implementation/android.md#ラジオグループ) | [wpf.md](../implementation/wpf.md#ラジオグループ) |
 | 検索ボックス | 検索対象の選択と語の入力。狭い幅では縦に積む | [search-box](studio/extension/components/search-box/search-box.html) | 未定 | 未定 |
-| ステータスバー | 現在の状態と通知（[rules.md](../rules.md#ステータスバーで現在の状態を示す)、[common.md](../implementation/common.md#ステータスバー)） | [statusbar](studio/extension/components/statusbar/statusbar.html) | 下部アプリ通知で代える（[android.md](../implementation/android.md#ステータスバー)） | 未定 |
+| ステータスバー | 現在の状態と通知（[rules.md](../rules.md#ステータスバーで現在の状態を示す)、[common.md](../implementation/common.md#ステータスバー)） | [statusbar](studio/extension/components/statusbar/statusbar.html) | 下部アプリ通知で代える（[android.md](../implementation/android.md#ステータスバー)） | 使う（[wpf.md](../implementation/wpf.md#ステータスバー)） |
 | 下部アプリ通知 | 縦に狭い画面でステータスバーの代わり | [snackbar](studio/extension/components/transient/snackbar.html) | [android.md](../implementation/android.md#ステータスバー) | 使わない |
 | 上部アプリ通知 | ボタンの要る通知。ステータスバーと組み合わせる | [toast](studio/extension/components/transient/toast.html) | 使わない | 未定 |
 | 固定配置ボタン | 画面で最も典型的な操作 | 無し | [android.md](../implementation/android.md#固定配置ボタン) | 未定 |
