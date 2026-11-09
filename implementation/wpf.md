@@ -95,7 +95,8 @@ OBS 等のウィンドウキャプチャは対象ウィンドウ（HWND）だけ
 WPF には該当する標準の部品が無いため、`RadioButton` のテンプレートを置き換えて作る。
 
 - 選択肢は同じ `GroupName` の `RadioButton` とし、`UniformGrid Rows="1"` 等で横に並べる。読み上げでは標準のラジオボタンとして伝わる。見出しの `TextBlock` を並びの容器の `AutomationProperties.LabeledBy` に指定する。
-- 並びの容器に `KeyboardNavigation.TabNavigation="Once"` と `KeyboardNavigation.DirectionalNavigation="Cycle"` を付ける。既定では選択肢ごとに Tab で止まる。
+- 既定では選択肢ごとに Tab で止まる。`IsChecked` が真の選択肢だけ `IsTabStop` を真にするトリガーをスタイルに書き、Tab では選択中の選択肢にだけ止まるようにする。
+- 矢印キーは並びの容器の `PreviewKeyDown` で受け、次の有効な選択肢に `Focus()` と `IsChecked = true` を行う。`IsTabStop` が偽の選択肢を矢印キーの方向移動に任せると、移動先として扱われるかが保証されないため、自前で移す。
 - 外枠の `Border`（`color-border`、`radius-control`）は、子の背景を角丸で切り抜かない。両端の選択肢の背景には、外枠の丸みから枠の太さを引いた角丸を、外側の角にだけ付ける。
 - ホバーと押下は `IsMouseOver` / `IsPressed` のトリガーで、`IsChecked` が偽の間だけ変える。選択中の印（標準の丸）はテンプレートに描かない。
 - フォーカス表示は[フォーカス表示](#フォーカス表示)のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を上げる。
