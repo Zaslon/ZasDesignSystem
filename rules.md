@@ -488,7 +488,7 @@ Tab の移動順と読み上げ順も、この並びに一致させる（「Tab 
 
 ### フォーカスをはっきり示す
 【必須】キーボードで選択中の要素には、背景や周囲の要素によらず、はっきりと見分けられるフォーカス表示を付ける。フォーカス表示を消さない。  
-【推奨】フォーカス表示の見た目は、黄と黒の二重枠を基本とする。プラットフォームごとの実装文書に別の定めがある場合は、それに従う（Android は [implementation/android.md「フォーカス表示」](implementation/android.md#フォーカス表示)）。
+【推奨】フォーカス表示の見た目は、黄と黒の二重枠を基本とする。プラットフォームごとの実装文書に別の定めがある場合は、それに従う（Android は [implementation/android.md「フォーカス表示」](implementation/android.md#フォーカス表示)、WPF は [implementation/wpf.md「フォーカス表示」](implementation/wpf.md#フォーカス表示)）。
 
 実装：[local-design-system/tokens.md「フォーカス表示」](local-design-system/tokens.md#フォーカス表示)
 

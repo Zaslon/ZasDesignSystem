@@ -31,7 +31,8 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 [tokens.md「フォーカス表示」](../local-design-system/tokens.md#フォーカス表示)の黄と黒の二重枠に代えて、次のとおりとする。フォーカス表示を付けること自体は、[rules.md「フォーカスをはっきり示す」](../rules.md#フォーカスをはっきり示す)のとおり必須である。
 
 - TalkBack は選択中の要素に自前の枠を描くため、アプリ側の表示は要らない。
-- 外付けキーボードや方向キーで操作する場合のために、Material の部品が持つ標準のフォーカス表示（状態レイヤー）を残す。`indication = null` を指定したり、`LocalRippleConfiguration` に `null` を渡したりすると、押した時の波紋と一緒にフォーカス表示も消える。波紋を止めたい場合も、フォーカス時の表示は別に付ける。
+- 入力欄は、フォーカス中の枠を `color-accent`、太さ 2 にする。入力先を示すため、タッチで選んだときも同じとする。エラー中は枠の色を `color-error-text` のままとし、太さだけ 2 にする。`OutlinedTextField` と `TextField` は標準でフォーカス時とエラー時に枠が 1 から 2 に太くなるため、色だけを `OutlinedTextFieldDefaults.colors` 等で指定する。指定しないと、フォーカス時の枠は `primary`（`color-accent-fill`）になる。
+- 外付けキーボードや方向キーで操作する場合のために、Material の部品が持つ標準のフォーカス表示（状態レイヤー）を残す。独自に描いた部品には状態レイヤーが付かないため、`Modifier.indication` 等で付ける。`indication = null` を指定したり、`LocalRippleConfiguration` に `null` を渡したりすると、押した時の波紋と一緒にフォーカス表示も消える。波紋を止めたい場合も、フォーカス時の表示は別に付ける。
 - 状態レイヤーは淡く、高コントラストモードや E-ink の画面では見分けにくい。これらの配色では、フォーカス中の要素に `color-border` 以上のコントラストの枠線を付ける。
 - 枠線は部品ごとに付けず、画面の根で `Modifier.onFocusedBoundsChanged` を使い、フォーカス中の要素の位置に描いてよい。`AlertDialog` と `DropdownMenu` は別のウィンドウに描かれ根の枠が届かないため、それぞれの `modifier` にも同じものを付ける。ポップアップを開いている間も背後のウィンドウのフォーカスは残るため、根の枠は `LocalWindowInfo.current.isWindowFocused` が偽の間は描かない。
 
