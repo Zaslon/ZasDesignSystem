@@ -101,3 +101,4 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 - フォーカス表示は[フォーカス表示](#フォーカス表示)のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を上げる。
 - `SystemParameters.HighContrast` が真の間は、選択中を `SystemColors.HighlightBrush` / `HighlightTextBrush` で塗る。
 - 高さは `size-control-sm` とする。
+- 縦一列は `UniformGrid Columns="1"` 等で縦に積み、区切り線を上の辺に、角の丸みを一番上と一番下の選択肢の外側に付ける。文字は左に寄せる。

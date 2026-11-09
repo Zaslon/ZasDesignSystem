@@ -36,7 +36,7 @@ DADS の部品は、ここに無いものもそのまま使う。HTML で作る�
 
 | 部品 | 用途 | Web の見本 | Android | WPF |
 |---|---|---|---|---|
-| [ラジオグループ](#ラジオグループ) | 少数の選択肢から 1 つを選ぶ。スイッチの代わり | [radio-group](studio/extension/components/radio-group/radio-group.html) | [android.md](../implementation/android.md#ラジオグループ) | [wpf.md](../implementation/wpf.md#ラジオグループ) |
+| [ラジオグループ](#ラジオグループ) | 選択肢から 1 つを選ぶ。横一列はスイッチの代わり | [radio-group](studio/extension/components/radio-group/radio-group.html) | [android.md](../implementation/android.md#ラジオグループ) | [wpf.md](../implementation/wpf.md#ラジオグループ) |
 | 検索ボックス | 検索対象の選択と語の入力。狭い幅では縦に積む | [search-box](studio/extension/components/search-box/search-box.html) | 未定 | 未定 |
 | ステータスバー | 現在の状態と通知（[rules.md](../rules.md#ステータスバーで現在の状態を示す)、[common.md](../implementation/common.md#ステータスバー)） | [statusbar](studio/extension/components/statusbar/statusbar.html) | 下部アプリ通知で代える（[android.md](../implementation/android.md#ステータスバー)） | 未定 |
 | 下部アプリ通知 | 縦に狭い画面でステータスバーの代わり | [snackbar](studio/extension/components/transient/snackbar.html) | [android.md](../implementation/android.md#ステータスバー) | 使わない |
@@ -59,13 +59,15 @@ DADS の部品は、ここに無いものもそのまま使う。HTML で作る�
 ### 使う場面
 
 - 【推奨】スイッチを置きたくなる設定（例：自動保存［する｜しない］）や、2〜3 個の短い選択肢から選ぶ設定に使う。
-- 選択肢が多い、文言が長い、説明を添える場合は、縦に並べたラジオボタンとする。規則はどちらでも満たす。
+- 狭い画面で横一列に収まらない場合や、選択肢が多い、文言が長い場合は、縦一列とする。
+- 選択肢ごとに説明を添える場合は、縦に並べたラジオボタンとする。規則はどちらでも満たす。
 
 ### 形
 
 - 選択肢を 1 つの枠（`color-border`、角の丸み `radius-control`）に収め、選択肢の間に同じ色の線を引く。
-- 見出しを左に置く。縦に並べた複数のグループでは、選択肢の左端を揃える。
-- 狭い幅では、選択肢が行の残りを等分する。収まらなければ見出しの下へ折り返す。
+- 横一列と縦一列の 2 つの形がある。
+- 横一列：見出しを左に置く。縦に並べた複数のグループでは、選択肢の左端を揃える。狭い幅では、選択肢が行の残りを等分する。収まらなければ見出しの下へ折り返す。
+- 縦一列：見出しを上に置き、選択肢を幅いっぱいに積む。文字は左に寄せる。角の丸みは一番上と一番下の選択肢の外側にだけ付ける。
 - 高さはマウス操作で `size-control-sm`、タッチ操作で `size-control-md` とする。
 
 ### 状態

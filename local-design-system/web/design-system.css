@@ -8013,6 +8013,43 @@ html {
   border-end-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
 }
 
+/* 縦一列。見出しを上に置き、選択肢を幅いっぱいに積む。横一列の flex の基準幅は、縦では高さに効いてしまうため外す。 */
+.sw-radio-group[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sw-radio-group[data-orientation="vertical"] .sw-radio-group__options {
+  flex: none;
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+}
+
+.sw-radio-group[data-orientation="vertical"] .sw-radio-group__option ~ .sw-radio-group__option {
+  border-inline-start: none;
+  border-block-start: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-500);
+}
+
+.sw-radio-group[data-orientation="vertical"] .sw-radio-group__label {
+  justify-items: start;
+  padding-inline: calc(16 / 16 * 1rem);
+  text-align: start;
+}
+
+.sw-radio-group[data-orientation="vertical"] .sw-radio-group__option .sw-radio-group__label {
+  border-radius: 0;
+}
+
+.sw-radio-group[data-orientation="vertical"] .sw-radio-group__option:first-child .sw-radio-group__label {
+  border-start-start-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+  border-start-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+}
+
+.sw-radio-group[data-orientation="vertical"] .sw-radio-group__option:last-child .sw-radio-group__label {
+  border-end-start-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+  border-end-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+}
+
 /* 選択中のものは押しても変わらないので、ホバーと押下の変化を付けない。 */
 @media (hover: hover) {
   .sw-radio-group__input:not(:checked, :disabled):hover + .sw-radio-group__label {
