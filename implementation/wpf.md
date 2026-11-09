@@ -32,6 +32,23 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 - OS のアプリモードは、レジストリ `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` の `AppsUseLightTheme`（1 がライト）で読む。
 - 暗黙の `TextBlock` スタイルで文字色を指定すると、ボタン等の中に置いた `TextBlock` もその色に固定され、親（ボタン）の文字色を継がない。ダークでは本文色が白のため警告ボタンの白文字と見分けが付かず、ライトにして初めて気づく。親の文字色を継がせる `TextBlock` には、空のスタイルを明示して暗黙のスタイルを外す。
 
+## フォーカス表示
+
+対応規則：[rules.md「フォーカスをはっきり示す」](../rules.md#フォーカスをはっきり示す)
+
+[tokens.md「フォーカス表示」](../local-design-system/tokens.md#フォーカス表示)の黄と黒の二重枠に代えて、次のとおりとする。
+
+- クリックで選んだ要素にはフォーカス表示を出さず、Tab や矢印キーで移動したときだけ出す。`FocusVisualStyle` はキーボードでフォーカスが移ったときだけ描かれるため、フォーカス表示は `FocusVisualStyle` で付ける。
+- `FocusVisualStyle` は、`color-accent`、太さ 2 の枠を要素から 2 離して描く。既定は点線の枠のため、各部品の暗黙のスタイルで指定する。
+- テンプレートの `IsFocused` や `IsKeyboardFocused` のトリガーでフォーカス表示を描かない。クリックで選んだときも描かれる。
+
+入力欄（`TextBox`、`PasswordBox`）は例外とし、次のとおりとする。
+
+- フォーカス中の枠を `color-accent`、太さ 2 にする。入力先を示すため、クリックで選んだときも同じとする。`IsKeyboardFocused` のトリガーで変える。`FocusVisualStyle` は `{x:Null}` とし、枠を二重に描かない。
+- エラー中は枠の色を `color-error-text` のままとし、太さだけ 2 にする。`Validation.HasError` のトリガーは、フォーカスのトリガーより後に書く。両方が成り立つときは後のトリガーが勝つ。標準の `Validation.ErrorTemplate` は外側に赤枠を重ねるため、`{x:Null}` とする。
+- 標準のテンプレートは、`IsKeyboardFocused` で枠を固定の青に変える。テンプレートのトリガーはスタイルのトリガーより優先されるため、テンプレートを置き換える。
+- 枠を 1 から 2 に太くすると、中の文字が 1 ずれる。同じトリガーで `Padding` を 1 ずつ減らす。
+
 ## 視覚効果を減らす設定
 
 対応規則：[rules.md「OS の視覚効果を減らす設定に従う」](../rules.md#os-の視覚効果を減らす設定に従う)
