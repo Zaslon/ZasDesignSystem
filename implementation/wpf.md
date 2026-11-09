@@ -14,26 +14,42 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 - 横のはみ出しは折り返しと省略で吸収し、パネル類の `ScrollViewer` は `HorizontalScrollBarVisibility="Disabled"` とする。`DataGrid` や、コード、ログを表示する欄のように、規則が横スクロールを許す要素は、その要素の中で `Auto` とする。
 - URL やパスの途中省略は標準機能に無いため、自前で実装する。
 
+## メニューバー
+
+対応規則：[rules.md「パソコンのソフトにはメニューバーを設ける」](../rules.md#パソコンのソフトにはメニューバーを設ける)
+
+- `Menu` をメインウィンドウの最上段に置く。`Menu` は既定で Alt と F10 でメニューバーへ移り、Tab の移動先にも入らない。
+- アクセスキーは `Header="ファイル(_F)"` のように、括弧の中の文字の前に `_` を書く。
+- ショートカットは、`Command` に `InputGestures` を持つコマンドを結び付けると項目の右端に表示される。`InputGestureText` は表示するだけで、キーを結び付けない。キーは `InputBindings` か、コマンドの `InputGestures` で別に結び付ける。
+- メニューの一覧は `Popup` で別のウィンドウに描かれる。[ウィンドウキャプチャで配信するアプリ](#ウィンドウキャプチャで配信するアプリ)では、メインウィンドウ内の層に描く。
+
 ## 主要な移動先
 
 対応規則：[rules.md「主要な移動先は画面の大きさによらず同じ項目と順とする」](../rules.md#主要な移動先は画面の大きさによらず同じ項目と順とする)
 
-- 主要な移動先は、メインウィンドウ上部の `TabControl` のタブとして並べる。Windows のアプリで画面を切り替える場所として見慣れた形であり、水平メニューの見た目はリンクの並びに見える。
+- 主要な移動先は、メニューバーの下に置く `TabControl` のタブとして並べる。Windows のアプリで画面を切り替える場所として見慣れた形であり、水平メニューの見た目はリンクの並びに見える。
 - ハンバーガーメニューボタンとドロワーは使わない。ウィンドウの最小幅を、全てのタブが 1 行に収まる幅とする。
 
 ## 書体
 
 [tokens.md「書体」](../local-design-system/tokens.md#書体)の Noto フォントは同梱しなくてよい。
 
-- 本文と UI は `SystemFonts.MessageFontFamily` とする。日本語の Windows では Yu Gothic UI で、OS の他の画面と揃う。
+- 本文と UI の書体の既定は `SystemFonts.MessageFontFamily` とする。日本語の Windows では Yu Gothic UI で、OS の他の画面と揃う。ユーザは[表示の設定](#表示の設定)で変えられる。
 - 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md「文字スタイル」](../local-design-system/tokens.md#文字スタイル)に従う。
 - 同梱する場合は、[README.md「出典とライセンス」](../local-design-system/README.md#出典とライセンス)のとおり OFL の全文も同梱する。
 
-## 文字の倍率
+## 表示の設定
 
-対応規則：[rules.md「文字の倍率を備え、拡大しても破綻させない」](../rules.md#文字の倍率を備え拡大しても破綻させない)
+対応規則：[rules.md「表示の設定を備える」](../rules.md#表示の設定を備える)、[rules.md「文字の倍率を備え、拡大しても破綻させない」](../rules.md#文字の倍率を備え拡大しても破綻させない)
 
-- 倍率はアプリ内に設ける。Windows の「テキストのサイズ」の設定は WPF の文字に反映されない。ディスプレイの拡大縮小（DPI）は全体を拡大するが、ユーザがアプリの文字だけを大きくする手段にならない。
+値と掛け方は [tokens.md「表示の設定」](../local-design-system/tokens.md#表示の設定) に従う。Windows の「テキストのサイズ」の設定は WPF の文字に反映されない。ディスプレイの拡大縮小（DPI）は全体を拡大するが、文字だけを大きくする手段にならない。そのため、どちらもアプリ内に設ける。
+
+- UI 倍率：ウィンドウの中身の根の要素に、`LayoutTransform` として `ScaleTransform` を掛ける。`RenderTransform` ではレイアウトが倍率を知らず、拡大した中身がウィンドウからはみ出す。ウィンドウの `MinWidth` と `MinHeight` にも倍率を掛ける。
+- `Popup`、`ContextMenu`、`ToolTip`、`ComboBox` のプルダウン、別の `Window` は根の要素とは別の視覚ツリーのため、根の `LayoutTransform` が届かない。それぞれの暗黙のスタイルで同じ `ScaleTransform` を掛ける。
+- 文字の大きさと密度：文字スタイルの大きさと行高を `double` のリソースとし、`DynamicResource` で参照する。設定を変えたら、密度の表の値に `font-scale` を掛けた値でリソースを差し替える。`StaticResource` で参照すると、起動後の差し替えが届かない。
+- 行高は `TextBlock.LineHeight` に、倍率ではなく大きさ × 行高の値（DIP）で渡し、`LineStackingStrategy="BlockLineHeight"` とする。既定の `MaxHeight` では、行高を書体の値より小さくできない。
+- 書体：一覧は `Fonts.SystemFontFamilies` から作り、`GlyphTypeface` の `CharacterToGlyphMap` に「あ」を持つ書体だけを出す。選んだ書体は `"選んだ書体, Yu Gothic UI"` のように既定の書体を後ろに並べて指定し、無い字形を既定の書体で表示する。
+- 設定は `Properties.Settings` 等、アプリの設定と同じ場所に保存し、次回の起動時に根の要素を表示する前に適用する。
 
 ## 影
 
