@@ -8982,7 +8982,7 @@ html {
   --sw-color-destructive-active: #620000;
   --sw-color-statusbar-background: #F2F2F2;
   --sw-color-statusbar-text: #000000;
-  --sw-color-statusbar-highlight: #D8E3FF;
+  --sw-color-statusbar-highlight: #C8F8FF;
   --sw-color-statusbar-success: #C2E5D1;
   --sw-color-statusbar-warning: #FFF0B3;
   --sw-color-statusbar-error: #FFDADA;
@@ -9158,7 +9158,7 @@ html {
   --sw-color-destructive-active: #850000;
   --sw-color-statusbar-background: var(--sw-bg-dark-1);
   --sw-color-statusbar-text: #FFFFFF;
-  --sw-color-statusbar-highlight: #141D94;
+  --sw-color-statusbar-highlight: #004C59;
   --sw-color-statusbar-success: #08351F;
   --sw-color-statusbar-warning: #604B00;
   --sw-color-statusbar-error: #850000;
@@ -9514,7 +9514,7 @@ html {
   --sw-color-destructive-active: #620000;
   --sw-color-statusbar-background: #F2F2F2;
   --sw-color-statusbar-text: #000000;
-  --sw-color-statusbar-highlight: #D8E3FF;
+  --sw-color-statusbar-highlight: #C8F8FF;
   --sw-color-statusbar-success: #C2E5D1;
   --sw-color-statusbar-warning: #FFF0B3;
   --sw-color-statusbar-error: #FFDADA;
@@ -9722,7 +9722,7 @@ html {
   --sw-color-destructive-active: #850000;
   --sw-color-statusbar-background: var(--sw-bg-dark-1);
   --sw-color-statusbar-text: #FFFFFF;
-  --sw-color-statusbar-highlight: #141D94;
+  --sw-color-statusbar-highlight: #004C59;
   --sw-color-statusbar-success: #08351F;
   --sw-color-statusbar-warning: #604B00;
   --sw-color-statusbar-error: #850000;
@@ -10078,7 +10078,7 @@ html {
   --sw-color-destructive-active: #620000;
   --sw-color-statusbar-background: #F2F2F2;
   --sw-color-statusbar-text: #000000;
-  --sw-color-statusbar-highlight: #D8E3FF;
+  --sw-color-statusbar-highlight: #C8F8FF;
   --sw-color-statusbar-success: #C2E5D1;
   --sw-color-statusbar-warning: #FFF0B3;
   --sw-color-statusbar-error: #FFDADA;

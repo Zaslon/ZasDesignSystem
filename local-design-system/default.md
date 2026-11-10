@@ -67,6 +67,7 @@ date: 2026-11-10
 | | | `green-300` | `#71c598` |
 | | | `green-900` | `#115a36` |
 | | | `green-1100` | `#08351f` |
+| | | `cyan-100` | `#c8f8ff` |
 | | | `cyan-200` | `#99f2ff` |
 | | | `cyan-300` | `#79e2f2` |
 | | | `cyan-900` | `#006f83` |
@@ -222,7 +223,7 @@ WPF を除き、ボタンのホバーと押下ではラベルに下線を引く�
 | `color-scrollbar-thumb` | スクロールバーのつまみ | `gray-536` | `gray-400` |
 | `color-statusbar-background` | ステータスバーの背景 | `gray-50` | `bg-dark-1` |
 | `color-statusbar-text` | ステータスバーの文字 | `black` | `white` |
-| `color-statusbar-highlight` | Semantic が `INF` の通知を強調する色 | `key-100` | `key-1000` |
+| `color-statusbar-highlight` | Semantic が `INF` の通知を強調する色 | `cyan-100` | `cyan-1100` |
 | `color-statusbar-success` | Semantic が `SUC` の通知を強調する色 | `green-100` | `green-1100` |
 | `color-statusbar-warning` | Semantic が `WRN` の通知を強調する色 | `yellow-100` | `yellow-1200` |
 | `color-statusbar-error` | Semantic が `ERR` の通知を強調する色 | `red-100` | `red-1100` |
@@ -242,7 +243,7 @@ WPF を除き、ボタンのホバーと押下ではラベルに下線を引く�
 
 `color-background`、`color-statusbar-background`、ステータスバーの強調の色のいずれの上でも 3:1 以上となる。`color-notification-warning` のライトを DADS の警告の色 `yellow-900` としないのは、`color-statusbar-background` や強調の色の上で文字と同じ 4.5:1 に届かず、より暗い段階の方が余裕があるため。下部アプリ通知の反転面では 3:1 に届かない組み合わせがあるため使わず、`color-inverse-text` とする。
 
-`color-notification-info` をキーカラーではなくシアンとするのは、操作できる要素と情報の表示を色相で分けるため。成功の緑とも色相を離す。
+`color-notification-info` と `color-statusbar-highlight` をキーカラーではなくシアンとするのは、操作できる要素と情報の表示を色相で分けるため。成功の緑とも色相を離す。
 
 ### 上部アプリ通知
 
