@@ -67,6 +67,13 @@ for (const key of extensionFiles.filter((p) => p.endsWith('.css'))) {
         if (!/\.dads-|:where\(a\)/.test(part)) errors.push(`${key}: 「${part.trim()}」は DADS の部品を指していません。新しい部品は components/ に置いてください。`);
       }
     }
+  } else if (key === 'extension/tokens.css') {
+    // 面の段階で値が変わるトークン（color-hover-background）は、面を塗る DADS の部品に代入する。DADS の指定は変えないため許す。
+    for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!/\.dads-/.test(m[1])) continue;
+      const others = m[2].split(';').map((d) => d.trim()).filter((d) => d && !d.startsWith('--sw-'));
+      if (others.length) errors.push(`${key}: 「${m[1].trim()}」で ${others.join('、')} を指定しています。tokens.css から DADS の部品に指定できるのは --sw-* の代入だけです。`);
+    }
   } else if (/\.dads-/.test(css)) {
     errors.push(`${key}: .dads-* を指定しています。DADS の部品の上書きは adjustments.css にだけ書けます。`);
   }

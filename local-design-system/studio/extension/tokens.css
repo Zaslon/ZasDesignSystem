@@ -32,7 +32,7 @@
   --sw-color-inverse-action: var(--color-key-300);
 
   /* 背景の階調。DADS の原色を参照しないのは、ダークで white と gray-* が入れ替わっても値を保つため。
-     bg-dark-1・2 は bg-dark-gamma からツールが計算して上書きする。ここは γ = 1 のときの値。 */
+     bg-dark-1・2・4 は bg-dark-gamma からツールが計算して上書きする。ここは γ = 1 のときの値。 */
   --sw-bg-light-0: #ffffff;
   --sw-bg-light-1: #f2f2f2;
   --sw-bg-light-2: #f2f2f2;
@@ -42,6 +42,7 @@
   --sw-bg-dark-1: #212121;
   --sw-bg-dark-2: #2a2a2a;
   --sw-bg-dark-3: #333333;
+  --sw-bg-dark-4: #3d3d3d;
 
   /* 面の段階（エレベーション）。ダークではツールが bg-dark-* へ向け直す。 */
   --sw-color-surface: var(--sw-bg-light-1);
@@ -59,6 +60,13 @@
   --sw-color-accent-fill: var(--color-key-900);
   --sw-color-on-accent-fill: var(--color-neutral-white);
   --sw-color-selected-background: var(--color-key-100);
+  /* ホバーの背景は置いた面の段階で変わる。-0〜-3 は段階 0〜3 の面の上の値で、ダークではツールが一段上の bg-dark-* へ向け直す。
+     部品は --sw-color-hover-background だけを参照し、面を塗る要素がその段階の値を代入する（このファイルの末尾）。 */
+  --sw-color-hover-background-0: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-1: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-2: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-3: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background: var(--sw-color-hover-background-0);
   --sw-color-input-border: var(--color-neutral-solid-gray-536);
   --sw-color-disabled-text: var(--color-neutral-solid-gray-300);
   --sw-color-error-text: var(--color-primitive-red-900);
@@ -75,4 +83,15 @@
 
   --sw-duration-normal: 200ms;
   --sw-duration-status-highlight: 1000ms;
+}
+
+/* 段階 2・3 の面を塗る部品の中では、ホバーの背景をその段階の値にする。CSS 変数は子に継がれるため、中の部品は段階を知らなくてよい。
+   段階 1 の面はアプリが塗るため、アプリの CSS で同じように代入する（implementation/web.md「色」）。 */
+.dads-drawer,
+.sw-toast {
+  --sw-color-hover-background: var(--sw-color-hover-background-2);
+}
+
+.dads-modal-dialog__dialog {
+  --sw-color-hover-background: var(--sw-color-hover-background-3);
 }

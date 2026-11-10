@@ -75,6 +75,10 @@
   --sw-color-accent-fill: #000000;
   --sw-color-on-accent-fill: #ffffff;
   --sw-color-selected-background: #000000;
+  --sw-color-hover-background-0: #ffffff;
+  --sw-color-hover-background-1: #ffffff;
+  --sw-color-hover-background-2: #ffffff;
+  --sw-color-hover-background-3: #ffffff;
   --sw-color-input-border: #000000;
   --sw-color-disabled-text: #767676;
   --sw-color-error-text: #000000;

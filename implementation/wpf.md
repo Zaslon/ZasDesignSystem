@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（WPF）"
-date: 2026-11-09
+date: 2026-11-10
 ---
 
 WPF 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -68,6 +68,31 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 - 配色を起動中に切り替えるには、参照をすべて `DynamicResource` にする必要がある。起動時だけ切り替える場合は、その旨を設定欄に書く（[rules.md「再起動が必要な設定はその旨を示す」](../rules.md#再起動が必要な設定はその旨を示す)）。
 - OS のアプリモードは、レジストリ `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` の `AppsUseLightTheme`（1 がライト）で読む。
 - 暗黙の `TextBlock` スタイルで文字色を指定すると、ボタン等の中に置いた `TextBlock` もその色に固定され、親（ボタン）の文字色を継がない。ダークでは本文色が白のため警告ボタンの白文字と見分けが付かず、ライトにして初めて気づく。親の文字色を継がせる `TextBlock` には、空のスタイルを明示して暗黙のスタイルを外す。
+
+## ホバーの背景
+
+対応：[tokens.md「ボタン・入力欄」](../local-design-system/tokens.md#ボタン入力欄)の `color-hover-background`
+
+ホバーの背景は置いた面の段階で値が変わる。部品のスタイルは面の段階を知らずに済むよう、次のように面の側から値を渡す。
+
+- 配色の辞書に、段階 0 の面の上の値をブラシとして置き、それ以外の段階の値を `Color` として置く。
+- 部品のスタイルとテンプレートは、ホバーの背景を `DynamicResource` で引く。`DynamicResource` は要素から親へ順にリソースを探すため、近くの面が置いた値が使われる。`StaticResource` は外見の辞書を読み込んだ時点で段階 0 の値に決まり、面ごとに変わらない。
+- 面を塗る `Border` のスタイルは、`Style.Resources` に同じキーのブラシを置き、色をその段階の `Color` から `StaticResource` で引く。ビューで面を塗る `Border` にも、このスタイルを付ける。
+- `Style.Resources` に `<StaticResource x:Key="…" ResourceKey="…" />` を置いて別のキーへ転送する書き方は使わない。要素が 1 つだと辞書ではなく値として扱われ、`ResourceDictionary` で包むとキーが無いとして読み込みに失敗する。
+
+```xml
+<!-- 配色の辞書（Dark.xaml） -->
+<SolidColorBrush x:Key="RowHover" Color="#212121" />   <!-- 段階 0 の面の上（bg-dark-1） -->
+<Color x:Key="RowHoverOnPanelColor">#2A2A2A</Color>   <!-- 段階 1 の面の上（bg-dark-2） -->
+
+<!-- 外見の辞書（Theme.xaml） -->
+<Style x:Key="PanelSurface" TargetType="Border">
+    <Style.Resources>
+        <SolidColorBrush x:Key="RowHover" Color="{StaticResource RowHoverOnPanelColor}" />
+    </Style.Resources>
+    <Setter Property="Background" Value="{StaticResource Panel}" />
+</Style>
+```
 
 ## フォーカス表示
 

@@ -225,13 +225,14 @@ const mirrorStep = s => STEPS[STEPS.length - 1 - STEPS.indexOf(s)];
 /* 黄はフォーカス表示（yellow-300）が全部品で使うため入れ替えない。青はキーカラーに連動する。 */
 const DARK_FAMILIES = ['green', 'red', 'orange', 'cyan', 'magenta', 'purple', 'lime', 'light-blue'];
 
-/* tokens.md「背景の階調」。段階 0 と 3 は固定し、間を L* のべき乗で埋める。
+/* tokens.md「背景の階調」。段階 0 と 3 は固定し、間を L* のべき乗で埋める。段階 4 は同じ式を延ばした値で、面には使わず段階 3 の上のホバーにだけ使う。
  * 段階 0 は黒にしない。黒は目が疲れるため。これより明るくすると、key-600 等の塗りと color-surface の比が 3 を下回る。 */
 const BG_DARK_0 = '#181818';
 function bgDarkScale(t) {
   const top = dadsHex('--color-neutral-solid-gray-800'), g = t.tokens['--sw-bg-dark-gamma'];
   const l0 = lstar(lum(BG_DARK_0)), l3 = lstar(lum(top));
-  return [BG_DARK_0, ...[1, 2].map(n => grayFromLstar(l0 + (l3 - l0) * (n / 3) ** g)), top];
+  const at = n => grayFromLstar(l0 + (l3 - l0) * (n / 3) ** g);
+  return [BG_DARK_0, at(1), at(2), top, at(4)];
 }
 
 /* 情報のアイコンと強調は、ローカル（cyan）と DADS 既定（gray、key）でダークの写し先が違う。それ以外の値はダークの写し先を定めていないため、DADS 既定に倒す。 */
@@ -244,7 +245,7 @@ function darkValues(t) {
     background: bg[0], text: '#FFFFFF',
     textSecondary: G(300), border: G(536), divider: G(700), selectedBackground: K(1000), inputBorder: G(500), disabledText: G(600),
     scrollbarTrack: G(800), scrollbarThumb: G(400),
-    surface: bg[1], surface2: bg[2], surface3: bg[3], overlay: DADS['--color-neutral-opacity-gray-700'],
+    surface: bg[1], surface2: bg[2], surface3: bg[3], hoverBackgrounds: [bg[1], bg[2], bg[3], bg[4]], overlay: DADS['--color-neutral-opacity-gray-700'],
     link: K(300), linkHover: K(200), linkActive: P('orange', 300), linkVisited: P('magenta', 300),
     accentFill: K(600), accentFillHover: K(700), accentFillActive: K(800), onFill: '#FFFFFF', onDisabled: G(300),
     successFill: P('green', 800), warningFill: P('yellow', 900), neutralFill: G(536),
@@ -291,7 +292,9 @@ function darkCss(t) {
     `  --sw-color-background: ${d.background};`, `  --sw-color-text: ${d.text};`,
     `  --sw-color-text-secondary: ${d.textSecondary};`, `  --sw-color-border: ${d.border};`, `  --sw-color-divider: ${d.divider};`,
     `  --sw-color-accent: ${d.link};`, `  --sw-color-accent-fill: ${d.accentFill};`, `  --sw-color-on-accent-fill: ${d.onFill};`,
-    `  --sw-color-selected-background: ${d.selectedBackground};`, `  --sw-color-input-border: ${d.inputBorder};`,
+    `  --sw-color-selected-background: ${d.selectedBackground};`, '  --sw-color-hover-background-0: var(--sw-bg-dark-1);', '  --sw-color-hover-background-1: var(--sw-bg-dark-2);',
+    '  --sw-color-hover-background-2: var(--sw-bg-dark-3);', '  --sw-color-hover-background-3: var(--sw-bg-dark-4);',
+`  --sw-color-input-border: ${d.inputBorder};`,
     `  --sw-color-disabled-text: ${d.disabledText};`, `  --sw-color-error-text: ${d.errorText};`,
     `  --sw-color-scrollbar-track: ${d.scrollbarTrack};`, `  --sw-color-scrollbar-thumb: ${d.scrollbarThumb};`,
     `  --sw-color-search-highlight: ${d.searchHighlight};`, '  --sw-color-code-background: var(--sw-bg-dark-1);',
@@ -662,6 +665,10 @@ function darkContrastRows(t) {
   add('警告ボタン（枠）', 'ホバー', d.destructiveOutlineHover, d.destructiveOutlineHoverBackground, 'text', 'extension');
   add('警告ボタン（枠）', '押下', d.destructiveOutlineActive, d.destructiveOutlineActiveBackground, 'text', 'extension');
   add('選択', '文字 × 選択中の背景', T, K(1000), 'text', 'extension');
+  d.hoverBackgrounds.forEach((hover, n) => {
+    add('ホバー', `補足文字 × 段階 ${n} の面の上のホバー`, d.textSecondary, hover, 'text', 'extension');
+    add('ホバー', `アクセント × 段階 ${n} の面の上のホバー`, d.link, hover, 'text', 'extension');
+  });
   add('ステータスバー', '文字 × 背景', d.statusbarText, d.statusbarBackground, 'text', 'extension');
   add('ステータスバー', '文字 × 情報の強調', d.statusbarText, d.statusbarHighlight, 'text', 'extension');
   add('ステータスバー', '文字 × 成功の強調', d.statusbarText, d.statusbarSuccess, 'text', 'extension');
@@ -729,6 +736,8 @@ function contrastRows(t, dark = false) {
   add('下部アプリ通知', '文字 × 面', v('--sw-color-inverse-text'), v('--sw-color-inverse-background'), 'text', 'extension');
   add('下部アプリ通知', '操作 × 面', v('--sw-color-inverse-action'), v('--sw-color-inverse-background'), 'text', 'extension');
   add('下部アプリ通知', 'フォーカスの黄 × 面', Y, v('--sw-color-inverse-background'), 'non-text', 'extension');
+  add('ホバー', '補足文字 × ホバーの背景', dadsHex('--color-neutral-solid-gray-600'), dadsHex('--color-neutral-solid-gray-100'), 'text', 'extension');
+  add('ホバー', 'アクセント × ホバーの背景', key(700), dadsHex('--color-neutral-solid-gray-100'), 'text', 'extension');
   add('本文', '文字 × 検索で一致', K, v('--sw-color-search-highlight'), 'text', 'extension');
   add('本文', '文字 × コードの背景', dadsHex('--color-neutral-solid-gray-900'), v('--sw-color-code-background'), 'text', 'extension');
   add('バッジ', '文字 × エラー色', W, v('--color-semantic-error-1'), 'text', 'extension');
@@ -1065,7 +1074,8 @@ function exportMarkdown() {
   editRow('bg-dark-gamma', c => { c[2] = `\`${state.tokens['--sw-bg-dark-gamma']}\``; });
   let md = lines.join('\n')
     .replace(/`key-(\d+)` \| `#[0-9a-fA-F]{6}`/g, (_, n) => `\`key-${n}\` | \`${state.tokens[`--color-key-${n}`].toLowerCase()}\``)
-    .replace(/^(\| (\d) \| `bg-light-\d` \| `#[0-9a-f]{6}` \| `bg-dark-\d` \| )`#[0-9a-f]{6}`/gm, (_, head, n) => `${head}\`${bg[n].toLowerCase()}\``);
+    .replace(/^(\| (\d) \| `bg-light-\d` \| `#[0-9a-f]{6}` \| `bg-dark-\d` \| )`#[0-9a-f]{6}`/gm, (_, head, n) => `${head}\`${bg[n].toLowerCase()}\``)
+    .replace(/^(\| 4 \| \| \| `bg-dark-4` \| )`#[0-9a-f]{6}`/m, (_, head) => `${head}\`${bg[4].toLowerCase()}\``);
   if (missing.length) return `書き出せません。default.md に次のトークンの行がありません：${missing.join('、')}`;
 
   const now = new Date(), pad = n => String(n).padStart(2, '0');

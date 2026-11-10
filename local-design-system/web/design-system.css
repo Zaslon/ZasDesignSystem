@@ -7402,7 +7402,7 @@ html {
 }
 
 /* DADS はドロワーとダイアログの面を white で塗るため、ダークで黒の背景と同じ色になる。
- * tokens.md の段階に合わせ、ドロワーは 2、ダイアログは 3 の面とする。 */
+ * tokens.md の段階に合わせ、ドロワーは 2、ダイアログは 3 の面とする。中のホバーの背景は tokens.css が段階に合わせる。 */
 .dads-drawer {
   background-color: var(--sw-color-surface-2);
 }
@@ -7417,6 +7417,38 @@ html {
   .dads-drawer::backdrop,
   .dads-modal-dialog::backdrop {
     background-color: var(--sw-color-overlay);
+  }
+}
+
+/*
+ * DADS は枠も塗りも無い要素のホバーを gray-50 で塗るが、ライトの面（color-surface〜surface-3）も gray-50 のため、
+ * パネルやドロワーの上でホバーが見えない。tokens.md の color-hover-background に揃える。
+ * セレクタは DADS のホバーの指定と同じにし、背景以外（枠線等）は DADS のまま残す。
+ * この層は DADS のどの指定にも勝つため、フォーカス中を除かないと、フォーカスの黄の背景までホバーの色で消える。
+ * menu-list-box の filled は通常時から gray-50 で塗るため、ホバーで一段濃くなる。
+ */
+@media (hover: hover) {
+  .dads-accordion__summary:hover:not(:focus-visible),
+  .dads-calendar__date:not([data-selected]):hover:not(:focus-visible),
+  .dads-card-example-2__function > button:hover:not(:focus-visible),
+  .dads-card-example-4__function button:hover:not(:focus-visible),
+  .dads-hamburger-menu-button:hover:not(:focus-visible),
+  .dads-hamburger-menu-icon-button:hover:not(:focus-visible),
+  .dads-horizontal-menu__item-inner:hover:not(:focus-visible),
+  .dads-menu-list__item:hover:not(:focus-visible),
+  .dads-menu-list-box__opener:hover:not(:focus-visible),
+  .dads-modal-dialog__close:hover:not(:focus-visible),
+  .dads-notification-banner__close:hover:not(:focus-visible),
+  .dads-notification-banner__mobile-close:hover:not(:focus-visible),
+  .dads-search-box__select option:hover,
+  .dads-tab__tab:not([aria-selected="true"]):not([aria-current]):hover:not(:focus-visible) {
+    background-color: var(--sw-color-hover-background);
+  }
+
+  .dads-resource-list__body:any-link:hover:not(:focus-visible),
+  .dads-resource-list[data-interaction="whole"] .dads-resource-list__body:has(:enabled):hover:not(:focus-visible),
+  .dads-resource-list__action-button:enabled:hover:not(:focus-visible) {
+    background: var(--sw-color-hover-background);
   }
 }
 
@@ -7537,7 +7569,7 @@ html {
   --sw-color-inverse-action: var(--color-key-300);
 
   /* 背景の階調。DADS の原色を参照しないのは、ダークで white と gray-* が入れ替わっても値を保つため。
-     bg-dark-1・2 は bg-dark-gamma からツールが計算して上書きする。ここは γ = 1 のときの値。 */
+     bg-dark-1・2・4 は bg-dark-gamma からツールが計算して上書きする。ここは γ = 1 のときの値。 */
   --sw-bg-light-0: #ffffff;
   --sw-bg-light-1: #f2f2f2;
   --sw-bg-light-2: #f2f2f2;
@@ -7547,6 +7579,7 @@ html {
   --sw-bg-dark-1: #212121;
   --sw-bg-dark-2: #2a2a2a;
   --sw-bg-dark-3: #333333;
+  --sw-bg-dark-4: #3d3d3d;
 
   /* 面の段階（エレベーション）。ダークではツールが bg-dark-* へ向け直す。 */
   --sw-color-surface: var(--sw-bg-light-1);
@@ -7564,6 +7597,13 @@ html {
   --sw-color-accent-fill: var(--color-key-900);
   --sw-color-on-accent-fill: var(--color-neutral-white);
   --sw-color-selected-background: var(--color-key-100);
+  /* ホバーの背景は置いた面の段階で変わる。-0〜-3 は段階 0〜3 の面の上の値で、ダークではツールが一段上の bg-dark-* へ向け直す。
+     部品は --sw-color-hover-background だけを参照し、面を塗る要素がその段階の値を代入する（このファイルの末尾）。 */
+  --sw-color-hover-background-0: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-1: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-2: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-3: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background: var(--sw-color-hover-background-0);
   --sw-color-input-border: var(--color-neutral-solid-gray-536);
   --sw-color-disabled-text: var(--color-neutral-solid-gray-300);
   --sw-color-error-text: var(--color-primitive-red-900);
@@ -7580,6 +7620,17 @@ html {
 
   --sw-duration-normal: 200ms;
   --sw-duration-status-highlight: 1000ms;
+}
+
+/* 段階 2・3 の面を塗る部品の中では、ホバーの背景をその段階の値にする。CSS 変数は子に継がれるため、中の部品は段階を知らなくてよい。
+   段階 1 の面はアプリが塗るため、アプリの CSS で同じように代入する（implementation/web.md「色」）。 */
+.dads-drawer,
+.sw-toast {
+  --sw-color-hover-background: var(--sw-color-hover-background-2);
+}
+
+.dads-modal-dialog__dialog {
+  --sw-color-hover-background: var(--sw-color-hover-background-3);
 }
 
 }
@@ -9006,6 +9057,7 @@ html {
   --sw-bg-dark-1: #212121;
   --sw-bg-dark-2: #2A2A2A;
   --sw-bg-dark-3: #333333;
+  --sw-bg-dark-4: #3D3D3D;
 } }
 
 /* ---- ダーク ---- */
@@ -9182,6 +9234,10 @@ html {
   --sw-color-accent-fill: #4061DB;
   --sw-color-on-accent-fill: #FFFFFF;
   --sw-color-selected-background: #141D94;
+  --sw-color-hover-background-0: var(--sw-bg-dark-1);
+  --sw-color-hover-background-1: var(--sw-bg-dark-2);
+  --sw-color-hover-background-2: var(--sw-bg-dark-3);
+  --sw-color-hover-background-3: var(--sw-bg-dark-4);
   --sw-color-input-border: #7F7F7F;
   --sw-color-disabled-text: #666666;
   --sw-color-error-text: #FF9696;
@@ -9538,6 +9594,10 @@ html {
   --sw-color-accent-fill: var(--color-key-900);
   --sw-color-on-accent-fill: var(--color-neutral-white);
   --sw-color-selected-background: var(--color-key-100);
+  --sw-color-hover-background-0: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-1: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-2: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-3: var(--color-neutral-solid-gray-100);
   --sw-color-input-border: var(--color-neutral-solid-gray-536);
   --sw-color-disabled-text: var(--color-neutral-solid-gray-300);
   --sw-color-error-text: var(--color-primitive-red-900);
@@ -9746,6 +9806,10 @@ html {
   --sw-color-accent-fill: #4061DB;
   --sw-color-on-accent-fill: #FFFFFF;
   --sw-color-selected-background: #141D94;
+  --sw-color-hover-background-0: var(--sw-bg-dark-1);
+  --sw-color-hover-background-1: var(--sw-bg-dark-2);
+  --sw-color-hover-background-2: var(--sw-bg-dark-3);
+  --sw-color-hover-background-3: var(--sw-bg-dark-4);
   --sw-color-input-border: #7F7F7F;
   --sw-color-disabled-text: #666666;
   --sw-color-error-text: #FF9696;
@@ -10102,6 +10166,10 @@ html {
   --sw-color-accent-fill: var(--color-key-900);
   --sw-color-on-accent-fill: var(--color-neutral-white);
   --sw-color-selected-background: var(--color-key-100);
+  --sw-color-hover-background-0: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-1: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-2: var(--color-neutral-solid-gray-100);
+  --sw-color-hover-background-3: var(--color-neutral-solid-gray-100);
   --sw-color-input-border: var(--color-neutral-solid-gray-536);
   --sw-color-disabled-text: var(--color-neutral-solid-gray-300);
   --sw-color-error-text: var(--color-primitive-red-900);

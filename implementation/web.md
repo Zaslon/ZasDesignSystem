@@ -48,6 +48,15 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 
 ソフトのリポジトリにトークンがある場合は、その値を `--sw-color-*` の上書きとして design-system.css より後に読み込む。アプリの CSS は、その場合も `--sw-color-*` を参照する。
 
+ホバーの背景は `--sw-color-hover-background` を参照する。値は置いた面の段階で変わる（[tokens.md「ボタン・入力欄」](../local-design-system/tokens.md#ボタン入力欄)）。段階 0〜3 の面の上の値は `--sw-color-hover-background-0`〜`-3` にあり、面を塗る要素が、その段階の値を `--sw-color-hover-background` に代入する。CSS 変数は子に継がれるため、中の部品は面の段階を知らなくてよい。DADS のドロワーとダイアログ、上部アプリ通知は design-system.css が代入する。アプリが `--sw-color-surface` 等で面を塗る場合は、アプリの CSS で代入する。
+
+```css
+.panel {
+  background-color: var(--sw-color-surface);
+  --sw-color-hover-background: var(--sw-color-hover-background-1);
+}
+```
+
 ダークは OS の設定に従う。html の属性で次のとおり切り替えられる。
 
 | 属性 | 表示 |
