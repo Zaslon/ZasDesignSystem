@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（Web）"
-date: 2026-11-09
+date: 2026-11-10
 ---
 
 Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -45,6 +45,8 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 対応規則：[rules.md「配色」](../rules.md#配色)
 
 アプリの CSS は、原色（`--color-primitive-*`、`--color-key-*` 等）ではなく、役割のトークン `--sw-color-*` を参照する。名前は tokens.md の役割名に `--sw-` を前置したもの（`color-text` は `--sw-color-text`）である。例外は[他のサービスのブランドカラー](#他のサービスのブランドカラー)に限る。
+
+ソフトのリポジトリにトークンがある場合は、その値を `--sw-color-*` の上書きとして design-system.css より後に読み込む。アプリの CSS は、その場合も `--sw-color-*` を参照する。
 
 ダークは OS の設定に従う。html の属性で次のとおり切り替えられる。
 
