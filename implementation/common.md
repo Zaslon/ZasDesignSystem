@@ -1,9 +1,9 @@
 ---
 title: "UIガイドライン：実装（共通）"
-date: 2026-11-04
+date: 2026-11-10
 ---
 
-プラットフォームに依存しない実装上の取り決めを記す。プラットフォーム固有の事項は、必要に応じて android.md / wpf.md / web.md 等に分けて記す。ソフト固有の用語は zasdict.md のようにソフトごとに記す。色や寸法の値は [local-design-system/tokens.md](../local-design-system/tokens.md) に定める。
+プラットフォームに依存しない実装上の取り決めを記す。プラットフォーム固有の事項は、必要に応じて android.md / wpf.md / web.md 等に分けて記す。ソフト固有の用語は zasdict.md のようにソフトごとに記す。色や寸法の値は [local-design-system/tokens.md](../local-design-system/tokens.md) に定める。ソフトのリポジトリにトークンがある場合は、そちらを優先する（[local-design-system/README.md「トークンの参照先」](../local-design-system/README.md#トークンの参照先)）。
 
 ## 状態管理
 

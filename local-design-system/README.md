@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：ローカルデザインシステム"
-date: 2026-11-09
+date: 2026-11-10
 ---
 
 ## 位置づけ
@@ -16,6 +16,24 @@ date: 2026-11-09
 | このフォルダ | DADS、rules.md |
 | [implementation/](../implementation/common.md) | rules.md、tokens.md、components.md |
 | principles.md、rules.md | DADS を参照しない。rules.md から tokens.md へは役割名とリンクのみ |
+
+## トークンの参照先
+
+対応規則：[rules.md「色はトークンから選ぶ」](../rules.md#色はトークンから選ぶ)
+
+ソフトの色や寸法は、トークンを参照して決める。参照先は次の順とする。
+
+1. そのソフトのリポジトリにあるトークン
+2. [tokens.md](tokens.md)
+
+ソフトのリポジトリのトークンは、tokens.md の役割名を引き継ぎ、[維持する骨格](#維持する骨格)を下回らないようにする。
+
+ソフトから参照するのは役割のトークン（`color-text`、`color-accent-fill` 等）とする。原色の段階（`key-*`、`gray-*` 等）は役割の値を決めるためのもので、ソフトから直接参照しない。ブランド補助色は、tokens.md に定める用途に限って参照する。
+
+次のものは参照先としない。
+
+- [default.md](default.md)：tokens.md の雛形で、書き出し前の値を含む。
+- [local-design-studio-v5.0.html](local-design-studio-v5.0.html) の見本と「色の段階」：表示する値は、ブラウザに保存した調整中の状態で変わる。独自の部品の作りの参照実装としては使う。
 
 ## 基にする版
 

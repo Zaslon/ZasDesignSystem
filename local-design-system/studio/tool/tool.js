@@ -186,6 +186,7 @@ const makeLocal = (key = LOCAL_KEY) => {
     '--color-semantic-error-1': dadsHex('--color-primitive-red-900'), '--color-semantic-error-2': dadsHex('--color-primitive-red-1000'),
     '--sw-color-link': key[700], '--sw-color-link-hover': key[600], '--sw-color-link-active': dadsHex('--color-primitive-orange-900'),
     '--sw-color-statusbar-highlight': key[100], '--sw-color-inverse-action': key[300],
+    '--sw-color-notification-info': dadsHex('--color-primitive-cyan-900'),
     '--sw-radius-control': 8, '--sw-radius-chip': 6, '--sw-radius-card': 12
   });
   return t;
@@ -233,6 +234,7 @@ function bgDarkScale(t) {
   return [BG_DARK_0, ...[1, 2].map(n => grayFromLstar(l0 + (l3 - l0) * (n / 3) ** g)), top];
 }
 
+/* 情報のアイコンは、ローカル（cyan-900）と DADS 既定（gray-600）でダークの写し先が違う。それ以外の値はダークの写し先を定めていないため、DADS 既定に倒す。 */
 function darkValues(t) {
   const K = n => t.tokens[`--color-key-${n}`];
   const G = s => dadsHex(`--color-neutral-solid-gray-${s}`);
@@ -251,7 +253,7 @@ function darkValues(t) {
     destructiveOutlineHoverBackground: P('red', 1100), destructiveOutlineActiveBackground: P('red', 1000),
     statusbarBackground: bg[1], statusbarText: '#FFFFFF',
     statusbarHighlight: K(1000), statusbarSuccess: P('green', 1100), statusbarWarning: P('yellow', 1200), statusbarError: P('red', 1100),
-    notificationInfo: G(300), notificationSuccess: P('green', 300), notificationWarning: P('yellow', 300), notificationError: P('red', 300),
+    notificationInfo: t.tokens['--sw-color-notification-info'] === P('cyan', 900) ? P('cyan', 300) : G(300), notificationSuccess: P('green', 300), notificationWarning: P('yellow', 300), notificationError: P('red', 300),
     inverseBackground: G(50), inverseText: '#000000', inverseAction: K(700),
     searchHighlight: P('cyan', 1100), codeBackground: bg[1], skeletonBase: G(800), skeletonShine: G(700),
     errorText: P('red', 300), errorHover: P('red', 200), successText: P('green', 300),
