@@ -3,7 +3,7 @@ title: "UIガイドライン：デザイントークン"
 date: 2026-11-10
 ---
 
-このファイルは Local Design Studio v5.0 が [default.md](default.md) から生成した（2026/11/10 19:10:46、基にした DADS：v20261021、commit caa50d7）。手で編集しない。
+このファイルは Local Design Studio v5.0 が [default.md](default.md) から生成した（2026/11/10 21:24:39、基にした DADS：v20261021、commit caa50d7）。手で編集しない。
 
 ローカルデザインシステムの具体値を定める。位置づけと、値を編集するときに下回ってはならない骨格は [README.md](README.md) に記す。
 
@@ -67,6 +67,7 @@ date: 2026-11-10
 | | | `green-300` | `#71c598` |
 | | | `green-900` | `#115a36` |
 | | | `green-1100` | `#08351f` |
+| | | `cyan-100` | `#c8f8ff` |
 | | | `cyan-200` | `#99f2ff` |
 | | | `cyan-300` | `#79e2f2` |
 | | | `cyan-900` | `#006f83` |
@@ -222,7 +223,7 @@ WPF を除き、ボタンのホバーと押下ではラベルに下線を引く�
 | `color-scrollbar-thumb` | スクロールバーのつまみ | `gray-536` | `gray-400` |
 | `color-statusbar-background` | ステータスバーの背景 | `gray-50` | `bg-dark-1` |
 | `color-statusbar-text` | ステータスバーの文字 | `black` | `white` |
-| `color-statusbar-highlight` | Semantic が `INF` の通知を強調する色 | `key-100` | `key-1000` |
+| `color-statusbar-highlight` | Semantic が `INF` の通知を強調する色 | `cyan-100` | `cyan-1100` |
 | `color-statusbar-success` | Semantic が `SUC` の通知を強調する色 | `green-100` | `green-1100` |
 | `color-statusbar-warning` | Semantic が `WRN` の通知を強調する色 | `yellow-100` | `yellow-1200` |
 | `color-statusbar-error` | Semantic が `ERR` の通知を強調する色 | `red-100` | `red-1100` |
@@ -242,7 +243,7 @@ WPF を除き、ボタンのホバーと押下ではラベルに下線を引く�
 
 `color-background`、`color-statusbar-background`、ステータスバーの強調の色のいずれの上でも 3:1 以上となる。`color-notification-warning` のライトを DADS の警告の色 `yellow-900` としないのは、`color-statusbar-background` や強調の色の上で文字と同じ 4.5:1 に届かず、より暗い段階の方が余裕があるため。下部アプリ通知の反転面では 3:1 に届かない組み合わせがあるため使わず、`color-inverse-text` とする。
 
-`color-notification-info` をキーカラーではなくシアンとするのは、操作できる要素と情報の表示を色相で分けるため。成功の緑とも色相を離す。
+`color-notification-info` と `color-statusbar-highlight` をキーカラーではなくシアンとするのは、操作できる要素と情報の表示を色相で分けるため。成功の緑とも色相を離す。
 
 ### 上部アプリ通知
 
@@ -551,7 +552,7 @@ Android では、dp で指定した寸法は `ui-scale` にも OS の文字サ�
 | `--sw-color-destructive-active` | `color-destructive-active` | `#620000` | `#850000` |
 | `--sw-color-statusbar-background` | `color-statusbar-background` | `#F2F2F2` | `#212121` |
 | `--sw-color-statusbar-text` | `color-statusbar-text` | `#000000` | `#FFFFFF` |
-| `--sw-color-statusbar-highlight` | `color-statusbar-highlight` | `#D8E3FF` | `#141D94` |
+| `--sw-color-statusbar-highlight` | `color-statusbar-highlight` | `#C8F8FF` | `#004C59` |
 | `--sw-color-statusbar-success` | `color-statusbar-success` | `#C2E5D1` | `#08351F` |
 | `--sw-color-statusbar-warning` | `color-statusbar-warning` | `#FFF0B3` | `#604B00` |
 | `--sw-color-statusbar-error` | `color-statusbar-error` | `#FFDADA` | `#850000` |
@@ -589,7 +590,7 @@ Android では、dp で指定した寸法は `ui-scale` にも OS の文字サ�
 - `--sw-color-link`：`#00118F` → `#2E49C1`
 - `--sw-color-link-hover`：`#0017C1` → `#4061DB`
 - `--sw-color-link-active`：`#C74700` → `#AC3E00`
-- `--sw-color-statusbar-highlight`：`#D9E6FF` → `#D8E3FF`
+- `--sw-color-statusbar-highlight`：`#D9E6FF` → `#C8F8FF`
 - `--sw-color-notification-info`：`#666666` → `#006F83`
 - `--sw-color-inverse-action`：`#9DB7F9` → `#9AB6FF`
 - `--sw-radius-chip`：`8` → `6`
@@ -622,12 +623,12 @@ Android では、dp で指定した寸法は `ui-scale` にも OS の文字サ�
 | 独自拡張 | 警告ボタン | ホバー | `#FFFFFF` | `#A90000` | 文字 4.5:1 | 7.82:1 | ✓ 合格 |
 | 独自拡張 | 警告ボタン | 押下 | `#FFFFFF` | `#620000` | 文字 4.5:1 | 13.82:1 | ✓ 合格 |
 | 独自拡張 | ステータスバー | 文字 × 背景 | `#000000` | `#F2F2F2` | 文字 4.5:1 | 18.76:1 | ✓ 合格 |
-| 独自拡張 | ステータスバー | 文字 × 情報の強調 | `#000000` | `#D8E3FF` | 文字 4.5:1 | 16.35:1 | ✓ 合格 |
+| 独自拡張 | ステータスバー | 文字 × 情報の強調 | `#000000` | `#C8F8FF` | 文字 4.5:1 | 18.33:1 | ✓ 合格 |
 | 独自拡張 | ステータスバー | 文字 × 成功の強調 | `#000000` | `#C2E5D1` | 文字 4.5:1 | 15.42:1 | ✓ 合格 |
 | 独自拡張 | ステータスバー | 文字 × 警告の強調 | `#000000` | `#FFF0B3` | 文字 4.5:1 | 18.37:1 | ✓ 合格 |
 | 独自拡張 | ステータスバー | 文字 × 失敗の強調 | `#000000` | `#FFDADA` | 文字 4.5:1 | 16.29:1 | ✓ 合格 |
 | 独自拡張 | ノティフィケーションアイコン | 情報 × 背景 | `#006F83` | `#F2F2F2` | 非テキスト 3:1 | 5.21:1 | ✓ 合格 |
-| 独自拡張 | ノティフィケーションアイコン | 情報 × 情報の強調 | `#006F83` | `#D8E3FF` | 非テキスト 3:1 | 4.54:1 | ✓ 合格 |
+| 独自拡張 | ノティフィケーションアイコン | 情報 × 情報の強調 | `#006F83` | `#C8F8FF` | 非テキスト 3:1 | 5.09:1 | ✓ 合格 |
 | 独自拡張 | ノティフィケーションアイコン | 成功 × 背景 | `#115A36` | `#F2F2F2` | 非テキスト 3:1 | 7.39:1 | ✓ 合格 |
 | 独自拡張 | ノティフィケーションアイコン | 成功 × 成功の強調 | `#115A36` | `#C2E5D1` | 非テキスト 3:1 | 6.07:1 | ✓ 合格 |
 | 独自拡張 | ノティフィケーションアイコン | 警告 × 背景 | `#806300` | `#F2F2F2` | 非テキスト 3:1 | 5.07:1 | ✓ 合格 |
@@ -685,12 +686,12 @@ Android では、dp で指定した寸法は `ui-scale` にも OS の文字サ�
 | 独自拡張 | 警告ボタン（枠） | 押下 | `#FFDADA` | `#A90000` | 文字 4.5:1 | 6.06:1 | ✓ 合格 |
 | 独自拡張 | 選択 | 文字 × 選択中の背景 | `#FFFFFF` | `#141D94` | 文字 4.5:1 | 12.86:1 | ✓ 合格 |
 | 独自拡張 | ステータスバー | 文字 × 背景 | `#FFFFFF` | `#212121` | 文字 4.5:1 | 16.10:1 | ✓ 合格 |
-| 独自拡張 | ステータスバー | 文字 × 情報の強調 | `#FFFFFF` | `#141D94` | 文字 4.5:1 | 12.86:1 | ✓ 合格 |
+| 独自拡張 | ステータスバー | 文字 × 情報の強調 | `#FFFFFF` | `#004C59` | 文字 4.5:1 | 9.64:1 | ✓ 合格 |
 | 独自拡張 | ステータスバー | 文字 × 成功の強調 | `#FFFFFF` | `#08351F` | 文字 4.5:1 | 13.64:1 | ✓ 合格 |
 | 独自拡張 | ステータスバー | 文字 × 警告の強調 | `#FFFFFF` | `#604B00` | 文字 4.5:1 | 8.39:1 | ✓ 合格 |
 | 独自拡張 | ステータスバー | 文字 × 失敗の強調 | `#FFFFFF` | `#850000` | 文字 4.5:1 | 10.51:1 | ✓ 合格 |
 | 独自拡張 | ノティフィケーションアイコン | 情報 × 背景 | `#79E2F2` | `#212121` | 非テキスト 3:1 | 10.71:1 | ✓ 合格 |
-| 独自拡張 | ノティフィケーションアイコン | 情報 × 強調 | `#79E2F2` | `#141D94` | 非テキスト 3:1 | 8.56:1 | ✓ 合格 |
+| 独自拡張 | ノティフィケーションアイコン | 情報 × 強調 | `#79E2F2` | `#004C59` | 非テキスト 3:1 | 6.42:1 | ✓ 合格 |
 | 独自拡張 | ノティフィケーションアイコン | 成功 × 背景 | `#71C598` | `#212121` | 非テキスト 3:1 | 7.78:1 | ✓ 合格 |
 | 独自拡張 | ノティフィケーションアイコン | 成功 × 強調 | `#71C598` | `#08351F` | 非テキスト 3:1 | 6.59:1 | ✓ 合格 |
 | 独自拡張 | ノティフィケーションアイコン | 警告 × 背景 | `#FFD43D` | `#212121` | 非テキスト 3:1 | 11.30:1 | ✓ 合格 |
