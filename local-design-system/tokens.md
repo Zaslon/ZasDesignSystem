@@ -3,7 +3,7 @@ title: "UIガイドライン：デザイントークン"
 date: 2026-11-11
 ---
 
-このファイルは Local Design Studio v5.0 が [studio/default.md](studio/default.md) から生成した（2026/11/11 10:26:00、基にした DADS：v20261021、commit caa50d7）。手で編集しない。
+このファイルは Local Design Studio v5.1 が [studio/default.md](studio/default.md) から生成した（2026/11/11 10:40:10、基にした DADS：v20261021、commit caa50d7）。手で編集しない。
 
 ローカルデザインシステムの具体値を定める。位置づけと、値を編集するときに下回ってはならない骨格は [README.md](README.md) に記す。
 

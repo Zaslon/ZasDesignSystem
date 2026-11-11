@@ -216,3 +216,19 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 - 上部アプリ通知は `<sw-toast-region>`、下部アプリ通知は `<sw-snackbar-region>`（transient.js）を使う。どちらか一方だけを使う。
 - 確認ダイアログは DADS のモーダルダイアログで作る。ブラウザの `alert()`、`confirm()`、`prompt()` は使わない。ボタンの文言を変えられず、ソフトの配色にも従わない。
 - 確認ダイアログの見出しには `tabindex="-1"` と `autofocus` を付ける（[confirm-dialogs.html](../local-design-system/studio/extension/patterns/confirm-dialogs.html)）。`showModal()` は、`autofocus` の付いた要素が無いと最初のボタンにフォーカスを置く（[rules.md](../rules.md)「確認ダイアログの初期フォーカスをボタンに置かない」）。
+
+## 文書サイト
+
+対応規則：[rules.md](../rules.md)「文書」
+
+- 題名：ページの題名は `<h1>` とし、1 ページに 1 つとする。`<title>` は「ページの題名 | サイト名」とする。
+- 言語：`<html>` に `lang` を付ける。本文と違う言語の箇所には、その要素に `lang` を付ける。
+- 本文へ移るリンク：`<body>` の先頭に、本文（`<main>`）へ移るリンクを置く。フォーカスした時だけ表示してよい。
+- 区切り：`<header>`、`<nav>`、`<main>`、`<aside>`、`<footer>` で示す。同じ種類が複数ある場合と `<aside>` には、`aria-label` で名前を付ける。
+- 現在のページ：メニューや一覧の該当する項目に `aria-current="page"` を付ける。
+- 新規タブ：`target="_blank"` には `rel="noopener noreferrer"` を付ける。アイコンだけのリンクでは、`aria-label` の末尾に「（新規タブで開きます）」を加える。
+- ファイルへのリンク：サイト内のファイルで、ブラウザが中身をそのまま表示する形式（JSON、テキスト等）には `download` 属性を付ける。
+- 画像：`alt` を必ず書き、読み上げの対象から外す画像は `alt=""` とする。`width` と `height` を付けて領域を確保し、画面外の画像は `loading="lazy"` とする。
+- 日付：`<time datetime="…">` で示す。
+- スクリプトでだけ動く操作要素：HTML では `hidden` を付けておき、スクリプトが動いた時に外す。
+- 幅の広い表：表を包む要素の中だけで横にスクロールさせる。はみ出した時だけ `tabindex="0"` を付け、キーボードでスクロールできるようにする（[rules.md](../rules.md)「長い文字列は折り返すか省略する」）。

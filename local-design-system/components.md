@@ -11,7 +11,7 @@ date: 2026-11-11
 |---|---|
 | どの部品を使うか、独自の部品の目的と振る舞い | この文書 |
 | 色、寸法等の値 | [tokens.md](tokens.md) |
-| Web の見本（参照実装） | DADS の部品は [studio/dads/](studio/dads/)、独自の部品は [studio/extension/components/](studio/extension/components/)。[Local Design Studio](local-design-studio-v5.0.html) で一覧できる |
+| Web の見本（参照実装） | DADS の部品は [studio/dads/](studio/dads/)、独自の部品は [studio/extension/components/](studio/extension/components/)。[Local Design Studio](local-design-studio.html) で一覧できる |
 | プラットフォームごとの作り方 | [implementation/](../implementation/common.md) の各文書 |
 
 独自の部品の見た目は Web の見本に揃える。Android と WPF でこの文書の振る舞いを満たせない場合は、満たせない点と代わりの方法を各実装文書に書く。

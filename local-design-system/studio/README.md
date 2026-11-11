@@ -3,7 +3,7 @@ title: "UIガイドライン：Local Design Studio のソース"
 date: 2026-11-11
 ---
 
-[local-design-studio-v5.0.html](../local-design-studio-v5.0.html) を生成するソースである。生成物を直接編集せず、ここを編集して生成し直す。
+[local-design-studio.html](../local-design-studio.html) を生成するソースである。生成物を直接編集せず、ここを編集して生成し直す。
 
 ```
 node build.mjs

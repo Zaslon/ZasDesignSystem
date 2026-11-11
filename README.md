@@ -44,7 +44,7 @@ date: 2026-11-11
 | 対象でないプラットフォームの実装文書、対象でないソフトの用語集 | 作業に関わらない |
 | [tokens-appendix.md](local-design-system/tokens-appendix.md) | ツールの変数との対応表とコントラストの測定値で、値を調整するときにだけ使う |
 | [studio/](local-design-system/studio/README.md)（default.md を含む） | ツールのソースと tokens.md の雛形で、書き出し前の値を含む |
-| local-design-studio-v5.0.html、web/design-system.css | 生成物で大きい。ソフトには写しを置いて読み込むだけとする |
+| local-design-studio.html、web/design-system.css | 生成物で大きい。ソフトには写しを置いて読み込むだけとする |
 | LICENSE の各ファイル | 素材を同梱するときにだけ、[local-design-system/README.md](local-design-system/README.md)「出典とライセンス」に従って写す |
 
 ## 規則の強さ

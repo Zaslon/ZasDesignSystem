@@ -1,6 +1,6 @@
 // 何をどの順で見本にするかだけを定める。部品の中身はここに書かない。
 
-export const VERSION = '5.0';
+export const VERSION = '5.1';
 
 export const DADS_SOURCE = {
   repository: 'digital-go-jp/design-system-example-components-html',
