@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { CATEGORIES, DADS_CARDS, EXTENSION_CARDS, PATTERN_CARDS, VERSION } from './catalog.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const outFile = resolve(root, '..', `local-design-studio-v${VERSION}.html`);
+const outFile = resolve(root, '..', 'local-design-studio.html');
 const toKey = (absPath) => relative(root, absPath).split(sep).join('/');
 
 const textCache = new Map();
@@ -272,7 +272,7 @@ const bundle = {
   files,
   cards,
   compare,
-  tokensTemplate: await readText('../default.md'),
+  tokensTemplate: await readText('default.md'),
 };
 
 const fill = (template, values) => template.replace(/\/\*__([A-Z_]+)__\*\//g, (_, name) => values[name]);

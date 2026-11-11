@@ -1,11 +1,11 @@
 ---
 title: "UIガイドライン：用語集（ZasDict）"
-date: 2026-10-31
+date: 2026-11-11
 ---
 
-ZasDict（Windows 版・Android 版）の UI に表示する用語を定める。両版で同じ語を使う。全アプリ共通の用語は [glossary.md](glossary.md) に従う。
+ZasDict（Windows 版・Android 版）の UI に表示する用語を定める。両版で同じ語を使う。全ソフト共通の用語は [glossary.md](glossary.md) に従う。
 
-対応規則：[rules.md「用語を統一する」](../rules.md#用語を統一する)
+対応規則：[rules.md](../rules.md)「用語を統一する」
 
 ## 辞書ファイル
 
@@ -35,7 +35,7 @@ ZasDict（Windows 版・Android 版）の UI に表示する用語を定める�
 
 | 用語 | 意味 | 使わない語 |
 |---|---|---|
-| 設定 | アプリ全体の設定。 | 環境設定、オプション |
+| 設定 | ソフト全体の設定。 | 環境設定、オプション |
 | 辞書依存設定 | 辞書ファイルに書き込まれる設定（punctuations、ignoredPattern）。 | |
 | 更新履歴 | 単語の追加・変更・削除の記録。 | 変更履歴、changelog |
 | 書き出す | 更新履歴をファイルとして保存する。 | エクスポート |

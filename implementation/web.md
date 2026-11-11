@@ -1,9 +1,9 @@
 ---
 title: "UIガイドライン：実装（Web）"
-date: 2026-11-10
+date: 2026-11-11
 ---
 
-Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
+Web のソフト（HTML、CSS、JavaScript）固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
 
 ## 読み込むファイル
 
@@ -14,11 +14,11 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 | `studio/extension/components/*/*.js` | 独自の部品の JavaScript（上部アプリ通知、下部アプリ通知等） | [studio/extension/](../local-design-system/studio/extension/) |
 | `icons/svg/*.svg` | アイコン | [icons/](../local-design-system/icons/README.md) |
 
-アプリには写しを置き、直接編集しない。値を変える場合は、Local Design Studio で調整して tokens.md を書き出し直したうえで、写し直す。design-system.css は、Local Design Studio を `node build.mjs` で生成し直したうえで、「書き出し」の「Web 用」で作る。
+ソフトには写しを置き、直接編集しない。値を変える場合は、Local Design Studio で調整して tokens.md を書き出し直したうえで、写し直す。design-system.css は、Local Design Studio を `node build.mjs` で生成し直したうえで、「書き出し」の「Web 用」で作る。
 
-読み込みの順は design-system.css、high-contrast.css、アプリの CSS とする。design-system.css はカスケードレイヤー（`dads`、`adjust`、`ext`、`theme`）に入っているため、レイヤーに入れないアプリの CSS がどの値よりも優先される。
+読み込みの順は design-system.css、high-contrast.css、ソフトの CSS とする。design-system.css はカスケードレイヤー（`dads`、`adjust`、`ext`、`theme`）に入っているため、レイヤーに入れないソフトの CSS がどの値よりも優先される。
 
-同梱するライセンス文と出典の表示は [README.md「出典とライセンス」](../local-design-system/README.md#出典とライセンス) に従う。design-system.css は DADS のライセンス文を先頭に含むので、消さない。
+同梱するライセンス文と出典の表示は [README.md](../local-design-system/README.md)「出典とライセンス」に従う。design-system.css は DADS のライセンス文を先頭に含むので、消さない。
 
 ## 部品
 
@@ -27,28 +27,28 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 - DADS にある部品は、[DADS のコード例](../local-design-system/studio/dads/)のマークアップをそのまま使う。クラス名、`data-*` 属性、読み上げ用の要素を省かない。
 - DADS のコード例の `command` / `commandfor` 属性は、ポリフィルを読み込まずに使えないブラウザがある。ダイアログとドロワーは `showModal()` と `close()` を JavaScript から呼んで開閉する。
 - 独自の部品は [studio/extension/components/](../local-design-system/studio/extension/components/) の見本のマークアップに従う。
-- アプリの CSS は、部品の見た目を上書きしない。配置（余白、並び、幅）だけを書く。例外は[他のサービスのブランドカラー](#他のサービスのブランドカラー)に記す。
+- ソフトの CSS は、部品の見た目を上書きしない。配置（余白、並び、幅）だけを書く。例外は「他のサービスのブランドカラー」に記す。
 
 ## 主要な移動先
 
-対応規則：[rules.md「主要な移動先は画面の大きさによらず同じ項目と順とする」](../rules.md#主要な移動先は画面の大きさによらず同じ項目と順とする)
+対応規則：[rules.md](../rules.md)「主要な移動先は画面の大きさによらず同じ項目と順とする」
 
-- 幅が `breakpoint-split` 以上の画面では、主要な移動先を画面上部の[水平メニュー](../local-design-system/tokens.md#水平メニュー)に並べる。
-- 幅の狭い画面では、同じ項目を同じ順で、ハンバーガーメニューボタンで開く[ドロワー](../local-design-system/tokens.md#ハンバーガーメニューとドロワー)に収める。画面の回転等で幅が変わった場合も、それに合わせて切り替える。
+- 幅が `breakpoint-split` 以上の画面では、主要な移動先を画面上部の[tokens.md](../local-design-system/tokens.md)「水平メニュー」に並べる。
+- 幅の狭い画面では、同じ項目を同じ順で、ハンバーガーメニューボタンで開く[ドロワー](../local-design-system/tokens.md)「ハンバーガーメニューとドロワー」に収める。画面の回転等で幅が変わった場合も、それに合わせて切り替える。
 
 ## 書体
 
-[tokens.md「書体」](../local-design-system/tokens.md#書体)の Noto フォントを Web フォントとして読み込む。OS によって標準の日本語書体が異なり、指定しないと字形と文字の幅が OS ごとに変わる。
+[tokens.md](../local-design-system/tokens.md)「書体」の Noto フォントを Web フォントとして読み込む。OS によって標準の日本語書体が異なり、指定しないと字形と文字の幅が OS ごとに変わる。
 
 ## 色
 
-対応規則：[rules.md「配色」](../rules.md#配色)
+対応規則：[rules.md](../rules.md)「配色」
 
-アプリの CSS は、原色（`--color-primitive-*`、`--color-key-*` 等）ではなく、役割のトークン `--sw-color-*` を参照する。名前は tokens.md の役割名に `--sw-` を前置したもの（`color-text` は `--sw-color-text`）である。例外は[他のサービスのブランドカラー](#他のサービスのブランドカラー)に限る。
+ソフトの CSS は、原色（`--color-primitive-*`、`--color-key-*` 等）ではなく、役割のトークン `--sw-color-*` を参照する。名前は tokens.md の役割名に `--sw-` を前置したもの（`color-text` は `--sw-color-text`）である。例外は「他のサービスのブランドカラー」に限る。
 
-ソフトのリポジトリにトークンがある場合は、その値を `--sw-color-*` の上書きとして design-system.css より後に読み込む。アプリの CSS は、その場合も `--sw-color-*` を参照する。
+ソフトのリポジトリにトークンがある場合は、その値を `--sw-color-*` の上書きとして design-system.css より後に読み込む。ソフトの CSS は、その場合も `--sw-color-*` を参照する。
 
-ホバーの背景は `--sw-color-hover-background` を参照する。値は置いた面の段階で変わる（[tokens.md「ボタン・入力欄」](../local-design-system/tokens.md#ボタン入力欄)）。段階 0〜3 の面の上の値は `--sw-color-hover-background-0`〜`-3` にあり、面を塗る要素が、その段階の値を `--sw-color-hover-background` に代入する。CSS 変数は子に継がれるため、中の部品は面の段階を知らなくてよい。DADS のドロワーとダイアログ、上部アプリ通知は design-system.css が代入する。アプリが `--sw-color-surface` 等で面を塗る場合は、アプリの CSS で代入する。
+ホバーの背景は `--sw-color-hover-background` を参照する。値は置いた面の段階で変わる（[tokens.md](../local-design-system/tokens.md)「ボタン・入力欄」）。段階 0〜3 の面の上の値は `--sw-color-hover-background-0`〜`-3` にあり、面を塗る要素が、その段階の値を `--sw-color-hover-background` に代入する。CSS 変数は子に継がれるため、中の部品は面の段階を知らなくてよい。DADS のドロワーとダイアログ、上部アプリ通知は design-system.css が代入する。ソフトが `--sw-color-surface` 等で面を塗る場合は、ソフトの CSS で代入する。
 
 ```css
 .panel {
@@ -69,10 +69,10 @@ Web アプリ（HTML、CSS、JavaScript）固有の実装上の取り決めを�
 
 ### Android のナビゲーションバー
 
-Android の Chrome、Firefox 等では、PWA のナビゲーションバー（ジェスチャーバー）の色が `theme-color` とルートの背景色で決まる。`theme-color` がライトの値のまま、またはアプリの設定と OS の設定が食い違うと、ダークで画面下端が白く浮く。次の 3 つで防ぐ（Outline の [PR #13599](https://github.com/outline/outline/pull/13599) と同じ方式）。
+Android の Chrome、Firefox 等では、PWA のナビゲーションバー（ジェスチャーバー）の色が `theme-color` とルートの背景色で決まる。`theme-color` がライトの値のまま、またはソフトの設定と OS の設定が食い違うと、ダークで画面下端が白く浮く。次の 3 つで防ぐ（Outline の [PR #13599](https://github.com/outline/outline/pull/13599) と同じ方式）。
 
 1. **初期のメタタグ**：`theme-color` をライト用・ダーク用の 2 つとし、`media` で出し分ける。HTML の属性は CSS 変数を参照できないため、値は `color-background` を直接書く。スクリプトが動いた後は 2 と 3 がトークンの値で上書きする。
-2. **起動前のインラインスクリプト**：`<head>` の、design-system.css の直後かつアプリの JavaScript より前に置く。CSS の後に置くのは、トークンを読めるようにするため（スタイルシートの後のスクリプトは、その読み込みを待ってから動く）。localStorage に保存したテーマ（`light` / `dark`）があれば `data-theme` を付け、描画前に両方の `theme-color` とルートの背景色を `--sw-color-background` で確定させる。`media` はアプリの設定を知らないため、両方を同じ値に書き換える。
+2. **起動前のインラインスクリプト**：`<head>` の、design-system.css の直後かつソフトの JavaScript より前に置く。CSS の後に置くのは、トークンを読めるようにするため（スタイルシートの後のスクリプトは、その読み込みを待ってから動く）。localStorage に保存したテーマ（`light` / `dark`）があれば `data-theme` を付け、描画前に両方の `theme-color` とルートの背景色を `--sw-color-background` で確定させる。`media` はソフトの設定を知らないため、両方を同じ値に書き換える。
 3. **切り替え時の同期**：`data-theme` の変化を `MutationObserver` で、OS の設定の変化を `matchMedia` で受け、`theme-color` を `--sw-color-background` の現在の値に書き換える。ルートの背景色は `var()` で指定してあるため、書き換えずに追従する。
 
 ```html
@@ -131,15 +131,15 @@ syncThemeColor();
 
 ### 他のサービスのブランドカラー
 
-対応規則：[rules.md「他のサービスを示すものはそのサービスの色とする」](../rules.md#他のサービスを示すものはそのサービスの色とする)
+対応規則：[rules.md](../rules.md)「他のサービスを示すものはそのサービスの色とする」
 
-- ブランドカラーは tokens.md に無いため、アプリの CSS に値を直接書く。値は各サービスのブランドガイドラインから取り、他の用途に流用しない。
+- ブランドカラーは tokens.md に無いため、ソフトの CSS に値を直接書く。値は各サービスのブランドガイドラインから取り、他の用途に流用しない。
 - ボタンに使う場合は、ボタンの差し替え口（`--button-color`、`--button-hover-color`、`--button-active-color`、`--button-outline-hover-bg-color`、`--button-outline-active-bg-color`）に渡す。`color` や `border-color` を直接上書きすると、ホバーや押下の状態ごとに DADS の指定に負ける。
 - ブランドカラーが黒のロゴ（X 等）は `--sw-color-text` を渡す。ダークで白の版になる。
 - 強制カラーでは OS の配色に従わせるため、`@media not (forced-colors: active)` の中に書く。
 - リンクのコピー等、ソフト自身の操作のボタンには付けない。
 
-例：共有ボタン。見出し「このページを共有」の下に、アイコンだけの枠のボタン（`data-type="outline"`）を並べ、`aria-label` に「X で共有」等を書く（[rules.md「見出しで示した行為を項目ごとに繰り返さない」](../rules.md#見出しで示した行為を項目ごとに繰り返さない)）。各項目の `li` に `share-<サービス名>` を付ける。
+例：共有ボタン。見出し「このページを共有」の下に、アイコンだけの枠のボタン（`data-type="outline"`）を並べ、`aria-label` に「X で共有」等を書く（[rules.md](../rules.md)「見出しで示した行為を項目ごとに繰り返さない」）。各項目の `li` に `share-<サービス名>` を付ける。
 
 ```css
 @media not (forced-colors: active) {
@@ -158,22 +158,22 @@ syncThemeColor();
 
 ## 高コントラストモード
 
-対応規則：[rules.md「高コントラストモード」](../rules.md#高コントラストモード)
+対応規則：[rules.md](../rules.md)「高コントラストモード」
 
 html に `data-theme="light"` と `data-contrast="high"` を付ける。high-contrast.css が原色と役割のトークンを白と黒に寄せ、影と動きを止める。現在は地を白とする組のみを用意している。
 
 選択中の項目は、`--sw-color-selected-background`（高コントラストモードでは黒）を背景にする場合、文字を `--sw-color-on-accent-fill` にして反転させる。
 
-OS の強制カラーモード（`forced-colors: active`）では、DADS の部品が自ら対応する。アプリで描くアイコンや印は、`forced-color-adjust: none` と `CanvasText` で塗る。
+OS の強制カラーモード（`forced-colors: active`）では、DADS の部品が自ら対応する。ソフトで描くアイコンや印は、`forced-color-adjust: none` と `CanvasText` で塗る。
 
 ## 寸法と文字の倍率
 
-対応規則：[rules.md「文字の倍率を備え、拡大しても破綻させない」](../rules.md#文字の倍率を備え拡大しても破綻させない)、[rules.md「表示の設定を備える」](../rules.md#表示の設定を備える)
+対応規則：[rules.md](../rules.md)「文字の倍率を備え、拡大しても破綻させない」、[rules.md](../rules.md)「表示の設定を備える」
 
-- 文字の倍率はアプリ内に設ける。ブラウザの拡大機能は、ユーザが知らない場合があり、端末によっては使えない。文書サイトに限り、ブラウザの拡大機能で代えてよい。
+- 文字の倍率はソフト内に設ける。ブラウザの拡大機能は、ユーザが知らない場合があり、端末によっては使えない。文書サイトに限り、ブラウザの拡大機能で代えてよい。
 - 寸法は rem で書く。px の値は `calc(16 / 16 * 1rem)` のように 16 で割る。
 - UI 倍率は html の `--sw-ui-scale`（1.0〜2.0）で変える。調整層がルートの文字サイズに掛けるため、rem で書いた文字、余白、寸法がそろって比例する。
-- 文字の大きさ（`font-scale`）と密度は、design-system.css に用意していない。DADS の部品は文字の大きさを rem で書いており、ルートの文字サイズを変えると余白も一緒に変わるため、文字だけを変えられない。Web では [rules.md「表示の設定を備える」](../rules.md#表示の設定を備える) は任意である。
+- 文字の大きさ（`font-scale`）と密度は、design-system.css に用意していない。DADS の部品は文字の大きさを rem で書いており、ルートの文字サイズを変えると余白も一緒に変わるため、文字だけを変えられない。Web では [rules.md](../rules.md)「表示の設定を備える」は任意である。
 - `size-control-*` は `min-height` で指定し、`height` で固定しない。
 
 ## 画面の端（PWA）
@@ -204,15 +204,31 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 アイコンの SVG は、文字色で塗るため `<img>` で読み込まない。次のどちらかとする。
 
 - `<svg>` を HTML に直接書く。
-- SVG ファイルを CSS の `mask` に指定し、`background-color: currentcolor` で塗る。オフラインで使うアプリでは、ファイルを先に取っておく対象に含める。
+- SVG ファイルを CSS の `mask` に指定し、`background-color: currentcolor` で塗る。オフラインで使うソフトでは、ファイルを先に取っておく対象に含める。
 
 意味を持つアイコンには `role="img"` と `aria-label` を付け、飾りのアイコンには `aria-hidden="true"` を付ける。
 
 ## ステータスバーと通知
 
-対応規則：[common.md「ステータスバー」](common.md#ステータスバー)
+対応規則：[common.md](common.md)「ステータスバー」
 
-- ステータスバーは `.sw-statusbar` を `position: fixed` で画面の下端に置き、本文の下に高さ分の余白を取る。PWA で端末のバーの裏に潜らないよう、[画面の端（PWA）](#画面の端pwa)に従って `env(safe-area-inset-bottom)` を足す。
+- ステータスバーは `.sw-statusbar` を `position: fixed` で画面の下端に置き、本文の下に高さ分の余白を取る。PWA で端末のバーの裏に潜らないよう、「画面の端（PWA）」に従って `env(safe-area-inset-bottom)` を足す。
 - 上部アプリ通知は `<sw-toast-region>`、下部アプリ通知は `<sw-snackbar-region>`（transient.js）を使う。どちらか一方だけを使う。
-- 確認ポップアップは DADS のモーダルダイアログで作る。ブラウザの `alert()`、`confirm()`、`prompt()` は使わない。ボタンの文言を変えられず、アプリの配色にも従わない。
-- 確認ポップアップの見出しには `tabindex="-1"` と `autofocus` を付ける（[confirm-dialogs.html](../local-design-system/studio/extension/patterns/confirm-dialogs.html)）。`showModal()` は、`autofocus` の付いた要素が無いと最初のボタンにフォーカスを置く（[rules.md「確認ポップアップの初期フォーカスをボタンに置かない」](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)）。
+- 確認ダイアログは DADS のモーダルダイアログで作る。ブラウザの `alert()`、`confirm()`、`prompt()` は使わない。ボタンの文言を変えられず、ソフトの配色にも従わない。
+- 確認ダイアログの見出しには `tabindex="-1"` と `autofocus` を付ける（[confirm-dialogs.html](../local-design-system/studio/extension/patterns/confirm-dialogs.html)）。`showModal()` は、`autofocus` の付いた要素が無いと最初のボタンにフォーカスを置く（[rules.md](../rules.md)「確認ダイアログの初期フォーカスをボタンに置かない」）。
+
+## 文書サイト
+
+対応規則：[rules.md](../rules.md)「文書」
+
+- 題名：ページの題名は `<h1>` とし、1 ページに 1 つとする。`<title>` は「ページの題名 | サイト名」とする。
+- 言語：`<html>` に `lang` を付ける。本文と違う言語の箇所には、その要素に `lang` を付ける。
+- 本文へ移るリンク：`<body>` の先頭に、本文（`<main>`）へ移るリンクを置く。フォーカスした時だけ表示してよい。
+- 区切り：`<header>`、`<nav>`、`<main>`、`<aside>`、`<footer>` で示す。同じ種類が複数ある場合と `<aside>` には、`aria-label` で名前を付ける。
+- 現在のページ：メニューや一覧の該当する項目に `aria-current="page"` を付ける。
+- 新規タブ：`target="_blank"` には `rel="noopener noreferrer"` を付ける。アイコンだけのリンクでは、`aria-label` の末尾に「（新規タブで開きます）」を加える。
+- ファイルへのリンク：サイト内のファイルで、ブラウザが中身をそのまま表示する形式（JSON、テキスト等）には `download` 属性を付ける。
+- 画像：`alt` を必ず書き、読み上げの対象から外す画像は `alt=""` とする。`width` と `height` を付けて領域を確保し、画面外の画像は `loading="lazy"` とする。
+- 日付：`<time datetime="…">` で示す。
+- スクリプトでだけ動く操作要素：HTML では `hidden` を付けておき、スクリプトが動いた時に外す。
+- 幅の広い表：表を包む要素の中だけで横にスクロールさせる。はみ出した時だけ `tabindex="0"` を付け、キーボードでスクロールできるようにする（[rules.md](../rules.md)「長い文字列は折り返すか省略する」）。
