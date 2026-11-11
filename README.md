@@ -1,46 +1,51 @@
 ---
 title: "UIガイドライン"
-date: 2026-11-09
+date: 2026-11-11
 ---
 
 ## 位置づけ
 
-本書は、Web サイト、Android、iOS、PC 等のデバイスを問わず優れたアクセシビリティを提供することを目的とする。そのために、作成するソフトの UX に統一感を持たせるための指針を示す。どこまで統一するかは [rules.md「デバイス」](rules.md#デバイス) に従う。
+本書は、Web サイト、Android、Windows 等のデバイスを問わず優れたアクセシビリティを提供することを目的とする。そのために、作成するソフトの UX に統一感を持たせるための指針を示す。どこまで統一するかは [rules.md](rules.md)「デバイス」に従う。iOS と macOS は対象外とする。
 
 ## 構成
 
 抽象度の異なる 5 層に分けて記す。上位の層ほど変更が少なく、下位の層は上位の層に従う。
 
-| 文書 | 内容 | 読む場面 |
-|---|---|---|
-| [principles.md](principles.md) | 原則（なぜそうするか） | 設計方針の判断、規則の例外判断 |
-| [rules.md](rules.md) | 規則（UI がどう振る舞うか。プラットフォーム非依存） | 画面設計、レビュー観点の基準 |
-| [implementation/common.md](implementation/common.md) | 共通実装（プラットフォーム共通の実装方針） | 実装方針の定義 |
-| [implementation/web.md](implementation/web.md) / [implementation/android.md](implementation/android.md) / [implementation/wpf.md](implementation/wpf.md) | プラットフォーム別実装 | 実装、差分の明確化 |
-| [local-design-system/](local-design-system/README.md) | デザイントークン（色、文字、寸法の具体値。デジタル庁デザインシステムが基）と[部品](local-design-system/components.md)（使う部品と独自の部品の定め） | 見た目の設計、値と部品の参照 |
+| 文書 | 内容 |
+|---|---|
+| [principles.md](principles.md) | 原則（なぜそうするか） |
+| [rules.md](rules.md) | 規則（UI がどう振る舞うか。実装技術に依存しない） |
+| [implementation/common.md](implementation/common.md) | 共通実装（プラットフォーム共通の実装方針） |
+| [implementation/web.md](implementation/web.md) / [implementation/android.md](implementation/android.md) / [implementation/wpf.md](implementation/wpf.md) | プラットフォーム別実装 |
+| [local-design-system/](local-design-system/README.md) | デザイントークン（色、文字、寸法の具体値。デジタル庁デザインシステムが基）と[部品](local-design-system/components.md)（使う部品と独自の部品の定め） |
 
 レビュー観点は、これらの層を横断するチェックリストとして [implementation/review-checklist.md](implementation/review-checklist.md) にまとめる。
 
 原則と規則は独自の指針であり、特定のデザインシステムに依存しない。
 
-規則同士が衝突した場合や、規則に当てはまらない場面では、原則に立ち返って判断する。原則同士が衝突した場合は、上位の原則を優先する。
+規則同士が衝突した場合、規則に当てはまらない場面、例外を設ける場合は、[principles.md](principles.md)「優先順位と例外判断」に従う。
 
-## 使い方
+## 読むもの
 
-- 企画・設計の開始時: [principles.md](principles.md) と [rules.md](rules.md) を読む
-- 画面構成の決定: [rules.md](rules.md) と [implementation/common.md](implementation/common.md) を参照する
-- 実装中: [implementation/web.md](implementation/web.md) / [implementation/android.md](implementation/android.md) 等を参照する
-- 実装レビュー: [implementation/review-checklist.md](implementation/review-checklist.md) を使う
-- 見た目の値を確認したいとき: [local-design-system/](local-design-system/README.md) を参照する
-- 部品を選ぶとき: [local-design-system/components.md](local-design-system/components.md) を参照する
+場面ごとに、下表の文書だけを読む。AI に読ませる場合も同じとする。
 
-## 優先順位と例外判断
+| 場面 | 読むもの |
+|---|---|
+| 企画・設計の開始 | [principles.md](principles.md)、[rules.md](rules.md) |
+| 画面構成の決定 | [rules.md](rules.md)、[implementation/common.md](implementation/common.md)、[components.md](local-design-system/components.md) |
+| 実装 | [rules.md](rules.md)、[implementation/common.md](implementation/common.md)、対象のプラットフォームの実装文書 1 つ、[glossary.md](implementation/glossary.md)、対象のソフトの用語集、[tokens.md](local-design-system/tokens.md)、[components.md](local-design-system/components.md) |
+| レビュー | [implementation/review-checklist.md](implementation/review-checklist.md)。満たさない項目の基準を [rules.md](rules.md) で確かめる |
+| トークンの値の調整 | [local-design-system/README.md](local-design-system/README.md)、[studio/README.md](local-design-system/studio/README.md) |
 
-判断に迷った場合の優先順位と、例外を設けるときの手続きは [principles.md「優先順位と例外判断」](principles.md#優先順位と例外判断) に従う。
+次のものは、上表に挙げた場面を除き、読まない。
 
-## 品質の確認方法
-
-本ガイドは、単なる記述ではなく、レビュー時に「どこを確認するか」を持つ設計書として使う。設計レビューや実装レビューでは、少なくとも [implementation/review-checklist.md](implementation/review-checklist.md) の項目を確認する。
+| 読まないもの | 理由 |
+|---|---|
+| 対象でないプラットフォームの実装文書、対象でないソフトの用語集 | 作業に関わらない |
+| [tokens-appendix.md](local-design-system/tokens-appendix.md) | ツールの変数との対応表とコントラストの測定値で、値を調整するときにだけ使う |
+| [studio/](local-design-system/studio/README.md)（default.md を含む） | ツールのソースと tokens.md の雛形で、書き出し前の値を含む |
+| local-design-studio-v5.0.html、web/design-system.css | 生成物で大きい。ソフトには写しを置いて読み込むだけとする |
+| LICENSE の各ファイル | 素材を同梱するときにだけ、[local-design-system/README.md](local-design-system/README.md)「出典とライセンス」に従って写す |
 
 ## 規則の強さ
 
@@ -52,6 +57,17 @@ date: 2026-11-09
 | 推奨 | 従うことが望ましい。従わない場合は理由を説明できるようにする。 |
 | 任意 | 必要に応じて従う。 |
 
-ソフトの区分（編集アプリ・閲覧アプリ・文書サイト）によって強さを変える規則は、[rules.md「適用範囲」](rules.md#適用範囲) に定める。
+ソフトの区分（編集アプリ・閲覧アプリ・文書サイト）によって強さを変える規則は、[rules.md](rules.md)「適用範囲」に定める。
 
 してはならないことは、「【必須】〜しない。」と書く。「禁止」と否定の文言が重なる二重否定を避けるため。
+
+## 用語
+
+本書では、次の語を使い分ける。
+
+| 語 | 意味 |
+|---|---|
+| ソフト | 本書の対象とする制作物の総称。Web サイトを含む。区分の名前（編集アプリ、閲覧アプリ）と部品の名前（上部アプリ通知、下部アプリ通知）を除き、「アプリ」とは書かない |
+| ダイアログ | 画面の上に重ねて出す小さな窓 |
+| 確認ダイアログ | ユーザに確認を取るためのダイアログ。モーダルとする |
+| モーダル | 回答を得るまで、他の画面の操作を受け付けない状態 |

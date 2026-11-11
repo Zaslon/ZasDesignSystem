@@ -1046,9 +1046,10 @@ const primitiveNames = t => {
   return list;
 };
 
-/* default.md に値を差し込み、tokens.md の全体を作る。値が雛形の名前と同じなら雛形の書き方を残し、違えば合う原色の名前、無ければ HEX にする。 */
+/* default.md に値を差し込み、tokens.md の全体を作る。値が雛形の名前と同じなら雛形の書き方を残し、違えば合う原色の名前、無ければ HEX にする。
+   対応表とコントラストの表は exportAppendix で別のファイルにする。ソフトの実装で tokens.md を読むときに要らず、量が多いため。 */
 function exportMarkdown() {
-  const rows = contrastRows(state), darkRows = contrastRows(state, true), dark = darkTokenMap(state), bg = bgDarkScale(state);
+  const dark = darkTokenMap(state), bg = bgDarkScale(state);
   const prims = primitiveNames(state), byName = Object.fromEntries(prims);
   const cell = (hex, current) => {
     const want = upper(hex), cur = current.match(/^`([a-z0-9-]+)`$/);
@@ -1078,10 +1079,16 @@ function exportMarkdown() {
     .replace(/^(\| 4 \| \| \| `bg-dark-4` \| )`#[0-9a-f]{6}`/m, (_, head) => `${head}\`${bg[4].toLowerCase()}\``);
   if (missing.length) return `書き出せません。default.md に次のトークンの行がありません：${missing.join('、')}`;
 
-  const now = new Date(), pad = n => String(n).padStart(2, '0');
-  md = md.replace(/^date: .*$/m, `date: ${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`)
-    .replace(/^---\n\n/m, `---\n\nこのファイルは Local Design Studio v${VERSION} が [default.md](default.md) から生成した（${now.toLocaleString('ja-JP')}、基にした DADS：${B.source.tag}、commit ${B.source.commit.slice(0, 7)}）。手で編集しない。\n\n`);
+  md = md.replace(/^date: .*$/m, `date: ${exportDate()}`)
+    .replace(/^---\n\n/m, `---\n\n${generatedNote('[studio/default.md](studio/default.md) から')}\n\n`);
+  return `${md.replace(/\n+$/, '')}\n`;
+}
 
+const exportDate = () => { const now = new Date(), pad = n => String(n).padStart(2, '0'); return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`; };
+const generatedNote = from => `このファイルは Local Design Studio v${VERSION} が ${from}生成した（${new Date().toLocaleString('ja-JP')}、基にした DADS：${B.source.tag}、commit ${B.source.commit.slice(0, 7)}）。手で編集しない。`;
+
+function exportAppendix() {
+  const rows = contrastRows(state), darkRows = contrastRows(state, true), dark = darkTokenMap(state);
   const tokenRow = name => `| \`${name}\` | ${TOKENS_MD[name] ? `\`${TOKENS_MD[name]}\`` : '（定義なし）'} | \`${state.tokens[name]}\` | \`${dark[name] ?? state.tokens[name]}\` |`;
   const contrastTable = list => `| 由来 | 対象 | 状態 | 前景 | 背景 | 基準 | 比 | 結果 |
 |---|---|---|---|---|---|---|---|
@@ -1089,13 +1096,16 @@ ${list.map(r => `| ${ORIGINS[r.origin][0]} | ${r.g} | ${r.s} | \`${r.fg}\` | \`$
   const dadsNames = DADS_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0]);
   const extNames = [...NUM_SPECS.map(s => s[0]), ...EXT_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0])];
   const diff = diffEntries();
-  return `${md.replace(/\n+$/, '')}
+  return `---
+title: "UIガイドライン：デザイントークン（付録）"
+date: ${exportDate()}
+---
 
-## 付録：Local Design Studio の値
+${generatedNote('[tokens.md](tokens.md) と同じ値から')}
 
-ツールの CSS 変数とトークンの対応、およびツールが測ったコントラスト比である。
+ツールの CSS 変数とトークンの対応、およびツールが測ったコントラスト比である。値を調整するときに使う。ソフトの実装では読まなくてよい。
 
-### DADS のトークン
+## DADS のトークン
 
 | CSS 変数 | トークン | ライト | ダーク |
 |---|---|---|---|
@@ -1103,25 +1113,25 @@ ${dadsNames.map(tokenRow).join('\n')}
 
 書体：${state.font} ／ エレベーション：${state.elevation} ／ 調整層：${state.adjust ? '適用' : '不適用'}
 
-### 独自拡張のトークン
+## 独自拡張のトークン
 
 | CSS 変数 | トークン | ライト | ダーク |
 |---|---|---|---|
 ${extNames.map(tokenRow).join('\n')}
 
-### DADS 既定との差分（${diff.length} 件）
+## DADS 既定との差分（${diff.length} 件）
 
 ${diff.length ? diff.map(c => `- \`${c.name}\`：\`${c.from}\` → \`${c.to}\``).join('\n') : 'なし'}
 
-### コントラスト（状態別・ライト）
+## コントラスト（状態別・ライト）
 
 ${contrastTable(rows)}
 
-### コントラスト（状態別・ダーク）
+## コントラスト（状態別・ダーク）
 
 ${contrastTable(darkRows)}
 
-### 出典
+## 出典
 
 ${ATTRIB}
 https://github.com/${B.source.repository}
@@ -1134,7 +1144,8 @@ const EXPORTS = {
   extension: { text: exportExtensionText, file: 'extension.css', type: 'text/css', hint: '独自拡張のトークン、DADS への調整、独自の部品の CSS です。JavaScript と HTML は studio/extension/ を参照してください。' },
   web: { text: exportWebText, file: 'design-system.css', type: 'text/css', hint: 'CSS 一式にダークを加えた、Web アプリで読み込む CSS です。DADS のライセンス文を含みます。使い方は implementation/web.md に記します。' },
   bundle: { text: exportBundleText, file: 'design-system.css', type: 'text/css', hint: 'DADS、調整、独自拡張、テーマを順序付きのカスケードレイヤーにまとめた CSS です。DADS のライセンス文を含みます。' },
-  md: { text: exportMarkdown, file: 'tokens.md', type: 'text/markdown', hint: 'default.md に今の値を差し込んだ tokens.md です。local-design-system/ に置きます。' }
+  md: { text: exportMarkdown, file: 'tokens.md', type: 'text/markdown', hint: 'default.md に今の値を差し込んだ tokens.md です。local-design-system/ に置きます。付録も書き出し、併せて置きます。' },
+  mdAppendix: { text: exportAppendix, file: 'tokens-appendix.md', type: 'text/markdown', hint: 'ツールの変数との対応表とコントラストの表です。tokens.md と併せて local-design-system/ に置きます。' }
 };
 let expFmt = 'json';
 function renderExport() { $('#expText').value = EXPORTS[expFmt].text(); $('#expHint').textContent = EXPORTS[expFmt].hint; }

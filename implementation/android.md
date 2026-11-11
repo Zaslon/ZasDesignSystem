@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（Android）"
-date: 2026-11-09
+date: 2026-11-11
 ---
 
 Android 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -11,9 +11,9 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ### フォーカス表示
 
-[tokens.md「フォーカス表示」](../local-design-system/tokens.md#フォーカス表示)の黄と黒の二重枠に代えて、次のとおりとする。フォーカス表示を付けること自体は、[rules.md「フォーカスをはっきり示す」](../rules.md#フォーカスをはっきり示す)のとおり必須である。
+[tokens.md](../local-design-system/tokens.md)「フォーカス表示」の黄と黒の二重枠に代えて、次のとおりとする。フォーカス表示を付けること自体は、[rules.md](../rules.md)「フォーカスをはっきり示す」のとおり必須である。
 
-- TalkBack は選択中の要素に自前の枠を描くため、アプリ側の表示は要らない。
+- TalkBack は選択中の要素に自前の枠を描くため、ソフト側の表示は要らない。
 - 入力欄は、フォーカス中の枠を `color-accent`、太さ 2 にする。入力先を示すため、タッチで選んだときも同じとする。エラー中は枠の色を `color-error-text` のままとし、太さだけ 2 にする。`OutlinedTextField` と `TextField` は標準でフォーカス時とエラー時に枠が 1 から 2 に太くなるため、色だけを `OutlinedTextFieldDefaults.colors` 等で指定する。指定しないと、フォーカス時の枠は `primary`（`color-accent-fill`）になる。
 - 外付けキーボードや方向キーで操作する場合のために、Material の部品が持つ標準のフォーカス表示（状態レイヤー）を残す。独自に描いた部品には状態レイヤーが付かないため、`Modifier.indication` 等で付ける。`indication = null` を指定したり、`LocalRippleConfiguration` に `null` を渡したりすると、押した時の波紋と一緒にフォーカス表示も消える。波紋を止めたい場合も、フォーカス時の表示は別に付ける。
 - 状態レイヤーは淡く、高コントラストモードや E-ink の画面では見分けにくい。これらの配色では、フォーカス中の要素に `color-border` 以上のコントラストの枠線を付ける。
@@ -21,23 +21,23 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ## 書体
 
-[tokens.md「書体」](../local-design-system/tokens.md#書体)の Noto フォントは同梱しなくてよい。
+[tokens.md](../local-design-system/tokens.md)「書体」の Noto フォントは同梱しなくてよい。
 
-- 本文と UI は端末の標準書体（`FontFamily.Default`）、等幅が必要な値は `FontFamily.Monospace` とする。多くの端末の標準の日本語書体は Noto Sans CJK（Noto Sans JP と同じ字形）で、同梱してもアプリが数 MB 以上大きくなるだけである。メーカー独自の書体や、ユーザが選んだ書体を使う端末では、その書体に従う方が OS の他の画面と揃う。
-- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md「文字スタイル」](../local-design-system/tokens.md#文字スタイル)に従う。
-- 書体によって文字の幅が変わる。[rules.md「子要素を親要素からはみ出させない」](../rules.md#子要素を親要素からはみ出させない)は、Noto 以外の書体の端末でも確かめる。
-- 同梱する場合は、[README.md「出典とライセンス」](../local-design-system/README.md#出典とライセンス)のとおり OFL の全文も同梱する。
+- 本文と UI は端末の標準書体（`FontFamily.Default`）、等幅が必要な値は `FontFamily.Monospace` とする。多くの端末の標準の日本語書体は Noto Sans CJK（Noto Sans JP と同じ字形）で、同梱してもソフトが数 MB 以上大きくなるだけである。メーカー独自の書体や、ユーザが選んだ書体を使う端末では、その書体に従う方が OS の他の画面と揃う。
+- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md](../local-design-system/tokens.md)「文字スタイル」に従う。
+- 書体によって文字の幅が変わる。[rules.md](../rules.md)「子要素を親要素からはみ出させない」は、Noto 以外の書体の端末でも確かめる。
+- 同梱する場合は、[README.md](../local-design-system/README.md)「出典とライセンス」のとおり OFL の全文も同梱する。
 
 ## 主要な移動先
 
-対応規則：[rules.md「主要な移動先は画面の大きさによらず同じ項目と順とする」](../rules.md#主要な移動先は画面の大きさによらず同じ項目と順とする)
+対応規則：[rules.md](../rules.md)「主要な移動先は画面の大きさによらず同じ項目と順とする」
 
-- 主要な移動先は上部バーに置く。アイコンで並べきれないものは、上部バー右端の「その他のオプション」メニュー（⋮）に文言付きで収める。Android のユーザが慣れた置き場所であり、移動先が数個のアプリでは水平メニューにするほどの項目が無い。
-- ドロワーを使う場合は `ModalNavigationDrawer` で作り、[tokens.md「ハンバーガーメニューとドロワー」](../local-design-system/tokens.md#ハンバーガーメニューとドロワー)に従う。
+- 主要な移動先は上部バーに置く。アイコンで並べきれないものは、上部バー右端の「その他のオプション」メニュー（⋮）に文言付きで収める。Android のユーザが慣れた置き場所であり、移動先が数個のソフトでは水平メニューにするほどの項目が無い。
+- ドロワーを使う場合は `ModalNavigationDrawer` で作り、[tokens.md](../local-design-system/tokens.md)「ハンバーガーメニューとドロワー」に従う。
 
 ## 配色
 
-[tokens.md「色の役割」](../local-design-system/tokens.md#色の役割)を、Material の `colorScheme` に次のとおり割り当てる。
+[tokens.md](../local-design-system/tokens.md)「色の役割」を、Material の `colorScheme` に次のとおり割り当てる。
 
 | `colorScheme` | トークン |
 |---|---|
@@ -53,9 +53,9 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ## 文字の倍率
 
-対応規則：[rules.md「文字の倍率を備え、拡大しても破綻させない」](../rules.md#文字の倍率を備え拡大しても破綻させない)
+対応規則：[rules.md](../rules.md)「文字の倍率を備え、拡大しても破綻させない」
 
-- 倍率は OS の文字サイズの設定で代えてよい。文字を sp で指定すると OS の設定に従う。OS の設定が 200% に届かない Android 13 以前を対象とする場合は、アプリ内にも倍率を設ける。
+- 倍率は OS の文字サイズの設定で代えてよい。文字を sp で指定すると OS の設定に従う。OS の設定が 200% に届かない Android 13 以前を対象とする場合は、ソフト内にも倍率を設ける。
 - Material3 の `TopAppBar` の高さ（既定 64dp）は最小値ではなく固定値で、タイトルの中身が高くなっても伸びない。タイトルに 2 行（ファイル名と件数等）を置くと、文字を大きくしたとき下の行が潰れる。
 - 2 行以上を置く場合は、`expandedHeight`（Material3 1.3.0 以降）に、各行の `lineHeight` を `LocalDensity` で dp に換算した和と上下の余白を渡す。`TopAppBarDefaults.TopAppBarExpandedHeight` を下限とする。`CenterAlignedTopAppBar` も同じ。`MediumTopAppBar` / `LargeTopAppBar` は `collapsedHeight` も同様に扱う。
 - sp から dp への換算は `Density.toDp()` で行う。Android 14 以降の非線形の文字拡大は大きい文字ほど倍率が下がるため、`fontScale` を dp に掛けて求めると値がずれる。
@@ -63,28 +63,28 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ## 戻る
 
-対応規則：[rules.md「『戻る』『進む』と『上へ』を区別する」](../rules.md#戻る進むと上へを区別する)
+対応規則：[rules.md](../rules.md)「「戻る」「進む」と「上へ」を区別する」
 
-- 上部バー（アプリバー）左端のボタンは「戻る」とし、OS の戻る操作と同じく直前の画面へ移動する。Android 公式の指針でも、アプリ内では両者は同じ動作とされている。
+- 上部バー（アプリバー）左端のボタンは「戻る」とし、OS の戻る操作と同じく直前の画面へ移動する。Android 公式の指針でも、ソフト内では両者は同じ動作とされている。
 - 遷移の中心の画面（ホーム）へ一度で移動させたい場合は、「戻る」の動作を変えず、上部バーにホームボタンを別に置く。
-- 入力内容の破棄を伴う画面では、破棄されるものがある間は「戻る」を「キャンセル」の表示に変える。OS の戻る操作も `BackHandler` で受け、「キャンセル」と同じく確認する（[rules.md「破棄を伴う操作を『戻る』と同じ見た目にしない」](../rules.md#破棄を伴う操作を戻ると同じ見た目にしない)）。
+- 入力内容の破棄を伴う画面では、破棄されるものがある間は「戻る」を「キャンセル」の表示に変える。OS の戻る操作も `BackHandler` で受け、「キャンセル」と同じく確認する（[rules.md](../rules.md)「破棄を伴う操作を「戻る」と同じ見た目にしない」）。
 
 ## ステータスバー
 
-対応規則：[rules.md「ステータスバーで現在の状態を示す」](../rules.md#ステータスバーで現在の状態を示す)
+対応規則：[rules.md](../rules.md)「ステータスバーで現在の状態を示す」
 
 - 縦に狭い画面のステータスバーは、下部アプリ通知とし、Material の Snackbar で実装する。どの画面でも通知が見えるよう、全画面の `Scaffold` に同じ `SnackbarHostState` を渡す。
-- 表示は [common.md「ステータスバー」](common.md#ステータスバー) の SSIP コードとの対応に従う。Semantic と Interruption は `SnackbarVisuals` を実装したクラスで持たせ、`SnackbarHost` の中で `Snackbar` にアイコンと色を与える。`showSnackbar` の文字列だけでは渡せない。
+- 表示は [common.md](common.md)「ステータスバー」の SSIP コードとの対応に従う。Semantic と Interruption は `SnackbarVisuals` を実装したクラスで持たせ、`SnackbarHost` の中で `Snackbar` にアイコンと色を与える。`showSnackbar` の文字列だけでは渡せない。
 - 強調する失敗の通知は、`errorContainer` / `onErrorContainer` で色を変える。成功と警告に対応する `colorScheme` は無いため、`color-statusbar-success` / `-warning` を直接使う。
 - R の表示（処理中等）は、`SnackbarDuration.Indefinite` で出し、解決したら取り下げる。
 - 「元に戻す」等のボタン付きの通知は、標準では押すまで消えず、後の通知が出られなくなる。`SnackbarDuration.Long` を指定して消す。
 - Persistence が A のメッセージは Snackbar で出さない。画面内のバナーか `AlertDialog` で示す。
 - 上部アプリ通知は使わない。Android の標準 API である `Toast` は、下部アプリ通知（Snackbar）との併用になるうえ、ボタンを置けないため使わない。
-- Snackbar の影は Material の標準のままでよい（[tokens.md「奥行き」](../local-design-system/tokens.md#奥行き)が許可している）。
+- Snackbar の影は Material の標準のままでよい（[tokens.md](../local-design-system/tokens.md)「奥行き」が許可している）。
 
-## 確認ポップアップ
+## 確認ダイアログ
 
-対応規則：[rules.md「確認ポップアップの初期フォーカスをボタンに置かない」](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)
+対応規則：[rules.md](../rules.md)「確認ダイアログの初期フォーカスをボタンに置かない」
 
 - `AlertDialog` で作る。開いたときに `FocusRequester` でボタンへフォーカスを移さない。
 - `title` の `Text` に `Modifier.semantics { heading() }` を付け、確認文の見出しとして支援技術に伝える。
@@ -96,9 +96,9 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 固定配置ボタンは、画面の上に浮かび、画面をスクロールしても位置の変わらない丸いボタンを指す（Material Design の FAB に当たる）。
 
 - 【推奨】同時に 1 つだけ表示する。画面の右下に置き、アクセントカラー（塗り用）で塗る。
-- 【必須】その画面で最も望まれる典型的な操作を割り当てる。例えば辞書アプリの単語の一覧では「単語を追加」、例文の一覧では「例文を追加」とする。
+- 【必須】その画面で最も望まれる典型的な操作を割り当てる。例えば辞書ソフトの単語の一覧では「単語を追加」、例文の一覧では「例文を追加」とする。
 - 【必須】一覧と詳細を横に並べる広い画面でも、画面全体で 1 つとする。
-- 【任意】操作が使えない間は、無効表示にするか隠す。一時的に操作不能なら「操作不可の要素も隠さず、状態を示す」（[rules.md](../rules.md#操作不可の要素も隠さず状態を示す)）に従い無効表示が望ましい。その画面では不要な機能（例：設定画面内の通常画面の機能）に割り当てられているなら非表示でよい。
+- 【任意】操作が使えない間は、無効表示にするか隠す。一時的に操作不能なら「操作不可の要素も隠さず、状態を示す」（[rules.md](../rules.md)「操作不可の要素も隠さず、状態を示す」）に従い無効表示が望ましい。その画面では不要な機能（例：設定画面内の通常画面の機能）に割り当てられているなら非表示でよい。
 
 - `FloatingActionButton` で実装する。
 - 色は `colorScheme.primary` / `onPrimary` とする。`FloatingActionButton` の既定（`primaryContainer`）は淡く、他のボタンに紛れる。
@@ -106,16 +106,16 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ## チェックボックス
 
-対応規則：[rules.md「操作要素を小さくしない」](../rules.md#操作要素を小さくしない)
+対応規則：[rules.md](../rules.md)「操作要素を小さくしない」
 
 - 項目名や説明文を押しても切り替わるよう、行全体に `Modifier.toggleable(role = Role.Checkbox)` を付け、`Checkbox` 自体の `onCheckedChange` は `null` にする。
 
 ## ラジオグループ
 
-定め：[components.md「ラジオグループ」](../local-design-system/components.md#ラジオグループ)
+定め：[components.md](../local-design-system/components.md)「ラジオグループ」
 
 - `SingleChoiceSegmentedButtonRow` と `SegmentedButton` で作る。各選択肢がラジオボタンとして読み上げられ、まとまりも伝わる。
-- 形は `SegmentedButtonDefaults.itemShape(index, count, baseShape = RoundedCornerShape(radius-control))` とする。既定の `baseShape` は両端が長丸になる（[tokens.md「角の丸み」](../local-design-system/tokens.md#角の丸み)が禁止している）。
+- 形は `SegmentedButtonDefaults.itemShape(index, count, baseShape = RoundedCornerShape(radius-control))` とする。既定の `baseShape` は両端が長丸になる（[tokens.md](../local-design-system/tokens.md)「角の丸み」が禁止している）。
 - `icon = {}` を渡し、選択中のチェックの印を出さない。既定では選んだ選択肢に印が加わり、文字が横に動く。
 - 色は `SegmentedButtonDefaults.colors` で、選択中を `color-accent-fill` / `color-on-accent-fill`、選択していないものを `color-button` / `color-text`、枠を `color-border`、無効を components.md の表の値とする。
 - 外付けキーボードの矢印キーでは、Compose の標準どおりフォーカスだけが移り、Enter で選ぶ。TalkBack もスワイプで移ってダブルタップで選ぶ。Android ではフォーカスと選択を分けるのが標準のため、components.md の「フォーカスと選択を同時に移す」には合わせない。

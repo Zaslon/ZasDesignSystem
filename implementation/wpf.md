@@ -1,13 +1,13 @@
 ---
 title: "UIガイドライン：実装（WPF）"
-date: 2026-11-10
+date: 2026-11-11
 ---
 
 WPF 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
 
 ## 文字の折り返しと省略
 
-対応規則：[rules.md「長い文字列は折り返すか省略する」](../rules.md#長い文字列は折り返すか省略する)
+対応規則：[rules.md](../rules.md)「長い文字列は折り返すか省略する」
 
 - 暗黙の `TextBlock` スタイルで `TextWrapping="Wrap"` を指定していても、明示的に `Style` を指定した `TextBlock` には効かない。キー付きのスタイル側でも `TextWrapping="Wrap"` を宣言し直す。宣言しないと長い文の末尾が切れる。
 - `TextTrimming="CharacterEllipsis"` は `TextWrapping="NoWrap"` と組み合わせて書く。折り返しが有効なままだと省略記号が出ない。
@@ -16,40 +16,40 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 ## メニューバー
 
-対応規則：[rules.md「パソコンのソフトにはメニューバーを設ける」](../rules.md#パソコンのソフトにはメニューバーを設ける)
+対応規則：[rules.md](../rules.md)「パソコンのソフトにはメニューバーを設ける」
 
 - `Menu` をメインウィンドウの最上段に置く。`Menu` は既定で Alt と F10 でメニューバーへ移り、Tab の移動先にも入らない。
 - アクセスキーは `Header="ファイル(_F)"` のように、括弧の中の文字の前に `_` を書く。
 - ショートカットは、`Command` に `InputGestures` を持つコマンドを結び付けると項目の右端に表示される。`InputGestureText` は表示するだけで、キーを結び付けない。キーは `InputBindings` か、コマンドの `InputGestures` で別に結び付ける。
-- メニューの一覧は `Popup` で別のウィンドウに描かれる。[ウィンドウキャプチャで配信するアプリ](#ウィンドウキャプチャで配信するアプリ)では、メインウィンドウ内の層に描く。
+- メニューの一覧は `Popup` で別のウィンドウに描かれる。「ウィンドウキャプチャで配信するソフト」では、メインウィンドウ内の層に描く。
 
 ## 主要な移動先
 
-対応規則：[rules.md「主要な移動先は画面の大きさによらず同じ項目と順とする」](../rules.md#主要な移動先は画面の大きさによらず同じ項目と順とする)
+対応規則：[rules.md](../rules.md)「主要な移動先は画面の大きさによらず同じ項目と順とする」
 
-- 主要な移動先は、メニューバーの下に置く `TabControl` のタブとして並べる。Windows のアプリで画面を切り替える場所として見慣れた形であり、水平メニューの見た目はリンクの並びに見える。
+- 主要な移動先は、メニューバーの下に置く `TabControl` のタブとして並べる。Windows のソフトで画面を切り替える場所として見慣れた形であり、水平メニューの見た目はリンクの並びに見える。
 - ハンバーガーメニューボタンとドロワーは使わない。ウィンドウの最小幅を、全てのタブが 1 行に収まる幅とする。
 
 ## 書体
 
-[tokens.md「書体」](../local-design-system/tokens.md#書体)の Noto フォントは同梱しなくてよい。
+[tokens.md](../local-design-system/tokens.md)「書体」の Noto フォントは同梱しなくてよい。
 
-- 本文と UI の書体の既定は `SystemFonts.MessageFontFamily` とする。日本語の Windows では Yu Gothic UI で、OS の他の画面と揃う。ユーザは[表示の設定](#表示の設定)で変えられる。
-- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md「文字スタイル」](../local-design-system/tokens.md#文字スタイル)に従う。
-- 同梱する場合は、[README.md「出典とライセンス」](../local-design-system/README.md#出典とライセンス)のとおり OFL の全文も同梱する。
+- 本文と UI の書体の既定は `SystemFonts.MessageFontFamily` とする。日本語の Windows では Yu Gothic UI で、OS の他の画面と揃う。ユーザは「表示の設定」で変えられる。
+- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md](../local-design-system/tokens.md)「文字スタイル」に従う。
+- 同梱する場合は、[README.md](../local-design-system/README.md)「出典とライセンス」のとおり OFL の全文も同梱する。
 
 ## 表示の設定
 
-対応規則：[rules.md「表示の設定を備える」](../rules.md#表示の設定を備える)、[rules.md「文字の倍率を備え、拡大しても破綻させない」](../rules.md#文字の倍率を備え拡大しても破綻させない)
+対応規則：[rules.md](../rules.md)「表示の設定を備える」、[rules.md](../rules.md)「文字の倍率を備え、拡大しても破綻させない」
 
-値と掛け方は [tokens.md「表示の設定」](../local-design-system/tokens.md#表示の設定) に従う。Windows の「テキストのサイズ」の設定は WPF の文字に反映されない。ディスプレイの拡大縮小（DPI）は全体を拡大するが、文字だけを大きくする手段にならない。そのため、どちらもアプリ内に設ける。
+値と掛け方は [tokens.md](../local-design-system/tokens.md)「表示の設定」に従う。Windows の「テキストのサイズ」の設定は WPF の文字に反映されない。ディスプレイの拡大縮小（DPI）は全体を拡大するが、文字だけを大きくする手段にならない。そのため、どちらもソフト内に設ける。
 
 - UI 倍率：ウィンドウの中身の根の要素に、`LayoutTransform` として `ScaleTransform` を掛ける。`RenderTransform` ではレイアウトが倍率を知らず、拡大した中身がウィンドウからはみ出す。ウィンドウの `MinWidth` と `MinHeight` にも倍率を掛ける。
 - `Popup`、`ContextMenu`、`ToolTip`、`ComboBox` のプルダウン、別の `Window` は根の要素とは別の視覚ツリーのため、根の `LayoutTransform` が届かない。それぞれの暗黙のスタイルで同じ `ScaleTransform` を掛ける。
 - 文字の大きさと密度：文字スタイルの大きさと行高を `double` のリソースとし、`DynamicResource` で参照する。設定を変えたら、密度の表の値に `font-scale` を掛けた値でリソースを差し替える。`StaticResource` で参照すると、起動後の差し替えが届かない。
 - 行高は `TextBlock.LineHeight` に、倍率ではなく大きさ × 行高の値（DIP）で渡し、`LineStackingStrategy="BlockLineHeight"` とする。既定の `MaxHeight` では、行高を書体の値より小さくできない。
 - 書体：一覧は `Fonts.SystemFontFamilies` から作り、`GlyphTypeface` の `CharacterToGlyphMap` に「あ」を持つ書体だけを出す。選んだ書体は `"選んだ書体, Yu Gothic UI"` のように既定の書体を後ろに並べて指定し、無い字形を既定の書体で表示する。
-- 設定は `Properties.Settings` 等、アプリの設定と同じ場所に保存し、次回の起動時に根の要素を表示する前に適用する。
+- 設定は `Properties.Settings` 等、ソフトの設定と同じ場所に保存し、次回の起動時に根の要素を表示する前に適用する。
 
 ## 影
 
@@ -57,21 +57,21 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 影を許可した要素（上部アプリ通知、ドロワー）では、文字を含まない背景だけの `Border` に `DropShadowEffect` を付け、その手前に文字を含む要素を重ねる。
 
-対応：[tokens.md「奥行き」](../local-design-system/tokens.md#奥行き)
+対応：[tokens.md](../local-design-system/tokens.md)「奥行き」
 
 ## ライト・ダークの切り替え
 
-対応規則：[rules.md「全要素に配色標準を適用する」](../rules.md#全要素に配色標準を適用する)
+対応規則：[rules.md](../rules.md)「全要素に配色標準を適用する」
 
 - 配色（色とブラシ）と外見（スタイル・テンプレート）は別の `ResourceDictionary` に分ける。外見の辞書の中に色を書くと、同じ辞書の中の `StaticResource` はビルド時に結び付き、差し替えが届かない。
 - 配色の辞書はライト用・ダーク用で同じキーを持たせ、起動時に選んだ方を、外見の辞書より先にコードで読み込む。`App.xaml` で配色と外見を並べて読み込むと、外見を読み込んだ時点で先の配色に結び付き、後から配色を差し替えてもスタイルに届かない。
-- 配色を起動中に切り替えるには、参照をすべて `DynamicResource` にする必要がある。起動時だけ切り替える場合は、その旨を設定欄に書く（[rules.md「再起動が必要な設定はその旨を示す」](../rules.md#再起動が必要な設定はその旨を示す)）。
+- 配色を起動中に切り替えるには、参照をすべて `DynamicResource` にする必要がある。起動時だけ切り替える場合は、その旨を設定欄に書く（[rules.md](../rules.md)「再起動が必要な設定はその旨を示す」）。
 - OS のアプリモードは、レジストリ `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` の `AppsUseLightTheme`（1 がライト）で読む。
 - 暗黙の `TextBlock` スタイルで文字色を指定すると、ボタン等の中に置いた `TextBlock` もその色に固定され、親（ボタン）の文字色を継がない。ダークでは本文色が白のため警告ボタンの白文字と見分けが付かず、ライトにして初めて気づく。親の文字色を継がせる `TextBlock` には、空のスタイルを明示して暗黙のスタイルを外す。
 
 ## ホバーの背景
 
-対応：[tokens.md「ボタン・入力欄」](../local-design-system/tokens.md#ボタン入力欄)の `color-hover-background`
+対応：[tokens.md](../local-design-system/tokens.md)「ボタン・入力欄」の `color-hover-background`
 
 ホバーの背景は置いた面の段階で値が変わる。部品のスタイルは面の段階を知らずに済むよう、次のように面の側から値を渡す。
 
@@ -96,9 +96,9 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 ## フォーカス表示
 
-対応規則：[rules.md「フォーカスをはっきり示す」](../rules.md#フォーカスをはっきり示す)
+対応規則：[rules.md](../rules.md)「フォーカスをはっきり示す」
 
-[tokens.md「フォーカス表示」](../local-design-system/tokens.md#フォーカス表示)の黄と黒の二重枠に代えて、次のとおりとする。
+[tokens.md](../local-design-system/tokens.md)「フォーカス表示」の黄と黒の二重枠に代えて、次のとおりとする。
 
 - クリックで選んだ要素にはフォーカス表示を出さず、Tab や矢印キーで移動したときだけ出す。`FocusVisualStyle` はキーボードでフォーカスが移ったときだけ描かれるため、フォーカス表示は `FocusVisualStyle` で付ける。
 - `FocusVisualStyle` は、`color-accent`、太さ 2 の枠を要素から 2 離して描く。既定は点線の枠のため、各部品の暗黙のスタイルで指定する。
@@ -113,34 +113,34 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 ## 視覚効果を減らす設定
 
-対応規則：[rules.md「OS の視覚効果を減らす設定に従う」](../rules.md#os-の視覚効果を減らす設定に従う)
+対応規則：[rules.md](../rules.md)「OS の視覚効果を減らす設定に従う」
 
 Windows の「アニメーション効果」は `SystemParameters.ClientAreaAnimation` で読む（オフで `false`）。
 
 ## ステータスバー
 
-対応規則：[rules.md「ステータスバーで現在の状態を示す」](../rules.md#ステータスバーで現在の状態を示す)
+対応規則：[rules.md](../rules.md)「ステータスバーで現在の状態を示す」
 
-- ステータスバーを使い、下部アプリ通知は使わない。表示は [common.md「ステータスバー」](common.md#ステータスバー) に従う。
+- ステータスバーを使い、下部アプリ通知は使わない。表示は [common.md](common.md)「ステータスバー」に従う。
 
 ## 元に戻す
 
-対応規則：[rules.md「操作を取り消せるようにする」](../rules.md#操作を取り消せるようにする)
+対応規則：[rules.md](../rules.md)「操作を取り消せるようにする」
 
-- `TextBox` は自分の Ctrl+Z / Ctrl+Y を持つ。戻せる履歴が無いときはキーが親まで届くため、ウィンドウで受けたキーをそのままアプリの「元に戻す」に回すと、入力中に意図せずデータが戻る。編集可能な入力欄にフォーカスがある間は、ショートカットからはアプリの「元に戻す」を実行しない（メニューからは実行できる）。
+- `TextBox` は自分の Ctrl+Z / Ctrl+Y を持つ。戻せる履歴が無いときはキーが親まで届くため、ウィンドウで受けたキーをそのままソフトの「元に戻す」に回すと、入力中に意図せずデータが戻る。編集可能な入力欄にフォーカスがある間は、ショートカットからはソフトの「元に戻す」を実行しない（メニューからは実行できる）。
 
-## 確認ポップアップ
+## 確認ダイアログ
 
-対応規則：[rules.md「確認ポップアップの初期フォーカスをボタンに置かない」](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)
+対応規則：[rules.md](../rules.md)「確認ダイアログの初期フォーカスをボタンに置かない」
 
 - `MessageBox` は使わない。ボタンの文言を変えられず、既定のボタンにフォーカスが置かれる。独自の `Window` を `ShowDialog()` で開く。
 - 見出しの `TextBlock` に `Focusable="True"` と `KeyboardNavigation.IsTabStop="False"` を付け、ウィンドウの `FocusManager.FocusedElement` に指定する。
 - 「キャンセル」側のボタンに `IsCancel="True"` を付け、Esc で閉じられるようにする。
-- `IsDefault` を付けると、フォーカスの位置によらず Enter でそのボタンが実行される。付ける場合は、取り消せない操作を実行しない側のボタンに限る（[rules.md](../rules.md#確認ポップアップの初期フォーカスをボタンに置かない)）。
+- `IsDefault` を付けると、フォーカスの位置によらず Enter でそのボタンが実行される。付ける場合は、取り消せない操作を実行しない側のボタンに限る（[rules.md](../rules.md)「確認ダイアログの初期フォーカスをボタンに置かない」）。
 
 ## ボタンの並び
 
-対応規則：[rules.md「ボタンは戻る側を左、進む側を右に並べる」](../rules.md#ボタンは戻る側を左進む側を右に並べる)
+対応規則：[rules.md](../rules.md)「ボタンは戻る側を左、進む側を右に並べる」
 
 - Tab の移動順は、見た目の位置ではなく XAML に書いた順になる。`DockPanel` で `DockPanel.Dock="Right"` の要素を先に書くと、右端にあるのに最初に選ばれる。並びは XAML の記述順を見た目の左から右と一致させ、端に寄せる要素は `Grid` の列で置く。
 
@@ -148,18 +148,18 @@ Windows の「アニメーション効果」は `SystemParameters.ClientAreaAnim
 
 `TabItem` のカスタムテンプレートでは、見出し用の `ContentPresenter` に必ず `ContentSource="Header"` を付ける。省略すると、ページ本体が見出し枠に描かれる。その結果、内側の `ScrollViewer` がスクロールできなくなるうえ、`FlowDocument` を含む場合はプロセスが落ちる（`try`/`catch` で捕捉できない）。
 
-## ウィンドウキャプチャで配信するアプリ
+## ウィンドウキャプチャで配信するソフト
 
-OBS 等のウィンドウキャプチャは対象ウィンドウ（HWND）だけを取り込むため、別ウィンドウとして生成される UI は配信に映らない。配信を前提とするアプリでは次に従う。
+OBS 等のウィンドウキャプチャは対象ウィンドウ（HWND）だけを取り込むため、別ウィンドウとして生成される UI は配信に映らない。配信を前提とするソフトでは次に従う。
 
-- `MessageBox`、`ContextMenu`、`ComboBox` のプルダウン、`Popup` は使わない。確認ポップアップ、上部アプリ通知、メニューはメインウィンドウ内の層に描く。
-- `ToolTip` も映らない（[rules.md「ツールチップだけに情報を持たせない」](../rules.md#ツールチップだけに情報を持たせない)）。
+- `MessageBox`、`ContextMenu`、`ComboBox` のプルダウン、`Popup` は使わない。確認ダイアログ、上部アプリ通知、メニューはメインウィンドウ内の層に描く。
+- `ToolTip` も映らない（[rules.md](../rules.md)「ツールチップだけに情報を持たせない」）。
 - `WindowStyle="None"` で標準の枠を消すと、タイトルバーに出していた情報（未保存の印等）はウィンドウ内に描かれない。必要な情報はウィンドウ内に描く。
 - ファイルダイアログは OS のウィンドウのため映らない。
 
 ## ラジオグループ
 
-定め：[components.md「ラジオグループ」](../local-design-system/components.md#ラジオグループ)
+定め：[components.md](../local-design-system/components.md)「ラジオグループ」
 
 WPF には該当する標準の部品が無いため、`RadioButton` のテンプレートを置き換えて作る。
 
@@ -168,7 +168,7 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 - 矢印キーは並びの容器の `PreviewKeyDown` で受け、次の有効な選択肢に `Focus()` と `IsChecked = true` を行う。`IsTabStop` が偽の選択肢を矢印キーの方向移動に任せると、移動先として扱われるかが保証されないため、自前で移す。
 - 外枠の `Border`（`color-border`、`radius-control`）は、子の背景を角丸で切り抜かない。両端の選択肢の背景には、外枠の丸みから枠の太さを引いた角丸を、外側の角にだけ付ける。
 - ホバーと押下は `IsMouseOver` / `IsPressed` のトリガーで、`IsChecked` が偽の間だけ変える。選択中の印（標準の丸）はテンプレートに描かない。
-- フォーカス表示は[フォーカス表示](#フォーカス表示)のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を上げる。
+- フォーカス表示は「フォーカス表示」のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を上げる。
 - `SystemParameters.HighContrast` が真の間は、選択中を `SystemColors.HighlightBrush` / `HighlightTextBrush` で塗る。
 - 高さは `size-control-sm` とする。
 - 縦一列は `UniformGrid Columns="1"` 等で縦に積み、区切り線を上の辺に、角の丸みを一番上と一番下の選択肢の外側に付ける。文字は左に寄せる。
