@@ -825,6 +825,26 @@ function setStorageStatus(extra) {
 
 /* ---- 編集 UI の生成 ---- */
 const fieldId = name => 'f' + name.replace(/[^a-z0-9]+/g, '-');
+const EXT_COLOR_NAMES = EXT_COLOR_GROUPS.flatMap(g => g[2]).map(f => f[0]);
+
+/* 独自拡張の色（リンク、反転面の操作等）は HEX で持つため、キーカラーの段階から作った値でも、段階を変えただけでは追従しない。
+ * 変える前の段階と同じ値の項目は、その段階を参照しているとみなして新しい値へ移す。どの段階を参照するかはプリセットで違うため、対応を固定しない。 */
+function setKeySteps(next) {
+  const before = { ...state.tokens }, moved = [];
+  for (const [keyName, value] of Object.entries(next)) {
+    const old = before[keyName];
+    if (old === value) continue;
+    for (const name of EXT_COLOR_NAMES) {
+      if (before[name] === old && !moved.includes(name)) { state.tokens[name] = value; moved.push(name); }
+    }
+    state.tokens[keyName] = value;
+  }
+  for (const name of moved) {
+    const id = fieldId(name), v = state.tokens[name];
+    $('#' + id + '-pick').value = v; $('#' + id + '-hex').value = v;
+  }
+}
+const setColor = (name, v) => { if (name.startsWith('--color-key-')) setKeySteps({ [name]: v }); else state.tokens[name] = v; };
 
 function buildEditorGroup(host, groups, isNum) {
   for (const [title, note, fields] of groups) {
@@ -857,10 +877,10 @@ function onFieldInput(e) {
   const el = e.target, name = el.dataset.name; if (!name) return;
   const id = fieldId(name), err = $('#' + id + '-err');
   if (el.type === 'color') {
-    const v = upper(el.value); state.tokens[name] = v; $('#' + id + '-hex').value = v; err.textContent = ''; update();
+    const v = upper(el.value); setColor(name, v); $('#' + id + '-hex').value = v; err.textContent = ''; update();
   } else if (el.classList.contains('ui-hex')) {
     let v = el.value.trim(); if (/^[0-9A-Fa-f]{6}$/.test(v)) v = '#' + v;
-    if (HEX_RE.test(v)) { v = upper(v); state.tokens[name] = v; $('#' + id + '-pick').value = v; err.textContent = ''; el.removeAttribute('aria-invalid'); update(); }
+    if (HEX_RE.test(v)) { v = upper(v); setColor(name, v); $('#' + id + '-pick').value = v; err.textContent = ''; el.removeAttribute('aria-invalid'); update(); }
     else { err.textContent = '#RRGGBB 形式（例：#7F6DF2）で入力してください。'; el.setAttribute('aria-invalid', 'true'); }
   } else if (el.type === 'range' || el.type === 'number') {
     const [, , min, max, step] = NUM_SPECS.find(s => s[0] === name);
@@ -1235,7 +1255,7 @@ function init() {
   $('#keyGenerate').addEventListener('click', () => {
     let v = $('#keyBase').value.trim(); if (/^[0-9A-Fa-f]{6}$/.test(v)) v = '#' + v;
     if (!HEX_RE.test(v)) { $('#keyBase-err').textContent = '#RRGGBB 形式（例：#7F6DF2）で入力してください。'; return; }
-    Object.assign(state.tokens, generateKeyScale(upper(v)));
+    setKeySteps(generateKeyScale(upper(v)));
     syncEditor(); syncBase(upper(v)); update();
     toast('キーカラーの 13 段階を生成しました。');
   });
