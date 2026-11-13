@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：実装（WPF）"
-date: 2026-11-11
+date: 2026-11-13
 ---
 
 WPF 固有の実装上の取り決めを記す。プラットフォームに依存しない事項は [common.md](common.md) に従う。
@@ -187,3 +187,59 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 - `SystemParameters.HighContrast` が真の間は、選択中を `SystemColors.HighlightBrush` / `HighlightTextBrush` で塗る。
 - 高さは `size-control-sm` とする。
 - 縦一列は `UniformGrid Columns="1"` 等で縦に積み、区切り線を上の辺に、角の丸みを一番上と一番下の選択肢の外側に付ける。文字は左に寄せる。
+
+## 上部アプリ通知
+
+定め：[common.md](common.md)「ステータスバー」、[tokens.md](../local-design-system/tokens.md)「上部アプリ通知」。見た目は Web の見本 [toast](../local-design-system/studio/extension/components/transient/toast.html) に揃える。
+
+- メインウィンドウの根の `Grid` の最前面に、右上に寄せた `ItemsControl` を重ねて置く。`Popup` や別の `Window` にしない。別の視覚ツリーになり、UI 倍率が届かず、ウィンドウを動かしても付いてこない。通知の無い間は `ItemsControl` が操作を奪わないよう、項目の無い領域は `IsHitTestVisible="False"` とし、項目だけが受ける。
+- 位置はメニューバーとタブの下端から `space-16`、右端から `space-16` とする。ステータスバーに重ねない。幅は 400 とし、ウィンドウが狭い場合は左右の余白を除いた幅まで縮める。
+- 項目は `Grid` の 3 列（アイコン 24、本文、閉じるボタン）とする。左端に `color-notification-*` の太さ 6 の帯、残りの 3 辺に `color-border` の枠を引き、右側の角だけ `radius-card` で丸める。面は `color-surface-2` とし、ホバーの背景は「ホバーの背景」のとおり段階 2 の値を面から渡す。
+- 影は「影」のとおり、文字を含まない背景の `Border` に `DropShadowEffect` を付け、その手前に本文を重ねる。`elevation-overlay` の 2 つの影は `DropShadowEffect` を 2 枚の `Border` に分けて付ける。
+- アイコンは [glossary.md](glossary.md)「ノティフィケーションアイコン」のものを `color-notification-*` で塗る。題名は太字、本文は通常の太さとし、どちらも `TextWrapping="Wrap"` とする。
+- 操作のボタン（「Box に接続し直す」等）は、本文の下に下線付きの `color-link` の文字のボタンとして置く。閉じるボタンは `close` のアイコンのボタンとし、`AutomationProperties.Name` を「通知を閉じる」とする。操作範囲は 44 とする。
+- 積み方：新しいものを下に足し、最大 3 件とする。超えたら古いものから消す。
+- 消し方：`T` は表示から一定時間で消す。ポインターが載っている間とキーボードのフォーカスがある間は時間を止め、離れたら残りの時間から再開する。`A` は時間では消さない。
+- 出現と消失は、`duration-normal` で上から 8 下りながら現れ、上へ 8 上がりながら消える（[rules.md](../rules.md)「オーバーレイ要素は出てきた方向に消す」）。「視覚効果を減らす設定」が有効な間は、アニメーション無しで出し入れする。
+- フォーカス：出したときにフォーカスを移さない。通知を閉じたときにフォーカスが通知の中にあった場合は、通知を出す前にフォーカスがあった要素へ戻す。Tab の移動順では、ウィンドウの中身の後に置く。
+- Esc：フォーカスが通知の中にあるときは、その通知を閉じる。ダイアログ等の手前のものが無く、フォーカスが通知の外にあるときは、最も新しい通知を閉じる（[rules.md](../rules.md)「Esc で手前のものから閉じる」）。
+- 読み上げ：項目の根に `AutomationProperties.LiveSetting` を設け、`ERR` は `Assertive`、それ以外は `Polite` とする。出したときに `AutomationPeer.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged)` を呼ぶ。
+- 高コントラストモードでは、帯を図の色とし、影を付けない。
+
+## 空の状態
+
+定め：[rules.md](../rules.md)「空の画面では次にすることを示す」。見た目は Web の見本 [empty-state](../local-design-system/studio/extension/components/empty-state/empty-state.html) に揃える。
+
+- 一覧や詳細の領域の中に置く `Border` とし、枠を `color-border`、太さ 2 の破線（`Rectangle` の `StrokeDashArray`）で描き、角を `radius-card` で丸める。`Border` は破線を描けないため、背面に `Rectangle` を重ねる。
+- 中身は縦に中央揃えで、アイコン（48）、見出し（太字）、本文、ボタンの順に並べる。間は `space-16` とする。文字は `color-text`、アイコンは `color-text-secondary` とし、文字は中央揃えで折り返す。
+- ボタンは、次にすることの操作（「薬を追加」等）がある場合だけ置き、主ボタンの見た目とする。
+- 一覧の `ListBox` 等が空のときは、`ListBox` を隠してこの部品に置き換えるのではなく、`ListBox` のテンプレートの中で項目が 0 件のときに重ねて出す。Tab の移動順と読み上げの位置が変わらない。
+- 見出しの `TextBlock` を `AutomationProperties.HeadingLevel` の見出しとし、読み上げで空である理由から読まれるようにする。
+
+## 警告ボタン
+
+定め：[rules.md](../rules.md)「確認ダイアログのボタンには行為を書く」、[tokens.md](../local-design-system/tokens.md)「ボタン・入力欄」の `color-destructive*`。
+
+- 主ボタン・枠のボタンのスタイルを `BasedOn` で継ぎ、色だけを差し替える。塗りの版は `color-destructive` / `-hover` / `-active` と文字 `color-on-destructive`、枠の版は `color-destructive-outline*` とする。形・大きさ・フォーカス表示は継いだスタイルのままとする。
+- 塗りの版は、確認ダイアログで破壊的な操作を確定するボタン（「削除する」等）に使う。画面に置く破壊的な操作（詳細の「薬を削除」等）は枠の版とする。画面上で塗りの赤が並ぶと、主操作より目立つため。
+- ボタンの中の `TextBlock` は、「ライト・ダークの切り替え」のとおり暗黙のスタイルを外し、ボタンの文字色を継がせる。
+- 高コントラストモードでは、通常のボタンと同じく図と地で示す。色だけで警告を示さないよう、文言に行為（「削除する」）を書く。
+
+## 状態インジケーター
+
+定め：[rules.md](../rules.md)「色だけで情報を表さない」。見た目は Web の見本 [status-indicator](../local-design-system/studio/extension/components/status-indicator/status-indicator.html) に揃える。
+
+- アイコン（24）と文字（太字）を横に並べた `StackPanel` とし、間は `space-8` とする。状態は文字で必ず示し、アイコンの形と色は補助とする。
+- アイコンと色は次のとおりとする。アイコンは見本の SVG を `Path` に写し、穴の部分は置いた面の色で塗る。
+
+| 状態 | アイコン | 色 |
+|---|---|---|
+| 成功（同期済み、稼働中） | 塗りの丸にチェック | `color-notification-success` |
+| 処理中（同期中） | 破線の丸 | `color-accent` |
+| 警告 | 三角に感嘆符 | `color-notification-warning` |
+| エラー | 八角形に × | `color-notification-error` |
+| 中立（停止、未接続） | 塗りの丸に一時停止 | `color-neutral-fill` |
+
+- 処理中の破線の丸は回さない。回る動きはスピナーと紛れ、進捗があるように見える。
+- ステータスバーの常設欄に置く場合は、[common.md](common.md)「ステータスバー」の常設欄（`P`）の表示として使う。操作できる要素にしない（[rules.md](../rules.md)「ステータスバーで現在の状態を示す」）。
+- 状態が変わったときは、文字を読み上げに伝える（`LiveSetting="Polite"`）。

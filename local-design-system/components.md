@@ -1,6 +1,6 @@
 ---
 title: "UIガイドライン：部品"
-date: 2026-11-11
+date: 2026-11-13
 ---
 
 ## 位置づけ
@@ -40,14 +40,14 @@ DADS の部品は、ここに無いものもそのまま使う。HTML で作る�
 | 検索ボックス | 検索対象の選択と語の入力。狭い幅では縦に積む | [search-box](studio/extension/components/search-box/search-box.html) | 未定 | 未定 |
 | ステータスバー | 現在の状態と通知（[rules.md](../rules.md)「ステータスバーで現在の状態を示す」、[common.md](../implementation/common.md)「ステータスバー」） | [statusbar](studio/extension/components/statusbar/statusbar.html) | 下部アプリ通知で代える（[android.md](../implementation/android.md)「ステータスバー」） | 使う（[wpf.md](../implementation/wpf.md)「ステータスバー」） |
 | 下部アプリ通知 | 縦に狭い画面でステータスバーの代わり | [snackbar](studio/extension/components/transient/snackbar.html) | [android.md](../implementation/android.md)「ステータスバー」 | 使わない |
-| 上部アプリ通知 | ボタンの要る通知。ステータスバーと組み合わせる | [toast](studio/extension/components/transient/toast.html) | 使わない | 未定 |
+| 上部アプリ通知 | ボタンの要る通知。ステータスバーと組み合わせる | [toast](studio/extension/components/transient/toast.html) | 使わない | [wpf.md](../implementation/wpf.md)「上部アプリ通知」 |
 | 固定配置ボタン | 画面で最も典型的な操作 | 無し | [android.md](../implementation/android.md)「固定配置ボタン」 | 未定 |
-| 状態インジケーター | 稼働中、同期中等の状態 | [status-indicator](studio/extension/components/status-indicator/status-indicator.html) | 未定 | 未定 |
+| 状態インジケーター | 稼働中、同期中等の状態 | [status-indicator](studio/extension/components/status-indicator/status-indicator.html) | 未定 | [wpf.md](../implementation/wpf.md)「状態インジケーター」 |
 | バッジ | 件数、未読 | [badge](studio/extension/components/badge/badge.html) | 未定 | 未定 |
 | スケルトン | 読み込み中の場所取り | [skeleton](studio/extension/components/skeleton/skeleton.html) | 未定 | 未定 |
-| 空の状態 | 次にすることを示す（[rules.md](../rules.md)「空の画面では次にすることを示す」） | [empty-state](studio/extension/components/empty-state/empty-state.html) | 未定 | 未定 |
+| 空の状態 | 次にすることを示す（[rules.md](../rules.md)「空の画面では次にすることを示す」） | [empty-state](studio/extension/components/empty-state/empty-state.html) | 未定 | [wpf.md](../implementation/wpf.md)「空の状態」 |
 | ボタンの配置 | 主操作とキャンセルの並び（[rules.md](../rules.md)「ボタンは戻る側を左、進む側を右に並べる」） | [actions](studio/extension/components/actions/actions.html) | 未定 | [wpf.md](../implementation/wpf.md)「ボタンの並び」 |
-| 警告ボタン | 破壊的な操作 | [destructive-button](studio/extension/components/destructive-button/destructive-button.html) | 未定 | 未定 |
+| 警告ボタン | 破壊的な操作 | [destructive-button](studio/extension/components/destructive-button/destructive-button.html) | 未定 | [wpf.md](../implementation/wpf.md)「警告ボタン」 |
 | タグ、本文のインライン要素、記事のメタ情報、コードブロック、コラム、前後の記事 | 文書サイトの記事 | [tag](studio/extension/components/tag/tag.html) ほか | 使わない | 使わない |
 
 ## ラジオグループ
