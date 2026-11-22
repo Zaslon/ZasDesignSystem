@@ -194,7 +194,7 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 
 - メインウィンドウの根の `Grid` の最前面に、右上に寄せた `ItemsControl` を重ねて置く。`Popup` や別の `Window` にしない。別の視覚ツリーになり、UI 倍率が届かず、ウィンドウを動かしても付いてこない。通知の無い間は `ItemsControl` が操作を奪わないよう、項目の無い領域は `IsHitTestVisible="False"` とし、項目だけが受ける。
 - 位置はメニューバーとタブの下端から `space-16`、右端から `space-16` とする。ステータスバーに重ねない。幅は 400 とし、ウィンドウが狭い場合は左右の余白を除いた幅まで縮める。
-- 項目は `Grid` の 3 列（アイコン 24、本文、閉じるボタン）とする。左端に `color-notification-*` の太さ 6 の帯、残りの 3 辺に `color-border` の枠を引き、右側の角だけ `radius-card` で丸める。面は `color-surface-2` とし、ホバーの背景は「ホバーの背景」のとおり段階 2 の値を面から渡す。
+- 項目は `Grid` の 3 列（アイコン 24、本文、閉じるボタン）とする。左端に `color-notification-*` の太さ 6 の帯、残りの 3 辺に `color-border` の枠を引き、角は丸めない。面は `color-surface-2` とし、ホバーの背景は「ホバーの背景」のとおり段階 2 の値を面から渡す。
 - 影は「影」のとおり、文字を含まない背景の `Border` に `DropShadowEffect` を付け、その手前に本文を重ねる。`elevation-overlay` の 2 つの影は `DropShadowEffect` を 2 枚の `Border` に分けて付ける。
 - アイコンは [glossary.md](glossary.md)「ノティフィケーションアイコン」のものを `color-notification-*` で塗る。題名は太字、本文は通常の太さとし、どちらも `TextWrapping="Wrap"` とする。
 - 操作のボタン（「Box に接続し直す」等）は、本文の下に下線付きの `color-link` の文字のボタンとして置く。閉じるボタンは `close` のアイコンのボタンとし、`AutomationProperties.Name` を「通知を閉じる」とする。操作範囲は 44 とする。
