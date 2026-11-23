@@ -1,0 +1,4 @@
+# build.mjs は dads/ を SOURCE.json のハッシュと照合し、ソースの文字列をそのまま design-studio.html に埋め込む。
+# OS の改行変換が入ると、検査に落ちるか生成物が変わるため、LF に固定する。
+design-system/studio/** text=auto eol=lf
+design-system/studio/dads/** -text

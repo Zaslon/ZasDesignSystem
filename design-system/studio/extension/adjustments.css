@@ -10,25 +10,133 @@ html {
   font-size: calc(var(--sw-ui-scale) * 100%);
 }
 
-/* DADS は寸法ごとに 8 / 6 / 4 と丸みを変えるが、tokens.md は部品の種類ごとに 1 つの値とする。
- * corner-shape に対応しないブラウザは指定を無視し、同じ値の円弧で描く。tokens.md「角の丸み」が定める代わりの表示である。 */
+/* tokens.md「角の丸み」は円以外の角をすべて超楕円にする。DADS は部品ごとに丸みを書くため、全要素に指定して円だけ戻す。
+ * 丸めていない角には効かないので、全要素に指定しても形は変わらない。独自の部品も ext 層からこの指定を受け継ぐ。
+ * corner-shape に対応しないブラウザは指定を無視し、同じ値の円弧で描く。tokens.md が定める代わりの表示である。 */
+*,
+::before,
+::after {
+  corner-shape: squircle;
+}
+
+/* 50% や 9999 で丸めた円と長丸。超楕円にすると角の取れた四角になる。漏れは build.mjs が検出する。 */
+.dads-accordion__icon,
+.dads-calendar__date,
+.dads-file-upload__file-marker::before,
+.dads-page-navigation__arrow-button,
+.dads-radio__radio,
+.dads-radio__input,
+.dads-radio__input::before,
+.dads-step-navigation__number,
+.dads-step-navigation__state-icon,
+.dads-switch-on-off__button,
+.dads-switch-on-off__track,
+.dads-switch-on-off__thumb {
+  corner-shape: round;
+}
+
+/* DADS は部品や寸法ごとに 16 / 8 / 6 / 4 と丸みを変えるが、tokens.md は部品の種類ごとに 1 つの値とする。
+ * フォーカス表示だけの 4 とチェックボックスの比率は、部品の面ではないため DADS のままにする。 */
 .dads-button,
 .dads-input-text__input,
 .dads-textarea__textarea,
-.dads-select__select {
+.dads-select__select,
+.dads-date-picker__inputs,
+.dads-date-picker__input,
+.dads-date-picker__separated-input,
+.dads-date-picker__calendar-button,
+.dads-menu-list-box__opener,
+.dads-search-box__input > input,
+.dads-search-box__detail,
+.dads-hamburger-menu-button,
+.dads-hamburger-menu-icon-button,
+.dads-modal-dialog__close,
+.dads-notification-banner__close,
+.dads-notification-banner__mobile-close,
+.dads-emergency-banner__button,
+.dads-table__action,
+.dads-menu-list__item[data-type="standard"],
+.dads-card-example-2__function > button,
+.dads-card-example-4__function button,
+.dads-card-example-6__checkbox {
   border-radius: var(--sw-radius-control);
-  corner-shape: squircle;
 }
 
-.dads-chip-label {
+/* 検索欄は、区分の選択と入力欄を 1 つの枠に見せるため、接する側を丸めない。 */
+.dads-search-box__select > select {
+  border-radius: var(--sw-radius-control) 0 0 var(--sw-radius-control);
+}
+
+.dads-search-box__input:not(:first-child) > input {
+  border-radius: 0 var(--sw-radius-control) var(--sw-radius-control) 0;
+}
+
+/* 枠の内側に白い線を重ねている。線の太さだけ小さくして、ボタンの角と平行にする。 */
+.dads-emergency-banner__button::after {
+  border-radius: max(0px, var(--sw-radius-control) - 2px);
+}
+
+@media (min-width: 48rem) {
+  .dads-emergency-banner__button::after {
+    border-radius: max(0px, var(--sw-radius-control) - 4px);
+  }
+}
+
+@media (forced-colors: active) {
+  .dads-emergency-banner__button::after {
+    border-radius: max(0px, var(--sw-radius-control) - 4px);
+  }
+}
+
+/* このカードのボタンは、カードの下端に沿わせるため角を持たない。上の .dads-button の指定から戻す。 */
+.dads-card-example-4 .dads-button {
+  border-radius: 0;
+}
+
+.dads-chip-label,
+.dads-form-control-label__status,
+.dads-card-example-5__image-label {
   border-radius: var(--sw-radius-chip);
-  corner-shape: squircle;
 }
 
 .dads-modal-dialog__dialog,
-.dads-notification-banner[data-style="standard"] {
+.dads-notification-banner[data-style="standard"],
+.dads-card-example-5,
+.dads-card-example-6,
+.dads-resource-list[data-style="frame"],
+.dads-date-picker__calendar-popover,
+.dads-file-upload__drop-area,
+.dads-progress-indicator[data-type="stacked-underlay"] {
   border-radius: var(--sw-radius-card);
-  corner-shape: squircle;
+}
+
+/* 右側は一覧のスクロールバーに接するため、DADS のとおり丸めない。 */
+.dads-menu-list-box__popup {
+  border-radius: var(--sw-radius-card) 0 0 var(--sw-radius-card);
+}
+
+/* カードの枠の内側に収まる画像とリンク。枠の太さ 1px だけ小さくする。 */
+.dads-card-example-5__link:any-link,
+.dads-card-example-5__image-img,
+.dads-card-example-6__image-img {
+  border-radius: max(0px, var(--sw-radius-card) - 1px) max(0px, var(--sw-radius-card) - 1px) 0 0;
+}
+
+/* つまみはブラウザが角に描くため、角丸を大きくすると角の線と重なる。ブラウザのつまみを透明にし、角丸に応じて内側へずらして描き直す。
+ * つまみを掴める範囲は角に残るが、描いた位置と重なる。::-webkit-resizer を持たないブラウザでは、ブラウザのつまみのままにする。 */
+@supports selector(::-webkit-resizer) {
+  .dads-textarea__textarea::-webkit-resizer {
+    background: transparent;
+  }
+
+  .dads-textarea__textarea:not(:read-only) {
+    --_grip: linear-gradient(135deg, transparent calc(50% - 0.5px), var(--color-neutral-solid-gray-600) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    --_grip-inset: calc(var(--sw-radius-control) * 0.3);
+    background-image: var(--_grip), var(--_grip);
+    background-repeat: no-repeat;
+    background-size: calc(10 / 16 * 1rem) calc(10 / 16 * 1rem), calc(5 / 16 * 1rem) calc(5 / 16 * 1rem);
+    background-position: right var(--_grip-inset) bottom var(--_grip-inset);
+  }
 }
 
 /*

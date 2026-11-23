@@ -60,9 +60,11 @@ for (const key of extensionFiles.filter((p) => p.endsWith('.css'))) {
   }
 
   if (isAdjustment) {
-    for (const m of css.matchAll(/([^{}]+)\{/g)) {
+    for (const m of css.matchAll(/([^{}]+)\{(?=([^{}]*))/g)) {
       const selector = m[1].trim();
       if (selector.startsWith('@') || selector === 'html') continue;
+      // 角の形は部品ではなく全体の規則のため、全要素への指定を許す。ほかの宣言は混ぜさせない。
+      if (selector.replace(/\s+/g, '') === '*,::before,::after' && m[2].trim() === 'corner-shape: squircle;') continue;
       for (const part of selector.split(',')) {
         if (!/\.dads-|:where\(a\)/.test(part)) errors.push(`${key}: 「${part.trim()}」は DADS の部品を指していません。新しい部品は components/ に置いてください。`);
       }
@@ -78,6 +80,24 @@ for (const key of extensionFiles.filter((p) => p.endsWith('.css'))) {
     errors.push(`${key}: .dads-* を指定しています。DADS の部品の上書きは adjustments.css にだけ書けます。`);
   }
 }
+/* ---- 検査：DADS の円と長丸は、調整層が全体に指定する超楕円から戻す ---- */
+{
+  const adjust = stripComments(await readText('extension/adjustments.css'));
+  const roundSelectors = new Set(
+    [...adjust.matchAll(/([^{}]+)\{[^{}]*corner-shape:\s*round/g)].flatMap((m) => m[1].split(',').map((s) => s.trim())),
+  );
+  for (const key of (await walk('dads')).filter((p) => p.endsWith('.css'))) {
+    for (const m of stripComments(await readText(key)).matchAll(/([^{}]+)\{[^{}]*border-radius:\s*(?:50%|51%|calc\(9999\b)/g)) {
+      for (const part of m[1].split(',')) {
+        // 状態や親の条件を除いた、形を持つ要素のクラス名で照合する。
+        const cls = part.match(/\.dads-[\w-]+(?=[^.]*$)/)?.[0];
+        const pseudo = part.match(/(::(?:before|after))\s*$/)?.[1] ?? '';
+        if (cls && !roundSelectors.has(cls + pseudo)) errors.push(`${key}: 「${part.trim()}」は円です。adjustments.css で ${cls + pseudo} を corner-shape: round に戻してください。`);
+      }
+    }
+  }
+}
+
 for (const key of extensionFiles.filter((p) => p.startsWith('extension/patterns/') && p.endsWith('.css'))) {
   errors.push(`${key}: パターンは独自の CSS を持てません。必要なら components/ に部品を作ってください。`);
 }
