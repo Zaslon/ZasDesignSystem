@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Studio v/*__VERSION__*/</title>
+<!--
+  Design Studio v/*__VERSION__*/
+  生成物です。編集は design-system/studio/ で行い、node build.mjs で生成し直してください。
+
+  デジタル庁「デザインシステム コード例（HTML版）」のコードを改変せずに含みます。
+  https://github.com/digital-go-jp/design-system-example-components-html
+  (/*__TAG__*/, commit /*__COMMIT__*/, /*__COMMIT_DATE__*/)
+  Copyright (c) 2025 デジタル庁 / MIT License（全文は画面末尾「出典・ライセンス」に表示）
+-->
+<style>
+/*__UI_CSS__*/
+</style>
+</head>
+<body>
+
+<header class="ui-header">
+  <h1>Design Studio v/*__VERSION__*/</h1>
+  <span class="ui-storage" id="storageStatus"></span>
+  <div class="ui-actions">
+    <button type="button" class="ui-btn ui-btn--onDark" id="btnImport">読込</button>
+    <button type="button" class="ui-btn ui-btn--onDark" id="btnReset">リセット</button>
+    <button type="button" class="ui-btn ui-btn--onDark" id="btnExport">エクスポート</button>
+  </div>
+</header>
+
+<div class="ui-layout">
+  <aside class="ui-side" aria-label="表示モードとトークン編集">
+    <div class="ui-rg ui-side__mode" role="radiogroup" aria-labelledby="modeLegend" id="modeSeg">
+      <span class="ui-rg__legend" id="modeLegend">表示モード</span>
+      <span class="ui-rg__options">
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="mode" value="light" checked><span class="ui-rg__label">ライト</span></label>
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="mode" value="dark"><span class="ui-rg__label">ダーク</span></label>
+      </span>
+    </div>
+    <h2 class="ui-side__heading"><span class="ui-origin" data-origin="dads">DADS</span> のトークンの値</h2>
+    <fieldset class="ui-group">
+      <legend>キーカラーの生成</legend>
+      <div class="ui-gen">
+        <label for="keyBase">基準色</label>
+        <input type="color" id="keyBasePick" aria-label="基準色（色を選択）">
+        <input type="text" class="ui-hex" id="keyBase" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="keyBase-err">
+        <button type="button" class="ui-btn" id="keyGenerate">13 段階を生成する</button>
+        <span class="ui-err" id="keyBase-err" aria-live="polite"></span>
+      </div>
+    </fieldset>
+    <div id="dadsFields"></div>
+
+    <h2 class="ui-side__heading"><span class="ui-origin" data-origin="extension">独自拡張</span> のトークンの値</h2>
+    <div id="extFields"></div>
+  </aside>
+
+  <main class="ui-main" id="main">
+    <p class="ui-section ui-msg" id="refNote">この画面は、このデザインシステムの部品の見本を並べ、トークンの値を調整して書き出すためのツールです。ソフトの色を決めるときの参照先ではありません。ソフトの色は、そのソフトのリポジトリにあるトークン、無ければ tokens.md の役割のトークンを参照して決めます。見本や「色の段階」から色を拾わないでください。</p>
+    <div class="ui-toolbar">
+      <label class="ui-sr" for="search">見本を検索</label>
+      <input id="search" class="ui-text ui-search" type="search" placeholder="検索（名前・トークン名）">
+      <div class="ui-rg" role="radiogroup" aria-labelledby="originLegend" id="originSeg">
+        <span class="ui-rg__legend" id="originLegend">由来</span>
+        <span class="ui-rg__options">
+          <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="origin" value="all" checked><span class="ui-rg__label">すべて</span></label>
+          <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="origin" value="dads"><span class="ui-rg__label">DADS</span></label>
+          <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="origin" value="pattern"><span class="ui-rg__label">組み合わせ</span></label>
+          <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="origin" value="extension"><span class="ui-rg__label">独自拡張</span></label>
+        </span>
+      </div>
+      <div class="ui-rg" role="radiogroup" aria-labelledby="catLegend" id="catSeg">
+        <span class="ui-rg__legend" id="catLegend">カテゴリ</span>
+        <span class="ui-rg__options" id="catOptions"></span>
+      </div>
+    </div>
+    <div class="ui-toolbar">
+      <label class="ui-check"><input type="checkbox" id="toggleAdjust"> DADS の部品に調整層（adjustments.css）を適用する</label>
+      <div class="ui-rg" role="radiogroup" aria-labelledby="widthLegend" id="widthSeg">
+        <span class="ui-rg__legend" id="widthLegend">見本の表示幅</span>
+        <span class="ui-rg__options">
+          <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="width" value="" checked><span class="ui-rg__label">自動</span></label>
+          <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="width" value="360"><span class="ui-rg__label">360px</span></label>
+          <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="width" value="768"><span class="ui-rg__label">768px</span></label>
+        </span>
+      </div>
+    </div>
+
+    <details class="ui-section" id="swatchSection">
+      <summary>色の段階</summary>
+      <div class="ui-scroll" id="swatches"></div>
+    </details>
+
+    <details class="ui-section" id="contrastSection">
+      <summary id="contrastSummary">コントラスト（状態別）</summary>
+      <p class="ui-msg" id="contrastMode"></p>
+      <div class="ui-scroll" id="contrast"></div>
+    </details>
+
+    <div id="cards"></div>
+    <p class="ui-empty" id="emptyMsg" hidden>該当する見本がありません。</p>
+
+    <section class="ui-section ui-license" aria-labelledby="licTitle">
+      <h2 id="licTitle">出典・ライセンス</h2>
+      <p>デザイン資料：デジタル庁デザインシステム（https://design.digital.go.jp/dads/）を参照。</p>
+      <p>公式コード：digital-go-jp/design-system-example-components-html（https://github.com/digital-go-jp/design-system-example-components-html）/*__TAG__*/（commit /*__COMMIT__*/、/*__COMMIT_DATE__*/）の CSS、JavaScript、HTML、画像を改変せずに同梱。見本への組み込み時に、単体で開くための外部フォントとポリフィルの読み込みを除き、アイコンを Material Symbols（Google、Apache License 2.0）に差し替えている。</p>
+      <p>独自拡張（接頭辞 sw-）は DADS のコードではなく、デジタル庁が作成したものでもない。</p>
+      <pre id="licenseText"></pre>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlgImport" class="ui-dialog" aria-labelledby="imp-t">
+  <div class="ui-dialog__inner">
+    <h2 id="imp-t">JSON を読み込む</h2>
+    <div class="ui-field"><label for="impFile">ファイルを選択</label><input id="impFile" type="file" accept=".json,application/json"></div>
+    <div class="ui-field"><label for="impText">または貼り付け</label><textarea id="impText" spellcheck="false"></textarea></div>
+    <ul class="ui-errors" id="impErrors" role="alert"></ul>
+    <p class="ui-msg" id="impNotes"></p>
+    <div class="ui-dialog__actions">
+      <button type="button" class="ui-btn" id="impCancel">キャンセル</button>
+      <button type="button" class="ui-btn ui-btn--primary" id="impApply">検証して読み込む</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="dlgExport" class="ui-dialog" aria-labelledby="exp-t">
+  <div class="ui-dialog__inner">
+    <h2 id="exp-t">エクスポート</h2>
+    <div class="ui-rg" role="radiogroup" aria-labelledby="expLegend" id="expSeg">
+      <span class="ui-rg__legend" id="expLegend">形式</span>
+      <span class="ui-rg__options">
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="expfmt" value="json" checked><span class="ui-rg__label">JSON</span></label>
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="expfmt" value="theme"><span class="ui-rg__label">テーマ（値のみ）</span></label>
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="expfmt" value="extension"><span class="ui-rg__label">独自拡張</span></label>
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="expfmt" value="bundle"><span class="ui-rg__label">CSS 一式</span></label>
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="expfmt" value="web"><span class="ui-rg__label">Web 用</span></label>
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="expfmt" value="md"><span class="ui-rg__label">Markdown</span></label>
+        <label class="ui-rg__option"><input class="ui-rg__input" type="radio" name="expfmt" value="mdAppendix"><span class="ui-rg__label">Markdown（付録）</span></label>
+      </span>
+    </div>
+    <p class="ui-msg" id="expHint"></p>
+    <label class="ui-sr" for="expText">プレビュー</label>
+    <textarea id="expText" readonly spellcheck="false"></textarea>
+    <p class="ui-msg" id="expMsg" role="status"></p>
+    <div class="ui-dialog__actions">
+      <button type="button" class="ui-btn" id="expClose">閉じる</button>
+      <button type="button" class="ui-btn" id="expCopy">コピー</button>
+      <button type="button" class="ui-btn ui-btn--primary" id="expDownload">ダウンロード</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="dlgReset" class="ui-dialog" aria-labelledby="rst-t" aria-describedby="rst-d">
+  <form method="dialog" class="ui-dialog__inner">
+    <h2 id="rst-t">default.md の値に戻しますか？</h2>
+    <p id="rst-d" class="ui-msg">編集中の内容はすべて失われ、取り消せません。必要なら先にエクスポートしてください。</p>
+    <div class="ui-dialog__actions">
+      <button class="ui-btn" value="cancel" autofocus>キャンセル</button>
+      <button class="ui-btn ui-btn--primary" value="reset">初期値に戻す</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="ui-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="bundle">/*__BUNDLE__*/</script>
+<script>
+/*__TOOL_JS__*/
+</script>
+</body>
+</html>

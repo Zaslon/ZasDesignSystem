@@ -3,7 +3,7 @@ title: "UIガイドライン：実装（共通）"
 date: 2026-11-12
 ---
 
-プラットフォームに依存しない実装上の取り決めを記す。プラットフォーム固有の事項は、必要に応じて android.md / wpf.md / web.md 等に分けて記す。ソフト固有の用語は、ソフトのリポジトリの `docs/glossary.md` に記す（[rules.md](../rules.md)「用語を統一する」）。色や寸法の値は [local-design-system/tokens.md](../local-design-system/tokens.md) に定める。ソフトのリポジトリにトークンがある場合は、そちらを優先する（[local-design-system/README.md](../local-design-system/README.md)「トークンの参照先」）。
+プラットフォームに依存しない実装上の取り決めを記す。プラットフォーム固有の事項は、必要に応じて android.md / wpf.md / web.md 等に分けて記す。ソフト固有の用語は、ソフトのリポジトリの `docs/glossary.md` に記す（[rules.md](../rules.md)「用語を統一する」）。色や寸法の値は [design-system/tokens.md](../design-system/tokens.md) に定める。ソフトのリポジトリにトークンがある場合は、そちらを優先する（[design-system/README.md](../design-system/README.md)「トークンの参照先」）。
 
 ## 状態管理
 

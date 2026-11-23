@@ -32,17 +32,24 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 ## 書体
 
-[tokens.md](../local-design-system/tokens.md)「書体」の Noto フォントは同梱しなくてよい。
+[tokens.md](../design-system/tokens.md)「書体」の Noto フォントは同梱しなくてよい。
 
 - 本文と UI の書体の既定は `SystemFonts.MessageFontFamily` とする。日本語の Windows では Yu Gothic UI で、OS の他の画面と揃う。ユーザは「表示の設定」で変えられる。
-- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md](../local-design-system/tokens.md)「文字スタイル」に従う。
-- 同梱する場合は、[README.md](../local-design-system/README.md)「出典とライセンス」のとおり OFL の全文も同梱する。
+- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md](../design-system/tokens.md)「文字スタイル」に従う。
+- 同梱する場合は、[README.md](../design-system/README.md)「出典とライセンス」のとおり OFL の全文も同梱する。
+
+## アイコン
+
+対応：[tokens.md](../design-system/tokens.md)「アイコン」
+
+- SVG を `Path` に変換して使う。[icons/](../design-system/icons/README.md) の `wpf/Icons.xaml` を読み込む。
+- フォントを埋め込んでもよい。WPF は可変フォントの軸を指定できないため、FILL と wght を固定した静的なフォントを、FILL の 0 と 1 の 2 つ埋め込む。
 
 ## 表示の設定
 
 対応規則：[rules.md](../rules.md)「表示の設定を備える」、[rules.md](../rules.md)「文字の倍率を備え、拡大しても破綻させない」
 
-値と掛け方は [tokens.md](../local-design-system/tokens.md)「表示の設定」に従う。Windows の「テキストのサイズ」の設定は WPF の文字に反映されない。ディスプレイの拡大縮小（DPI）は全体を拡大するが、文字だけを大きくする手段にならない。そのため、どちらもソフト内に設ける。
+値と掛け方は [tokens.md](../design-system/tokens.md)「表示の設定」に従う。Windows の「テキストのサイズ」の設定は WPF の文字に反映されない。ディスプレイの拡大縮小（DPI）は全体を拡大するが、文字だけを大きくする手段にならない。そのため、どちらもソフト内に設ける。
 
 - UI 倍率：ウィンドウの中身の根の要素に、`LayoutTransform` として `ScaleTransform` を掛ける。`RenderTransform` ではレイアウトが倍率を知らず、拡大した中身がウィンドウからはみ出す。ウィンドウの `MinWidth` と `MinHeight` にも倍率を掛ける。
 - `Popup`、`ContextMenu`、`ToolTip`、`ComboBox` のプルダウン、別の `Window` は根の要素とは別の視覚ツリーのため、根の `LayoutTransform` が届かない。それぞれの暗黙のスタイルで同じ `ScaleTransform` を掛ける。
@@ -57,7 +64,7 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 影を許可した要素（上部アプリ通知、ドロワー）では、文字を含まない背景だけの `Border` に `DropShadowEffect` を付け、その手前に文字を含む要素を重ねる。
 
-対応：[tokens.md](../local-design-system/tokens.md)「奥行き」
+対応：[tokens.md](../design-system/tokens.md)「奥行き」
 
 ## ライト・ダークの切り替え
 
@@ -85,7 +92,7 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 ## ホバーの背景
 
-対応：[tokens.md](../local-design-system/tokens.md)「ボタン・入力欄」の `color-hover-background`
+対応：[tokens.md](../design-system/tokens.md)「ボタン・入力欄」の `color-hover-background`
 
 ホバーの背景は置いた面の段階で値が変わる。部品のスタイルは面の段階を知らずに済むよう、次のように面の側から値を渡す。
 
@@ -112,7 +119,7 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 対応規則：[rules.md](../rules.md)「フォーカスをはっきり示す」
 
-[tokens.md](../local-design-system/tokens.md)「フォーカス表示」の黄と黒の二重枠に代えて、次のとおりとする。
+[tokens.md](../design-system/tokens.md)「フォーカス表示」の黄と黒の二重枠に代えて、次のとおりとする。
 
 - クリックで選んだ要素にはフォーカス表示を出さず、Tab や矢印キーで移動したときだけ出す。`FocusVisualStyle` はキーボードでフォーカスが移ったときだけ描かれるため、フォーカス表示は `FocusVisualStyle` で付ける。
 - `FocusVisualStyle` は、`color-accent`、太さ 2 の枠を要素から 2 離して描く。既定は点線の枠のため、各部品の暗黙のスタイルで指定する。
@@ -174,7 +181,7 @@ OBS 等のウィンドウキャプチャは対象ウィンドウ（HWND）だけ
 
 ## ラジオグループ
 
-定め：[components.md](../local-design-system/components.md)「ラジオグループ」
+定め：[components.md](../design-system/components.md)「ラジオグループ」
 
 WPF には該当する標準の部品が無いため、`RadioButton` のテンプレートを置き換えて作る。
 
@@ -190,7 +197,7 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 
 ## 上部アプリ通知
 
-定め：[common.md](common.md)「ステータスバー」、[tokens.md](../local-design-system/tokens.md)「上部アプリ通知」。見た目は Web の見本 [toast](../local-design-system/studio/extension/components/transient/toast.html) に揃える。
+定め：[common.md](common.md)「ステータスバー」、[tokens.md](../design-system/tokens.md)「上部アプリ通知」。見た目は Web の見本 [toast](../design-system/studio/extension/components/transient/toast.html) に揃える。
 
 - メインウィンドウの根の `Grid` の最前面に、右上に寄せた `ItemsControl` を重ねて置く。`Popup` や別の `Window` にしない。別の視覚ツリーになり、UI 倍率が届かず、ウィンドウを動かしても付いてこない。通知の無い間は `ItemsControl` が操作を奪わないよう、項目の無い領域は `IsHitTestVisible="False"` とし、項目だけが受ける。
 - 位置はメニューバーとタブの下端から `space-16`、右端から `space-16` とする。ステータスバーに重ねない。幅は 400 とし、ウィンドウが狭い場合は左右の余白を除いた幅まで縮める。
@@ -208,7 +215,7 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 
 ## 空の状態
 
-定め：[rules.md](../rules.md)「空の画面では次にすることを示す」。見た目は Web の見本 [empty-state](../local-design-system/studio/extension/components/empty-state/empty-state.html) に揃える。
+定め：[rules.md](../rules.md)「空の画面では次にすることを示す」。見た目は Web の見本 [empty-state](../design-system/studio/extension/components/empty-state/empty-state.html) に揃える。
 
 - 一覧や詳細の領域の中に置く `Border` とし、枠を `color-border`、太さ 2 の破線（`Rectangle` の `StrokeDashArray`）で描き、角を `radius-card` で丸める。`Border` は破線を描けないため、背面に `Rectangle` を重ねる。
 - 中身は縦に中央揃えで、アイコン（48）、見出し（太字）、本文、ボタンの順に並べる。間は `space-16` とする。文字は `color-text`、アイコンは `color-text-secondary` とし、文字は中央揃えで折り返す。
@@ -218,7 +225,7 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 
 ## 警告ボタン
 
-定め：[rules.md](../rules.md)「確認ダイアログのボタンには行為を書く」、[tokens.md](../local-design-system/tokens.md)「ボタン・入力欄」の `color-destructive*`。
+定め：[rules.md](../rules.md)「確認ダイアログのボタンには行為を書く」、[tokens.md](../design-system/tokens.md)「ボタン・入力欄」の `color-destructive*`。
 
 - 主ボタン・枠のボタンのスタイルを `BasedOn` で継ぎ、色だけを差し替える。塗りの版は `color-destructive` / `-hover` / `-active` と文字 `color-on-destructive`、枠の版は `color-destructive-outline*` とする。形・大きさ・フォーカス表示は継いだスタイルのままとする。
 - 塗りの版は、確認ダイアログで破壊的な操作を確定するボタン（「削除する」等）に使う。画面に置く破壊的な操作（詳細の「薬を削除」等）は枠の版とする。画面上で塗りの赤が並ぶと、主操作より目立つため。
@@ -227,7 +234,7 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 
 ## 状態インジケーター
 
-定め：[rules.md](../rules.md)「色だけで情報を表さない」。見た目は Web の見本 [status-indicator](../local-design-system/studio/extension/components/status-indicator/status-indicator.html) に揃える。
+定め：[rules.md](../rules.md)「色だけで情報を表さない」。見た目は Web の見本 [status-indicator](../design-system/studio/extension/components/status-indicator/status-indicator.html) に揃える。
 
 - アイコン（24）と文字（太字）を横に並べた `StackPanel` とし、間は `space-8` とする。状態は文字で必ず示し、アイコンの形と色は補助とする。
 - アイコンと色は次のとおりとする。アイコンは見本の SVG を `Path` に写し、穴の部分は置いた面の色で塗る。
