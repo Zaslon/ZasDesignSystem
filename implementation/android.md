@@ -113,6 +113,15 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 - 色は `colorScheme.primary` / `onPrimary` とする。`FloatingActionButton` の既定（`primaryContainer`）は淡く、他のボタンに紛れる。
 - `FloatingActionButton` には `enabled` が無い。無効表示にする間は、色を `color-disabled` / `color-on-disabled` にし、押しても何もせず、`semantics { disabled() }` を付ける。`focusProperties { canFocus = false }` も付ける。付けないと Tab で選択できてしまう。
 
+## 角の形
+
+対応：[tokens.md](../design-system/tokens.md)「角の丸み」
+
+- `radius-card`、`radius-control`、`radius-chip` の形は、`CornerBasedShape` を継承し、各角を超楕円で描く Shape として作る。`RoundedCornerShape` は円弧で描く。
+- `CornerBasedShape` を継承すると、角ごとの値、右から左へ書く言語での左右の入れ替え、`copy()` が標準の Shape と同じに扱える。`SegmentedButtonDefaults.itemShape` の `baseShape` にも渡せる。
+- 値が 0 の角は直角に描く。輪郭は角ごとに 24 点程度の折れ線で描いてよい。
+- `Button`、`OutlinedTextField` 等の Material の部品には、`shape` 引数で渡す。部品の既定の形はテーマの `Shapes` から取らないものがあり、テーマに入れるだけでは揃わない。
+
 ## チェックボックス
 
 対応規則：[rules.md](../rules.md)「操作要素を小さくしない」
@@ -124,7 +133,7 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 定め：[components.md](../design-system/components.md)「ラジオグループ」
 
 - `SingleChoiceSegmentedButtonRow` と `SegmentedButton` で作る。各選択肢がラジオボタンとして読み上げられ、まとまりも伝わる。
-- 形は `SegmentedButtonDefaults.itemShape(index, count, baseShape = RoundedCornerShape(radius-control))` とする。既定の `baseShape` は両端が長丸になる（[tokens.md](../design-system/tokens.md)「角の丸み」が禁止している）。
+- 形は `SegmentedButtonDefaults.itemShape(index, count, baseShape = …)` とし、`baseShape` に「角の形」の Shape（`radius-control`）を渡す。既定の `baseShape` は両端が長丸になる（[tokens.md](../design-system/tokens.md)「角の丸み」が禁止している）。
 - `icon = {}` を渡し、選択中のチェックの印を出さない。既定では選んだ選択肢に印が加わり、文字が横に動く。
 - 色は `SegmentedButtonDefaults.colors` で、選択中を `color-accent-fill` / `color-on-accent-fill`、選択していないものを `color-button` / `color-text`、枠を `color-border`、無効を components.md の表の値とする。
 - 外付けキーボードの矢印キーでは、Compose の標準どおりフォーカスだけが移り、Enter で選ぶ。TalkBack もスワイプで移ってダブルタップで選ぶ。Android ではフォーカスと選択を分けるのが標準のため、components.md の「フォーカスと選択を同時に移す」には合わせない。

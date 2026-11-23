@@ -4,6 +4,7 @@
   row-gap: calc(12 / 16 * 1rem);
   border: 2px dashed var(--color-neutral-solid-gray-420);
   border-radius: var(--sw-radius-card);
+  corner-shape: squircle;
   padding: calc(32 / 16 * 1rem) calc(16 / 16 * 1rem);
   color: var(--color-neutral-solid-gray-800);
   text-align: center;

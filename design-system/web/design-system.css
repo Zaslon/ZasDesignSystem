@@ -7361,21 +7361,25 @@ html {
   font-size: calc(var(--sw-ui-scale) * 100%);
 }
 
-/* DADS は寸法ごとに 8 / 6 / 4 と丸みを変えるが、tokens.md は部品の種類ごとに 1 つの値とする。 */
+/* DADS は寸法ごとに 8 / 6 / 4 と丸みを変えるが、tokens.md は部品の種類ごとに 1 つの値とする。
+ * corner-shape に対応しないブラウザは指定を無視し、同じ値の円弧で描く。tokens.md「角の丸み」が定める代わりの表示である。 */
 .dads-button,
 .dads-input-text__input,
 .dads-textarea__textarea,
 .dads-select__select {
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
 }
 
 .dads-chip-label {
   border-radius: var(--sw-radius-chip);
+  corner-shape: squircle;
 }
 
 .dads-modal-dialog__dialog,
 .dads-notification-banner[data-style="standard"] {
   border-radius: var(--sw-radius-card);
+  corner-shape: squircle;
 }
 
 /*
@@ -7733,6 +7737,7 @@ html {
   row-gap: calc(4 / 16 * 1rem);
   border: 1px solid var(--color-neutral-solid-gray-536);
   border-radius: var(--sw-radius-card);
+  corner-shape: squircle;
   background-color: var(--color-neutral-white);
   padding: calc(16 / 16 * 1rem);
   color: var(--color-neutral-solid-gray-800);
@@ -7782,6 +7787,7 @@ html {
   min-width: calc(24 / 16 * 1rem);
   height: calc(24 / 16 * 1rem);
   border-radius: var(--sw-radius-chip);
+  corner-shape: squircle;
   background-color: var(--color-semantic-error-1);
   padding: 0 calc(6 / 16 * 1rem);
   color: var(--color-neutral-white);
@@ -7848,6 +7854,7 @@ html {
   overflow: hidden;
   border: 1px solid var(--color-neutral-solid-gray-300);
   border-radius: var(--sw-radius-card);
+  corner-shape: squircle;
   background-color: var(--sw-color-code-background);
   color: var(--color-neutral-solid-gray-900);
   font-family: var(--font-family-sans);
@@ -7900,6 +7907,7 @@ html {
   row-gap: calc(12 / 16 * 1rem);
   border: 2px dashed var(--color-neutral-solid-gray-420);
   border-radius: var(--sw-radius-card);
+  corner-shape: squircle;
   padding: calc(32 / 16 * 1rem) calc(16 / 16 * 1rem);
   color: var(--color-neutral-solid-gray-800);
   text-align: center;
@@ -8001,6 +8009,7 @@ html {
   grid-auto-columns: 1fr;
   border: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-500);
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background-color: var(--color-neutral-white);
 }
 
@@ -8057,11 +8066,13 @@ html {
 .sw-radio-group__option:first-child .sw-radio-group__label {
   border-start-start-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
   border-end-start-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+  corner-shape: squircle;
 }
 
 .sw-radio-group__option:last-child .sw-radio-group__label {
   border-start-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
   border-end-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+  corner-shape: squircle;
 }
 
 /* 縦一列。見出しを上に置き、選択肢を幅いっぱいに積む。横一列の flex の基準幅は、縦では高さに効いてしまうため外す。 */
@@ -8094,11 +8105,13 @@ html {
 .sw-radio-group[data-orientation="vertical"] .sw-radio-group__option:first-child .sw-radio-group__label {
   border-start-start-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
   border-start-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+  corner-shape: squircle;
 }
 
 .sw-radio-group[data-orientation="vertical"] .sw-radio-group__option:last-child .sw-radio-group__label {
   border-end-start-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
   border-end-end-radius: calc(var(--sw-radius-control) - 1 / 16 * 1rem);
+  corner-shape: squircle;
 }
 
 /* 選択中のものは押しても変わらないので、ホバーと押下の変化を付けない。 */
@@ -8256,6 +8269,7 @@ html {
   overflow: hidden;
   border: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-600);
   border-radius: var(--sw-radius-control) 0 0 var(--sw-radius-control);
+  corner-shape: squircle;
   background-color: var(--color-neutral-solid-gray-50);
   padding: var(--_label-pad) calc(40 / 16 * 1rem) 0 calc(16 / 16 * 1rem);
   color: var(--color-neutral-solid-gray-900);
@@ -8404,6 +8418,7 @@ html {
   margin: 0;
   border: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-600);
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background-color: var(--color-neutral-white);
   padding: var(--_pad-y) calc(16 / 16 * 1rem) var(--_pad-y) calc(48 / 16 * 1rem);
   color: inherit;
@@ -8453,12 +8468,14 @@ html {
 
   .sw-search-box__select-control {
     border-radius: var(--sw-radius-control) var(--sw-radius-control) 0 0;
+    corner-shape: squircle;
   }
 
   .sw-search-box__select + .sw-search-box__input > .sw-search-box__input-control {
     margin-top: calc(-1 / 16 * 1rem);
     margin-left: 0;
     border-radius: 0 0 var(--sw-radius-control) var(--sw-radius-control);
+    corner-shape: squircle;
   }
 }
 
@@ -8729,6 +8746,7 @@ html {
   min-height: calc(32 / 16 * 1rem);
   border: 1px solid var(--color-key-900);
   border-radius: var(--sw-radius-chip);
+  corner-shape: squircle;
   background-color: var(--color-neutral-white);
   padding: 0 calc(12 / 16 * 1rem);
   color: var(--color-key-900);
@@ -8769,6 +8787,7 @@ html {
   min-height: calc(48 / 16 * 1rem);
   border: 1px solid var(--color-neutral-solid-gray-536);
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background-color: var(--sw-color-inverse-background);
   box-shadow: var(--sw-elevation-overlay);
   padding: calc(4 / 16 * 1rem) calc(4 / 16 * 1rem) calc(4 / 16 * 1rem) calc(16 / 16 * 1rem);
@@ -8803,6 +8822,7 @@ html {
   min-height: calc(44 / 16 * 1rem);
   border: 0;
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -8926,6 +8946,7 @@ html {
   min-height: calc(44 / 16 * 1rem);
   border: 0;
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background: transparent;
   padding: 0 calc(8 / 16 * 1rem);
   margin-left: calc(-8 / 16 * 1rem);
@@ -8945,6 +8966,7 @@ html {
   margin-top: calc(-8 / 16 * 1rem);
   border: 0;
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background: transparent;
   color: inherit;
   cursor: pointer;

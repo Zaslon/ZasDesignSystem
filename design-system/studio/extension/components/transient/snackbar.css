@@ -17,6 +17,7 @@
   min-height: calc(48 / 16 * 1rem);
   border: 1px solid var(--color-neutral-solid-gray-536);
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background-color: var(--sw-color-inverse-background);
   box-shadow: var(--sw-elevation-overlay);
   padding: calc(4 / 16 * 1rem) calc(4 / 16 * 1rem) calc(4 / 16 * 1rem) calc(16 / 16 * 1rem);
@@ -51,6 +52,7 @@
   min-height: calc(44 / 16 * 1rem);
   border: 0;
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background: transparent;
   color: inherit;
   font: inherit;

@@ -68,6 +68,7 @@
   min-height: calc(44 / 16 * 1rem);
   border: 0;
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background: transparent;
   padding: 0 calc(8 / 16 * 1rem);
   margin-left: calc(-8 / 16 * 1rem);
@@ -87,6 +88,7 @@
   margin-top: calc(-8 / 16 * 1rem);
   border: 0;
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background: transparent;
   color: inherit;
   cursor: pointer;
