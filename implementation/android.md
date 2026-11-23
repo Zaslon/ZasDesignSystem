@@ -110,7 +110,7 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 対応：[tokens.md](../local-design-system/tokens.md)「角の丸み」
 
-- `radius-control` の形は、`CornerBasedShape` を継承し、各角を超楕円で描く Shape として作る。`RoundedCornerShape` は円弧で描く。
+- `radius-card`、`radius-control`、`radius-chip` の形は、`CornerBasedShape` を継承し、各角を超楕円で描く Shape として作る。`RoundedCornerShape` は円弧で描く。
 - `CornerBasedShape` を継承すると、角ごとの値、右から左へ書く言語での左右の入れ替え、`copy()` が標準の Shape と同じに扱える。`SegmentedButtonDefaults.itemShape` の `baseShape` にも渡せる。
 - 値が 0 の角は直角に描く。輪郭は角ごとに 24 点程度の折れ線で描いてよい。
 - `Button`、`OutlinedTextField` 等の Material の部品には、`shape` 引数で渡す。部品の既定の形はテーマの `Shapes` から取らないものがあり、テーマに入れるだけでは揃わない。

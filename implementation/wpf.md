@@ -63,7 +63,7 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 対応：[tokens.md](../local-design-system/tokens.md)「角の丸み」
 
-- `Border` の `CornerRadius` は円弧で描くため、`radius-control` を使う部品（ボタン、入力欄、ラジオグループの外枠等）には使わない。各角を超楕円で描く輪郭を `StreamGeometry` で作り、背景と枠を描く `Decorator` を用意して、部品のテンプレートの `Border` と置き換える。
+- `Border` の `CornerRadius` は円弧で描くため、`radius-card`、`radius-control`、`radius-chip` を使う部品（カード、ダイアログ、ボタン、入力欄、ラジオグループの外枠、チップ等）には使わない。各角を超楕円で描く輪郭を `StreamGeometry` で作り、背景と枠を描く `Decorator` を用意して、部品のテンプレートの `Border` と置き換える。
 - 枠は、幅、高さ、角の値をそれぞれ枠の太さの半分だけ縮めた輪郭に描く。そのままの輪郭に描くと、枠の外側の半分が要素の外にはみ出す。
 - 子の内容を輪郭で切り抜く場合は、同じ輪郭を `Clip` に渡す。
 - `FocusVisualStyle` の枠も、要素から離す距離を角の値に足した超楕円で描く。
@@ -219,7 +219,7 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 
 定め：[rules.md](../rules.md)「空の画面では次にすることを示す」。見た目は Web の見本 [empty-state](../local-design-system/studio/extension/components/empty-state/empty-state.html) に揃える。
 
-- 一覧や詳細の領域の中に置く `Border` とし、枠を `color-border`、太さ 2 の破線（`Rectangle` の `StrokeDashArray`）で描き、角を `radius-card` で丸める。`Border` は破線を描けないため、背面に `Rectangle` を重ねる。
+- 一覧や詳細の領域の中に置く `Border` とし、枠を `color-border`、太さ 2 の破線で描き、角を `radius-card` の超楕円にする。`Border` と `Rectangle` は超楕円を描けないため、背面に「角の形」と同じ輪郭の `Path` を重ね、`StrokeDashArray` で破線にする。
 - 中身は縦に中央揃えで、アイコン（48）、見出し（太字）、本文、ボタンの順に並べる。間は `space-16` とする。文字は `color-text`、アイコンは `color-text-secondary` とし、文字は中央揃えで折り返す。
 - ボタンは、次にすることの操作（「薬を追加」等）がある場合だけ置き、主ボタンの見た目とする。
 - 一覧の `ListBox` 等が空のときは、`ListBox` を隠してこの部品に置き換えるのではなく、`ListBox` のテンプレートの中で項目が 0 件のときに重ねて出す。Tab の移動順と読み上げの位置が変わらない。

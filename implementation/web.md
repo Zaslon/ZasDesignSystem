@@ -180,7 +180,7 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 
 対応：[tokens.md](../local-design-system/tokens.md)「角の丸み」
 
-- `radius-control` を使う要素には、`border-radius` に加えて `corner-shape: squircle` を指定する。`squircle` は `superellipse(2)` と同じで、tokens.md の超楕円に当たる。
+- `radius-card`、`radius-control`、`radius-chip` を使う要素には、`border-radius` に加えて `corner-shape: squircle` を指定する。`squircle` は `superellipse(2)` と同じで、tokens.md の超楕円に当たる。
 - 指定は design-system.css の調整層と独自の部品で行う。ソフトの CSS では指定しない。
 - `corner-shape` に対応しないブラウザは指定を無視し、同じ `border-radius` の円弧で描く。これを代わりの表示とし、`@supports` で分けない。
 - `clip-path` や `mask` で超楕円を模さない。枠線、`box-shadow`、フォーカス表示（`outline`）まで切り抜かれる。
