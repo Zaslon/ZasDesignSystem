@@ -7,9 +7,11 @@ date: 2026-11-11
 
 ## ファイル
 
-定義済みのアイコンの一覧（名前、用途、出所）は [icons.json](icons.json) に定める。見た目は、ライトとダークで並べた [index.html](index.html) で確認できる。
+定義済みのアイコンの一覧（名前、用途）は [icons.json](icons.json) に定める。見た目は、ライトとダークで並べた [index.html](index.html) で確認できる。
 
-[svg/](svg/) が原本で、[android/](android/)、[wpf/](wpf/)、index.html はここから生成する。アイコンを増やす場合は svg/ に置いて icons.json に追記し、このフォルダで `node build.mjs` を実行する。両者が食い違うと生成は失敗する。生成物は直接編集しない。
+どれも [Material Symbols](https://fonts.google.com/icons) Rounded の wght 400、GRAD 0、opsz 24 で、FILL 0 を `名前.svg`、FILL 1 を `名前_fill.svg` とする。どの形式も同じ名前で対になる（Android は `名前_fill.xml`、WPF は `Icon_名前_fill`）。
+
+[svg/](svg/) が原本で、[android/](android/)、[wpf/](wpf/)、index.html はここから生成する。アイコンを増やす場合は FILL 0 と FILL 1 の 2 つを svg/ に置いて icons.json に追記し、このフォルダで `node build.mjs` を実行する。両者が食い違うと生成は失敗する。生成物は直接編集しない。
 
 ## 色の付け方
 
@@ -25,11 +27,4 @@ WPF で 24 以外の大きさにする場合は、`Path` の `Stretch` を使わ
 
 ## ライセンス
 
-扱いは [README.md](../README.md)「出典とライセンス」に従う。各ファイルの先頭に、元の素材と変更内容を記してある。
-
-| 出所 | ライセンス文 | 元のファイルからの変更 |
-|---|---|---|
-| DADS イラストレーション・アイコン素材 | [LICENSE-dads-assets.txt](LICENSE-dads-assets.txt) | 塗りを `currentColor` に変更し、描画に影響しないクリップを除去 |
-| DADS コード例 | [LICENSE-dads-code.txt](LICENSE-dads-code.txt) | notification-banner から取り出して SVG ファイルにしただけで、形は同じ。`info`、`success`、`warning`、`error` は、2 色の図形を 1 色の切り抜きに変換 |
-| Material Symbols | [LICENSE-material-symbols.txt](LICENSE-material-symbols.txt) | 塗りを `currentColor` に変更。`subdirectory_arrow_right_rotated` は左へ 90 度回転 |
-Android と WPF のファイルは、上記を各形式に変換したものである。
+扱いは [README.md](../README.md)「出典とライセンス」に従う。ライセンス文は [LICENSE-material-symbols.txt](LICENSE-material-symbols.txt)。元のファイルからの変更は、塗りを `currentColor` にしたことと、`subdirectory_arrow_right_rotated` を左へ 90 度回転したことだけで、各ファイルの先頭にも記してある。Android と WPF のファイルは、svg/ を各形式に変換したものである。

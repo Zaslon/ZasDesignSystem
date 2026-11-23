@@ -85,8 +85,6 @@ date: 2026-11-11
 | DADS デザイントークンの値 | MIT | [LICENSE-design-tokens.txt](LICENSE-design-tokens.txt) を同梱する |
 | デジタル庁「デザインシステム コード例（HTML版）」の一部 | MIT | [studio/dads/](studio/dads/) に改変せず同梱し、[ライセンス文](studio/dads/LICENSE)も置く。[local-design-studio.html](local-design-studio.html) は著作権表示とライセンス全文を画面に表示する |
 | Noto Sans JP、Noto Sans Mono、Noto Serif Display、Noto Serif JP | SIL OFL 1.1 | フォントを同梱するソフトは、OFL の全文も同梱する |
-| デジタル庁「イラストレーション・アイコン素材」 | [利用規約](icons/LICENSE-dads-assets.txt) | [icons/](icons/README.md) の加工済みの素材を使うソフトは、出典と加工内容を示す。例：「イラストレーション・アイコン素材」（デジタル庁）（https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons）を元に、色を変更できるよう加工して使用しています。国が作成したように見せない |
-| DADS コード例から取り出したアイコン | MIT | 同梱するソフトは、[ライセンス文](icons/LICENSE-dads-code.txt)も同梱する |
 | Material Symbols | Apache 2.0 | 同梱するソフトは、[ライセンス文](icons/LICENSE-material-symbols.txt)も同梱する。[icons/](icons/README.md) のファイルは変更箇所を各ファイルの先頭に記してあり、この記述を消さない |
 
 ソフトのアイコンと、そこから取った色は DADS の素材ではない。

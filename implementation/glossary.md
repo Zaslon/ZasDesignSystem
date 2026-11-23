@@ -27,7 +27,7 @@ date: 2026-11-12
 
 対応規則：[rules.md](../rules.md)「色だけで情報を表さない」
 
-SSIP コードの Semantic ごとに、メッセージに添えるアイコンを定める。読み上げ用の名前は「意味」欄の語とする。色は [tokens.md](../local-design-system/tokens.md)「ノティフィケーションアイコン」に従う。
+SSIP コードの Semantic ごとに、メッセージに添えるアイコンを定める。読み上げ用の名前は「意味」欄の語とする。色は [tokens.md](../local-design-system/tokens.md)「ノティフィケーションアイコン」に従う。FILL 1 を使う。図形に穴を開けて背景を見せる形にするためである。
 
 | Semantic | 意味 | アイコン |
 |---|---|---|
