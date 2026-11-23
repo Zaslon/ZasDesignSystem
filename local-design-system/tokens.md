@@ -492,14 +492,18 @@ Android では、dp で指定した寸法は `ui-scale` にも OS の文字サ�
 
 ## アイコン
 
-新しいアイコンは次の順に探し、最初に見つかったものを使う。用語ごとの割り当ては [glossary.md](../implementation/glossary.md) に定める。ファイルは [icons/](icons/README.md) に置く。
+アイコンは [Material Symbols](https://fonts.google.com/icons) の Rounded を使う。Android、WPF、Web で共通とする。用語ごとの割り当ては [glossary.md](../implementation/glossary.md) に定める。ファイルは [icons/](icons/README.md) に置く。プラットフォームごとの取り込み方は、各プラットフォームの実装文書の「アイコン」に記す。
 
-| 順 | 出所 | 使う形 |
-|---|---|---|
-| 1 | DADS の[イラストレーション・アイコン素材](https://www.digital.go.jp/policies/servicedesign/designsystem/Illustration_Icons) | 名前が `_line` で終わる SVG |
-| 2 | [DADS コード例](https://design.digital.go.jp/dads/html/)に含まれる SVG | そのままの形。閉じるアイコンとノティフィケーションアイコンは [notification-banner](studio/dads/components/notification-banner/error.html) のものを使う |
-| 3 | [Material Symbols](https://fonts.google.com/icons) | Outlined、Fill 0、Weight 300、Grade 0、Optical size 24。線の太さが DADS の `_line` に近い |
+| 軸 | 値 |
+|---|---|
+| FILL | 通常の状態は 0、選択中・オンの状態は 1 |
+| wght | 並べて表示する本文の文字の太さに合わせる |
+| GRAD | 0 |
+| opsz | 24 |
 
+- 絵文字をアイコンの代わりに使わない。絵文字は表示する環境ごとに書体が変わるため、色、線の太さ、形が他のアイコンと揃わない。
+- 他のアイコンセットと混ぜない。Material Symbols に無いアイコンは、同じ描き方（24 の枠、角を丸めた線）で自作する。
+- DADS の部品のマークアップに含まれるアイコンも、同じ意味の Material Symbols に差し替える。
 - ISO、IEC の図記号は使わない。ソフトへの組み込みに別途の許諾が必要になる場合がある。
 - 色は固定せず、置く場所の文字色のトークン（`color-text`、`color-button-text`、`color-on-disabled` 等）に従わせる。ノティフィケーションアイコンは「ノティフィケーションアイコン」に従わせる。ライトとダークで同じファイルを使う。
 - ライセンス上の扱いは [README.md](README.md)「出典とライセンス」に従う。

@@ -28,6 +28,13 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 - 書体によって文字の幅が変わる。[rules.md](../rules.md)「子要素を親要素からはみ出させない」は、Noto 以外の書体の端末でも確かめる。
 - 同梱する場合は、[README.md](../local-design-system/README.md)「出典とライセンス」のとおり OFL の全文も同梱する。
 
+## アイコン
+
+対応：[tokens.md](../local-design-system/tokens.md)「アイコン」
+
+- 必要なアイコンだけを Vector Drawable として取り込む。[icons/](../local-design-system/icons/README.md) の `android/*.xml` を `res/drawable` に置く。
+- FILL の 0 と 1 は別のファイルとして取り込み、状態に合わせて切り替える。Vector Drawable は軸を持たない。
+
 ## 主要な移動先
 
 対応規則：[rules.md](../rules.md)「主要な移動先は画面の大きさによらず同じ項目と順とする」

@@ -7,21 +7,21 @@ date: 2026-11-12
 
 対応規則：[rules.md](../rules.md)「用語を統一する」
 
-アイコン欄は、アイコンの出所と名前を示す。ファイルと色の付け方は [icons/README.md](../local-design-system/icons/README.md) に従う。
+アイコン欄は、Material Symbols の名前を示す。ファイルと色の付け方は [icons/README.md](../local-design-system/icons/README.md) に従う。
 
 | 用語 | 意味 | アイコン |
 |---|---|---|
-| 戻る | 直前に表示していた画面へ移動する。 | DADS `arrow_left_line`。軸のある矢印を採用する場合は Material Symbols `arrow_back` |
-| 進む | 「戻る」で離れた画面へ再び移動する。 | DADS `arrow_right_line`。軸のある矢印を採用する場合は Material Symbols `arrow_forward` |
-| 上へ | 一つ上位の画面へ移動する。 | Material Symbols `subdirectory_arrow_right` を左へ 90 度回転した `subdirectory_arrow_right_rotated` |
-| 元に戻す | 直前の編集操作を取り消す。 | Material Symbols `undo` |
-| やり直し | 「元に戻す」で取り消した編集操作を再び行う。 | Material Symbols `redo` |
-| 保存 | 編集内容をファイルに書き込む。ファイルへの書き込み以外には使わない。書き込み先が文脈から明らかでない場合は、「辞書を保存」のように対象を添える。 | Material Symbols `save` |
+| 戻る | 直前に表示していた画面へ移動する。 | `arrow_back` |
+| 進む | 「戻る」で離れた画面へ再び移動する。 | `arrow_forward` |
+| 上へ | 一つ上位の画面へ移動する。 | `subdirectory_arrow_right` を左へ 90 度回転した `subdirectory_arrow_right_rotated` |
+| 元に戻す | 直前の編集操作を取り消す。 | `undo` |
+| やり直し | 「元に戻す」で取り消した編集操作を再び行う。 | `redo` |
+| 保存 | 編集内容をファイルに書き込む。ファイルへの書き込み以外には使わない。書き込み先が文脈から明らかでない場合は、「辞書を保存」のように対象を添える。 | `save` |
 | 登録 | 編集中のエントリ（単語、例文等）の内容を、それが属するデータ（辞書等）に反映する。ファイルへは書き込まない。 | |
-| キャンセル | 今開いている画面による変更や、実行しようとしている行為、実行中の処理を中止して破棄する。 | DADS コード例の閉じるアイコン `close` |
-| ホーム | トップページ、あるいは遷移の中心となるページのこと。ソフトごとに定める。 | DADS `house_line` |
-| ライトモードにする | 画面を明るい配色に切り替える。今がダークモードのときに出す。 | Material Symbols `light_mode` |
-| ダークモードにする | 画面を暗い配色に切り替える。今がライトモードのときに出す。 | Material Symbols `dark_mode` |
+| キャンセル | 今開いている画面による変更や、実行しようとしている行為、実行中の処理を中止して破棄する。 | `close` |
+| ホーム | トップページ、あるいは遷移の中心となるページのこと。ソフトごとに定める。 | `home` |
+| ライトモードにする | 画面を明るい配色に切り替える。今がダークモードのときに出す。 | `light_mode` |
+| ダークモードにする | 画面を暗い配色に切り替える。今がライトモードのときに出す。 | `dark_mode` |
 
 ## ノティフィケーションアイコン
 
@@ -31,7 +31,7 @@ SSIP コードの Semantic ごとに、メッセージに添えるアイコン�
 
 | Semantic | 意味 | アイコン |
 |---|---|---|
-| `INF` | 情報 | DADS コード例 `info` |
-| `SUC` | 成功 | DADS コード例 `success` |
-| `WRN` | 警告 | DADS コード例 `warning` |
-| `ERR` | エラー | DADS コード例 `error` |
+| `INF` | 情報 | `info` |
+| `SUC` | 成功 | `check_circle` |
+| `WRN` | 警告 | `warning` |
+| `ERR` | エラー | `error` |

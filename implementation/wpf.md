@@ -38,6 +38,13 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 - 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md](../local-design-system/tokens.md)「文字スタイル」に従う。
 - 同梱する場合は、[README.md](../local-design-system/README.md)「出典とライセンス」のとおり OFL の全文も同梱する。
 
+## アイコン
+
+対応：[tokens.md](../local-design-system/tokens.md)「アイコン」
+
+- SVG を `Path` に変換して使う。[icons/](../local-design-system/icons/README.md) の `wpf/Icons.xaml` を読み込む。
+- フォントを埋め込んでもよい。WPF は可変フォントの軸を指定できないため、FILL と wght を固定した静的なフォントを、FILL の 0 と 1 の 2 つ埋め込む。
+
 ## 表示の設定
 
 対応規則：[rules.md](../rules.md)「表示の設定を備える」、[rules.md](../rules.md)「文字の倍率を備え、拡大しても破綻させない」

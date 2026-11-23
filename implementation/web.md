@@ -24,7 +24,7 @@ Web のソフト（HTML、CSS、JavaScript）固有の実装上の取り決め�
 
 対応：[components.md](../local-design-system/components.md)
 
-- DADS にある部品は、[DADS のコード例](../local-design-system/studio/dads/)のマークアップをそのまま使う。クラス名、`data-*` 属性、読み上げ用の要素を省かない。
+- DADS にある部品は、[DADS のコード例](../local-design-system/studio/dads/)のマークアップをそのまま使う。クラス名、`data-*` 属性、読み上げ用の要素を省かない。アイコンだけは「アイコン」のとおり差し替える。
 - DADS のコード例の `command` / `commandfor` 属性は、ポリフィルを読み込まずに使えないブラウザがある。ダイアログとドロワーは `showModal()` と `close()` を JavaScript から呼んで開閉する。
 - 独自の部品は [studio/extension/components/](../local-design-system/studio/extension/components/) の見本のマークアップに従う。
 - ソフトの CSS は、部品の見た目を上書きしない。配置（余白、並び、幅）だけを書く。例外は「他のサービスのブランドカラー」に記す。
@@ -200,6 +200,11 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 - 確かめるときは、PWA を完全に終了してから起動し直し、回転させずに見る。回転やウィンドウサイズの変更で一度でも計算し直すと、上の不具合は見えなくなる。
 
 ## アイコン
+
+対応：[tokens.md](../local-design-system/tokens.md)「アイコン」
+
+- 使うアイコンだけに絞って読み込む。全ての軸を含む Material Symbols のフォントは重い。
+- DADS のコード例のマークアップに含まれるアイコンの `<svg>` は、同じ意味の Material Symbols のものに差し替える。ほかのクラス名や属性は変えない。
 
 アイコンの SVG は、文字色で塗るため `<img>` で読み込まない。次のどちらかとする。
 
