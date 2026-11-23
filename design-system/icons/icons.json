@@ -34,5 +34,10 @@
   { "name": "square", "term": "仮のアイコン（見本で任意のアイコンの位置を示す）" },
   { "name": "sync", "term": "同期中" },
   { "name": "pause_circle", "term": "一時停止" },
-  { "name": "inbox", "term": "空の状態" }
+  { "name": "inbox", "term": "空の状態" },
+  { "name": "refresh", "term": "再読み込み" },
+  { "name": "drag_indicator", "term": "ドラッグして並べ替える取っ手" },
+  { "name": "minimize", "term": "ウィンドウを最小化" },
+  { "name": "crop_square", "term": "ウィンドウを最大化（Windows のタイトルバーと同じ形）" },
+  { "name": "filter_none", "term": "ウィンドウを元のサイズに戻す（Windows のタイトルバーと同じ形）" }
 ]
