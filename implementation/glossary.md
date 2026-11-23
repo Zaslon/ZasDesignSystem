@@ -7,7 +7,7 @@ date: 2026-11-12
 
 対応規則：[rules.md](../rules.md)「用語を統一する」
 
-アイコン欄は、Material Symbols の名前を示す。ファイルと色の付け方は [icons/README.md](../local-design-system/icons/README.md) に従う。
+アイコン欄は、Material Symbols の名前を示す。ファイルと色の付け方は [icons/README.md](../design-system/icons/README.md) に従う。
 
 | 用語 | 意味 | アイコン |
 |---|---|---|
@@ -27,7 +27,7 @@ date: 2026-11-12
 
 対応規則：[rules.md](../rules.md)「色だけで情報を表さない」
 
-SSIP コードの Semantic ごとに、メッセージに添えるアイコンを定める。読み上げ用の名前は「意味」欄の語とする。色は [tokens.md](../local-design-system/tokens.md)「ノティフィケーションアイコン」に従う。FILL 1 を使う。図形に穴を開けて背景を見せる形にするためである。
+SSIP コードの Semantic ごとに、メッセージに添えるアイコンを定める。読み上げ用の名前は「意味」欄の語とする。色は [tokens.md](../design-system/tokens.md)「ノティフィケーションアイコン」に従う。FILL 1 を使う。図形に穴を開けて背景を見せる形にするためである。
 
 | Semantic | 意味 | アイコン |
 |---|---|---|

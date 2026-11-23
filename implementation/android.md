@@ -11,7 +11,7 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ### フォーカス表示
 
-[tokens.md](../local-design-system/tokens.md)「フォーカス表示」の黄と黒の二重枠に代えて、次のとおりとする。フォーカス表示を付けること自体は、[rules.md](../rules.md)「フォーカスをはっきり示す」のとおり必須である。
+[tokens.md](../design-system/tokens.md)「フォーカス表示」の黄と黒の二重枠に代えて、次のとおりとする。フォーカス表示を付けること自体は、[rules.md](../rules.md)「フォーカスをはっきり示す」のとおり必須である。
 
 - TalkBack は選択中の要素に自前の枠を描くため、ソフト側の表示は要らない。
 - 入力欄は、フォーカス中の枠を `color-accent`、太さ 2 にする。入力先を示すため、タッチで選んだときも同じとする。エラー中は枠の色を `color-error-text` のままとし、太さだけ 2 にする。`OutlinedTextField` と `TextField` は標準でフォーカス時とエラー時に枠が 1 から 2 に太くなるため、色だけを `OutlinedTextFieldDefaults.colors` 等で指定する。指定しないと、フォーカス時の枠は `primary`（`color-accent-fill`）になる。
@@ -21,18 +21,18 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ## 書体
 
-[tokens.md](../local-design-system/tokens.md)「書体」の Noto フォントは同梱しなくてよい。
+[tokens.md](../design-system/tokens.md)「書体」の Noto フォントは同梱しなくてよい。
 
 - 本文と UI は端末の標準書体（`FontFamily.Default`）、等幅が必要な値は `FontFamily.Monospace` とする。多くの端末の標準の日本語書体は Noto Sans CJK（Noto Sans JP と同じ字形）で、同梱してもソフトが数 MB 以上大きくなるだけである。メーカー独自の書体や、ユーザが選んだ書体を使う端末では、その書体に従う方が OS の他の画面と揃う。
-- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md](../local-design-system/tokens.md)「文字スタイル」に従う。
+- 文字スタイルの大きさ、行高、太さと、最小の文字の大きさは [tokens.md](../design-system/tokens.md)「文字スタイル」に従う。
 - 書体によって文字の幅が変わる。[rules.md](../rules.md)「子要素を親要素からはみ出させない」は、Noto 以外の書体の端末でも確かめる。
-- 同梱する場合は、[README.md](../local-design-system/README.md)「出典とライセンス」のとおり OFL の全文も同梱する。
+- 同梱する場合は、[README.md](../design-system/README.md)「出典とライセンス」のとおり OFL の全文も同梱する。
 
 ## アイコン
 
-対応：[tokens.md](../local-design-system/tokens.md)「アイコン」
+対応：[tokens.md](../design-system/tokens.md)「アイコン」
 
-- 必要なアイコンだけを Vector Drawable として取り込む。[icons/](../local-design-system/icons/README.md) の `android/*.xml` を `res/drawable` に置く。
+- 必要なアイコンだけを Vector Drawable として取り込む。[icons/](../design-system/icons/README.md) の `android/*.xml` を `res/drawable` に置く。
 - FILL の 0 と 1 は別のファイルとして取り込み、状態に合わせて切り替える。Vector Drawable は軸を持たない。
 
 ## 主要な移動先
@@ -40,11 +40,11 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 対応規則：[rules.md](../rules.md)「主要な移動先は画面の大きさによらず同じ項目と順とする」
 
 - 主要な移動先は上部バーに置く。アイコンで並べきれないものは、上部バー右端の「その他のオプション」メニュー（⋮）に文言付きで収める。Android のユーザが慣れた置き場所であり、移動先が数個のソフトでは水平メニューにするほどの項目が無い。
-- ドロワーを使う場合は `ModalNavigationDrawer` で作り、[tokens.md](../local-design-system/tokens.md)「ハンバーガーメニューとドロワー」に従う。
+- ドロワーを使う場合は `ModalNavigationDrawer` で作り、[tokens.md](../design-system/tokens.md)「ハンバーガーメニューとドロワー」に従う。
 
 ## 配色
 
-[tokens.md](../local-design-system/tokens.md)「色の役割」を、Material の `colorScheme` に次のとおり割り当てる。
+[tokens.md](../design-system/tokens.md)「色の役割」を、Material の `colorScheme` に次のとおり割り当てる。
 
 | `colorScheme` | トークン |
 |---|---|
@@ -87,7 +87,7 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 - 「元に戻す」等のボタン付きの通知は、標準では押すまで消えず、後の通知が出られなくなる。`SnackbarDuration.Long` を指定して消す。
 - Persistence が A のメッセージは Snackbar で出さない。画面内のバナーか `AlertDialog` で示す。
 - 上部アプリ通知は使わない。Android の標準 API である `Toast` は、下部アプリ通知（Snackbar）との併用になるうえ、ボタンを置けないため使わない。
-- Snackbar の影は Material の標準のままでよい（[tokens.md](../local-design-system/tokens.md)「奥行き」が許可している）。
+- Snackbar の影は Material の標準のままでよい（[tokens.md](../design-system/tokens.md)「奥行き」が許可している）。
 - 固定配置ボタンがある画面では、Snackbar を上にずらさず、幅を減らしてボタンに被らないようにする。`Scaffold` の `snackbarHost` に渡すと、固定配置ボタンの上に積まれて画面の中ほどまで上がる。`snackbarHost` には渡さず、本文の上に重ねた `SnackbarHost` を下端に揃え、右側に固定配置ボタンの幅と余白の分の `padding` を付ける。
 - Snackbar は横へのスワイプで消せるようにする。Material の `Snackbar` はスワイプに対応しないため、`SwipeToDismissBox` で包み、消したら `SnackbarData.dismiss()` を呼ぶ。TalkBack ではスワイプが別の操作に割り当てられているため、`semantics { dismiss { ... } }` で同じ動作を支援技術にも渡す。
 
@@ -121,10 +121,10 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ## ラジオグループ
 
-定め：[components.md](../local-design-system/components.md)「ラジオグループ」
+定め：[components.md](../design-system/components.md)「ラジオグループ」
 
 - `SingleChoiceSegmentedButtonRow` と `SegmentedButton` で作る。各選択肢がラジオボタンとして読み上げられ、まとまりも伝わる。
-- 形は `SegmentedButtonDefaults.itemShape(index, count, baseShape = RoundedCornerShape(radius-control))` とする。既定の `baseShape` は両端が長丸になる（[tokens.md](../local-design-system/tokens.md)「角の丸み」が禁止している）。
+- 形は `SegmentedButtonDefaults.itemShape(index, count, baseShape = RoundedCornerShape(radius-control))` とする。既定の `baseShape` は両端が長丸になる（[tokens.md](../design-system/tokens.md)「角の丸み」が禁止している）。
 - `icon = {}` を渡し、選択中のチェックの印を出さない。既定では選んだ選択肢に印が加わり、文字が横に動く。
 - 色は `SegmentedButtonDefaults.colors` で、選択中を `color-accent-fill` / `color-on-accent-fill`、選択していないものを `color-button` / `color-text`、枠を `color-border`、無効を components.md の表の値とする。
 - 外付けキーボードの矢印キーでは、Compose の標準どおりフォーカスだけが移り、Enter で選ぶ。TalkBack もスワイプで移ってダブルタップで選ぶ。Android ではフォーカスと選択を分けるのが標準のため、components.md の「フォーカスと選択を同時に移す」には合わせない。
