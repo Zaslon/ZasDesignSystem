@@ -59,6 +59,15 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 対応：[tokens.md](../local-design-system/tokens.md)「奥行き」
 
+## 角の形
+
+対応：[tokens.md](../local-design-system/tokens.md)「角の丸み」
+
+- `Border` の `CornerRadius` は円弧で描くため、`radius-control` を使う部品（ボタン、入力欄、ラジオグループの外枠等）には使わない。各角を超楕円で描く輪郭を `StreamGeometry` で作り、背景と枠を描く `Decorator` を用意して、部品のテンプレートの `Border` と置き換える。
+- 枠は、幅、高さ、角の値をそれぞれ枠の太さの半分だけ縮めた輪郭に描く。そのままの輪郭に描くと、枠の外側の半分が要素の外にはみ出す。
+- 子の内容を輪郭で切り抜く場合は、同じ輪郭を `Clip` に渡す。
+- `FocusVisualStyle` の枠も、要素から離す距離を角の値に足した超楕円で描く。
+
 ## ライト・ダークの切り替え
 
 対応規則：[rules.md](../rules.md)「全要素に配色標準を適用する」
@@ -181,7 +190,7 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 - 選択肢は同じ `GroupName` の `RadioButton` とし、`UniformGrid Rows="1"` 等で横に並べる。読み上げでは標準のラジオボタンとして伝わる。見出しの `TextBlock` を並びの容器の `AutomationProperties.LabeledBy` に指定する。
 - 既定では選択肢ごとに Tab で止まる。`IsChecked` が真の選択肢だけ `IsTabStop` を真にするトリガーをスタイルに書き、Tab では選択中の選択肢にだけ止まるようにする。
 - 矢印キーは並びの容器の `PreviewKeyDown` で受け、次の有効な選択肢に `Focus()` と `IsChecked = true` を行う。`IsTabStop` が偽の選択肢を矢印キーの方向移動に任せると、移動先として扱われるかが保証されないため、自前で移す。
-- 外枠の `Border`（`color-border`、`radius-control`）は、子の背景を角丸で切り抜かない。両端の選択肢の背景には、外枠の丸みから枠の太さを引いた角丸を、外側の角にだけ付ける。
+- 外枠（`color-border`、`radius-control`）は「角の形」の `Decorator` で描き、子の背景を切り抜かない。両端の選択肢の背景には、外枠の角の値から枠の太さを引いた超楕円の角を、外側の角にだけ付ける。
 - ホバーと押下は `IsMouseOver` / `IsPressed` のトリガーで、`IsChecked` が偽の間だけ変える。選択中の印（標準の丸）はテンプレートに描かない。
 - フォーカス表示は「フォーカス表示」のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を上げる。
 - `SystemParameters.HighContrast` が真の間は、選択中を `SystemColors.HighlightBrush` / `HighlightTextBrush` で塗る。
