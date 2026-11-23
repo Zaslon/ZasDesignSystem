@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>検索ボックス</title>
+<link rel="stylesheet" href="../../../dads/global.css">
+<link rel="stylesheet" href="../../../dads/components/button/button.css">
+<link rel="stylesheet" href="../../../dads/components/disclosure/disclosure.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../adjustments.css">
+<link rel="stylesheet" href="search-box.css">
+</head>
+<body>
+
+<div style="display: grid; gap: 32px;">
+<div class="sw-search-box" data-size="lg">
+  <div class="sw-search-box__fields">
+    <label class="sw-search-box__select">
+      <span class="sw-search-box__select-label">検索対象</span>
+      <select class="sw-search-box__select-control" name="lg-scope">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="">すべて</option>
+        <option value="images">画像</option>
+        <option value="files">ファイル</option>
+        <option value="downloaded">ダウンロード済みのファイル</option>
+      </select>
+      <svg class="sw-search-box__select-icon" width="16" height="16" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M465-364.5q-7-2.5-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5q-8 0-15-2.5Z"/></svg>
+    </label>
+    <label class="sw-search-box__input">
+      <svg class="sw-search-box__input-icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+      <span class="dads-u-visually-hidden">検索</span>
+      <input class="sw-search-box__input-control" type="search" name="lg-q">
+    </label>
+  </div>
+  <button class="dads-button sw-search-box__submit" type="submit" data-type="solid-fill" data-size="lg">検索</button>
+  <div class="sw-search-box__detail">
+    <details class="dads-disclosure">
+      <summary class="dads-disclosure__summary">
+        <svg class="dads-disclosure__icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="m480-453-95-95q-11-11-27.5-11T329-548q-12 12-12 28.5t12 28.5l123 123q12 12 28 12t28-12l124-124q12-12 11.5-28T631-548q-12-11-28-11.5T575-548l-95 95Zm0 373q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+        詳細検索
+      </summary>
+      <div class="dads-disclosure__content">
+        <p style="margin: 0 0 1lh;">更新日や種類で絞り込む項目をここに置きます。</p>
+        <button class="dads-button" type="submit" data-type="solid-fill" data-size="md">この条件で検索</button>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div class="sw-search-box" data-size="md">
+  <div class="sw-search-box__fields">
+    <label class="sw-search-box__select">
+      <span class="sw-search-box__select-label">検索対象</span>
+      <select class="sw-search-box__select-control" name="md-scope">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="">すべて</option>
+        <option value="images">画像</option>
+        <option value="files">ファイル</option>
+        <option value="downloaded">ダウンロード済みのファイル</option>
+      </select>
+      <svg class="sw-search-box__select-icon" width="16" height="16" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M465-364.5q-7-2.5-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5q-8 0-15-2.5Z"/></svg>
+    </label>
+    <label class="sw-search-box__input">
+      <svg class="sw-search-box__input-icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+      <span class="dads-u-visually-hidden">検索</span>
+      <input class="sw-search-box__input-control" type="search" name="md-q">
+    </label>
+  </div>
+  <button class="dads-button sw-search-box__submit" type="submit" data-type="solid-fill" data-size="md">検索</button>
+</div>
+
+<div class="sw-search-box" data-size="sm">
+  <div class="sw-search-box__fields">
+    <label class="sw-search-box__select">
+      <span class="sw-search-box__select-label">検索対象</span>
+      <select class="sw-search-box__select-control" name="sm-scope">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="">すべて</option>
+        <option value="images">画像</option>
+        <option value="files">ファイル</option>
+        <option value="downloaded">ダウンロード済みのファイル</option>
+      </select>
+      <svg class="sw-search-box__select-icon" width="16" height="16" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M465-364.5q-7-2.5-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5q-8 0-15-2.5Z"/></svg>
+    </label>
+    <label class="sw-search-box__input">
+      <svg class="sw-search-box__input-icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+      <span class="dads-u-visually-hidden">検索</span>
+      <input class="sw-search-box__input-control" type="search" name="sm-q">
+    </label>
+  </div>
+</div>
+
+<div class="sw-search-box" data-size="sm">
+  <div class="sw-search-box__fields">
+    <label class="sw-search-box__input">
+      <svg class="sw-search-box__input-icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+      <span class="dads-u-visually-hidden">検索</span>
+      <input class="sw-search-box__input-control" type="search" name="plain-q">
+    </label>
+  </div>
+</div>
+
+<div style="max-width: 320px;">
+<div class="sw-search-box" data-size="md">
+  <div class="sw-search-box__fields">
+    <label class="sw-search-box__select">
+      <span class="sw-search-box__select-label">検索対象</span>
+      <select class="sw-search-box__select-control" name="narrow-scope">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="">すべて</option>
+        <option value="images">画像</option>
+        <option value="files">ファイル</option>
+        <option value="downloaded">ダウンロード済みのファイル</option>
+      </select>
+      <svg class="sw-search-box__select-icon" width="16" height="16" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M465-364.5q-7-2.5-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5q-8 0-15-2.5Z"/></svg>
+    </label>
+    <label class="sw-search-box__input">
+      <svg class="sw-search-box__input-icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+      <span class="dads-u-visually-hidden">検索</span>
+      <input class="sw-search-box__input-control" type="search" name="narrow-q">
+    </label>
+  </div>
+  <button class="dads-button sw-search-box__submit" type="submit" data-type="solid-fill" data-size="md">検索</button>
+</div>
+</div>
+</div>
+
+</body>
+</html>

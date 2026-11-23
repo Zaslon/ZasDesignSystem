@@ -9,36 +9,36 @@ Web のソフト（HTML、CSS、JavaScript）固有の実装上の取り決め�
 
 | ファイル | 内容 | 出所 |
 |---|---|---|
-| [design-system.css](../local-design-system/web/design-system.css) | DADS の部品、調整層、独自の部品、テーマ（ライト・ダーク） | Local Design Studio の書き出し「Web 用」 |
-| [high-contrast.css](../local-design-system/web/high-contrast.css) | 高コントラストモード | 手書き |
-| `studio/extension/components/*/*.js` | 独自の部品の JavaScript（上部アプリ通知、下部アプリ通知等） | [studio/extension/](../local-design-system/studio/extension/) |
-| `icons/svg/*.svg` | アイコン | [icons/](../local-design-system/icons/README.md) |
+| [design-system.css](../design-system/web/design-system.css) | DADS の部品、調整層、独自の部品、テーマ（ライト・ダーク） | Design Studio の書き出し「Web 用」 |
+| [high-contrast.css](../design-system/web/high-contrast.css) | 高コントラストモード | 手書き |
+| `studio/extension/components/*/*.js` | 独自の部品の JavaScript（上部アプリ通知、下部アプリ通知等） | [studio/extension/](../design-system/studio/extension/) |
+| `icons/svg/*.svg` | アイコン | [icons/](../design-system/icons/README.md) |
 
-ソフトには写しを置き、直接編集しない。値を変える場合は、Local Design Studio で調整して tokens.md を書き出し直したうえで、写し直す。design-system.css は、Local Design Studio を `node build.mjs` で生成し直したうえで、「書き出し」の「Web 用」で作る。
+ソフトには写しを置き、直接編集しない。値を変える場合は、Design Studio で調整して tokens.md を書き出し直したうえで、写し直す。design-system.css は、Design Studio を `node build.mjs` で生成し直したうえで、「書き出し」の「Web 用」で作る。
 
 読み込みの順は design-system.css、high-contrast.css、ソフトの CSS とする。design-system.css はカスケードレイヤー（`dads`、`adjust`、`ext`、`theme`）に入っているため、レイヤーに入れないソフトの CSS がどの値よりも優先される。
 
-同梱するライセンス文と出典の表示は [README.md](../local-design-system/README.md)「出典とライセンス」に従う。design-system.css は DADS のライセンス文を先頭に含むので、消さない。
+同梱するライセンス文と出典の表示は [README.md](../design-system/README.md)「出典とライセンス」に従う。design-system.css は DADS のライセンス文を先頭に含むので、消さない。
 
 ## 部品
 
-対応：[components.md](../local-design-system/components.md)
+対応：[components.md](../design-system/components.md)
 
-- DADS にある部品は、[DADS のコード例](../local-design-system/studio/dads/)のマークアップをそのまま使う。クラス名、`data-*` 属性、読み上げ用の要素を省かない。
+- DADS にある部品は、[DADS のコード例](../design-system/studio/dads/)のマークアップをそのまま使う。クラス名、`data-*` 属性、読み上げ用の要素を省かない。アイコンだけは「アイコン」のとおり差し替える。
 - DADS のコード例の `command` / `commandfor` 属性は、ポリフィルを読み込まずに使えないブラウザがある。ダイアログとドロワーは `showModal()` と `close()` を JavaScript から呼んで開閉する。
-- 独自の部品は [studio/extension/components/](../local-design-system/studio/extension/components/) の見本のマークアップに従う。
+- 独自の部品は [studio/extension/components/](../design-system/studio/extension/components/) の見本のマークアップに従う。
 - ソフトの CSS は、部品の見た目を上書きしない。配置（余白、並び、幅）だけを書く。例外は「他のサービスのブランドカラー」に記す。
 
 ## 主要な移動先
 
 対応規則：[rules.md](../rules.md)「主要な移動先は画面の大きさによらず同じ項目と順とする」
 
-- 幅が `breakpoint-split` 以上の画面では、主要な移動先を画面上部の[tokens.md](../local-design-system/tokens.md)「水平メニュー」に並べる。
-- 幅の狭い画面では、同じ項目を同じ順で、ハンバーガーメニューボタンで開く[ドロワー](../local-design-system/tokens.md)「ハンバーガーメニューとドロワー」に収める。画面の回転等で幅が変わった場合も、それに合わせて切り替える。
+- 幅が `breakpoint-split` 以上の画面では、主要な移動先を画面上部の[tokens.md](../design-system/tokens.md)「水平メニュー」に並べる。
+- 幅の狭い画面では、同じ項目を同じ順で、ハンバーガーメニューボタンで開く[ドロワー](../design-system/tokens.md)「ハンバーガーメニューとドロワー」に収める。画面の回転等で幅が変わった場合も、それに合わせて切り替える。
 
 ## 書体
 
-[tokens.md](../local-design-system/tokens.md)「書体」の Noto フォントを Web フォントとして読み込む。OS によって標準の日本語書体が異なり、指定しないと字形と文字の幅が OS ごとに変わる。
+[tokens.md](../design-system/tokens.md)「書体」の Noto フォントを Web フォントとして読み込む。OS によって標準の日本語書体が異なり、指定しないと字形と文字の幅が OS ごとに変わる。
 
 ## 色
 
@@ -48,7 +48,7 @@ Web のソフト（HTML、CSS、JavaScript）固有の実装上の取り決め�
 
 ソフトのリポジトリにトークンがある場合は、その値を `--sw-color-*` の上書きとして design-system.css より後に読み込む。ソフトの CSS は、その場合も `--sw-color-*` を参照する。
 
-ホバーの背景は `--sw-color-hover-background` を参照する。値は置いた面の段階で変わる（[tokens.md](../local-design-system/tokens.md)「ボタン・入力欄」）。段階 0〜3 の面の上の値は `--sw-color-hover-background-0`〜`-3` にあり、面を塗る要素が、その段階の値を `--sw-color-hover-background` に代入する。CSS 変数は子に継がれるため、中の部品は面の段階を知らなくてよい。DADS のドロワーとダイアログ、上部アプリ通知は design-system.css が代入する。ソフトが `--sw-color-surface` 等で面を塗る場合は、ソフトの CSS で代入する。
+ホバーの背景は `--sw-color-hover-background` を参照する。値は置いた面の段階で変わる（[tokens.md](../design-system/tokens.md)「ボタン・入力欄」）。段階 0〜3 の面の上の値は `--sw-color-hover-background-0`〜`-3` にあり、面を塗る要素が、その段階の値を `--sw-color-hover-background` に代入する。CSS 変数は子に継がれるため、中の部品は面の段階を知らなくてよい。DADS のドロワーとダイアログ、上部アプリ通知は design-system.css が代入する。ソフトが `--sw-color-surface` 等で面を塗る場合は、ソフトの CSS で代入する。
 
 ```css
 .panel {
@@ -178,7 +178,7 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 
 ## 角の形
 
-対応：[tokens.md](../local-design-system/tokens.md)「角の丸み」
+対応：[tokens.md](../design-system/tokens.md)「角の丸み」
 
 - `radius-card`、`radius-control`、`radius-chip` を使う要素には、`border-radius` に加えて `corner-shape: squircle` を指定する。`squircle` は `superellipse(2)` と同じで、tokens.md の超楕円に当たる。
 - 指定は design-system.css の調整層と独自の部品で行う。ソフトの CSS では指定しない。
@@ -210,6 +210,11 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 
 ## アイコン
 
+対応：[tokens.md](../design-system/tokens.md)「アイコン」
+
+- 使うアイコンだけに絞って読み込む。全ての軸を含む Material Symbols のフォントは重い。
+- DADS のコード例のマークアップに含まれるアイコンの `<svg>` は、同じ意味の Material Symbols のものに差し替える。ほかのクラス名や属性は変えない。
+
 アイコンの SVG は、文字色で塗るため `<img>` で読み込まない。次のどちらかとする。
 
 - `<svg>` を HTML に直接書く。
@@ -224,7 +229,7 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 - ステータスバーは `.sw-statusbar` を `position: fixed` で画面の下端に置き、本文の下に高さ分の余白を取る。PWA で端末のバーの裏に潜らないよう、「画面の端（PWA）」に従って `env(safe-area-inset-bottom)` を足す。
 - 上部アプリ通知は `<sw-toast-region>`、下部アプリ通知は `<sw-snackbar-region>`（transient.js）を使う。どちらか一方だけを使う。
 - 確認ダイアログは DADS のモーダルダイアログで作る。ブラウザの `alert()`、`confirm()`、`prompt()` は使わない。ボタンの文言を変えられず、ソフトの配色にも従わない。
-- 確認ダイアログの見出しには `tabindex="-1"` と `autofocus` を付ける（[confirm-dialogs.html](../local-design-system/studio/extension/patterns/confirm-dialogs.html)）。`showModal()` は、`autofocus` の付いた要素が無いと最初のボタンにフォーカスを置く（[rules.md](../rules.md)「確認ダイアログの初期フォーカスをボタンに置かない」）。
+- 確認ダイアログの見出しには `tabindex="-1"` と `autofocus` を付ける（[confirm-dialogs.html](../design-system/studio/extension/patterns/confirm-dialogs.html)）。`showModal()` は、`autofocus` の付いた要素が無いと最初のボタンにフォーカスを置く（[rules.md](../rules.md)「確認ダイアログの初期フォーカスをボタンに置かない」）。
 
 ## 文書サイト
 

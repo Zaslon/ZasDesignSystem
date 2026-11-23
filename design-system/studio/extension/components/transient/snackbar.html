@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元に戻す操作を添える｜下部アプリ通知</title>
+<link rel="stylesheet" href="../../../dads/global.css">
+<link rel="stylesheet" href="../../../dads/components/button/button.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../adjustments.css">
+<link rel="stylesheet" href="snackbar.css">
+<script type="module" src="transient.js"></script>
+<script type="module">
+  const region = document.querySelector('sw-snackbar-region');
+  const template = document.querySelector('#snackbar-deleted');
+
+  // 実際は一瞬で消えるため、見た目を開かずに比べられるよう並べる。読み上げと操作の対象にはしない。
+  const samples = document.querySelector('[data-js-samples]');
+  for (const sample of document.querySelectorAll('template[data-sample]')) {
+    const item = sample.content.firstElementChild.cloneNode(true);
+    item.setAttribute('inert', '');
+    samples.append(item);
+  }
+  const list = document.querySelector('[data-js-list]');
+  const items = [...list.children];
+  const restoreButton = document.querySelector('[data-js-reset]');
+
+  list.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const item = button.closest('li');
+    const index = [...list.children].indexOf(item);
+    const next = item.nextElementSibling || item.previousElementSibling;
+    item.remove();
+    (next ? next.querySelector('button') : restoreButton).focus();
+    region.show(template, {
+      opener: restoreButton,
+      onAction: () => {
+        list.insertBefore(item, list.children[index] || null);
+        button.focus();
+      },
+    });
+  });
+
+  restoreButton.addEventListener('click', () => { list.replaceChildren(...items); });
+</script>
+</head>
+<body>
+
+<div data-js-samples aria-hidden="true" style="display: grid; gap: 12px; margin-bottom: 16px;"></div>
+
+<ul data-js-list style="list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px;">
+  <li style="display: flex; align-items: center; justify-content: space-between;">見本の下書きA <button class="dads-button" type="button" data-size="sm" data-type="text" aria-label="見本の下書きAを削除する">削除する</button></li>
+  <li style="display: flex; align-items: center; justify-content: space-between;">見本の下書きB <button class="dads-button" type="button" data-size="sm" data-type="text" aria-label="見本の下書きBを削除する">削除する</button></li>
+  <li style="display: flex; align-items: center; justify-content: space-between;">見本の下書きC <button class="dads-button" type="button" data-size="sm" data-type="text" aria-label="見本の下書きCを削除する">削除する</button></li>
+</ul>
+<button class="dads-button" type="button" data-size="sm" data-type="outline" data-js-reset>見本を初期化する</button>
+
+<template id="snackbar-deleted">
+  <div class="sw-snackbar">
+    <svg class="sw-snackbar__icon" width="24" height="24" role="img" aria-label="成功" viewBox="0 -960 960 960" fill="currentcolor"><path d="m424-408-86-86q-11-11-28-11t-28 11q-11 11-11 28t11 28l114 114q12 12 28 12t28-12l226-226q11-11 11-28t-11-28q-11-11-28-11t-28 11L424-408Zm56 328q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+    <span class="sw-snackbar__message" role="status">見本の下書きを削除しました。</span>
+    <button class="sw-snackbar__action" type="button" data-js-action>元に戻す</button>
+    <button class="sw-snackbar__close" type="button" aria-label="通知を閉じる" data-js-close>
+      <svg width="20" height="20" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
+    </button>
+  </div>
+</template>
+
+<template data-sample>
+  <div class="sw-snackbar">
+    <svg class="sw-snackbar__icon" width="24" height="24" role="img" aria-label="成功" viewBox="0 -960 960 960" fill="currentcolor"><path d="m424-408-86-86q-11-11-28-11t-28 11q-11 11-11 28t11 28l114 114q12 12 28 12t28-12l226-226q11-11 11-28t-11-28q-11-11-28-11t-28 11L424-408Zm56 328q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+    <span class="sw-snackbar__message">見本の下書きを削除しました。</span>
+    <button class="sw-snackbar__action" type="button">元に戻す</button>
+    <button class="sw-snackbar__close" type="button" aria-label="通知を閉じる"><svg width="20" height="20" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button>
+  </div>
+</template>
+<template data-sample>
+  <div class="sw-snackbar">
+    <svg class="sw-snackbar__icon" width="24" height="24" role="img" aria-label="エラー" viewBox="0 -960 960 960" fill="currentcolor"><path d="M508.5-291.5Q520-303 520-320t-11.5-28.5Q497-360 480-360t-28.5 11.5Q440-337 440-320t11.5 28.5Q463-280 480-280t28.5-11.5Zm0-160Q520-463 520-480v-160q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640v160q0 17 11.5 28.5T480-440q17 0 28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+    <span class="sw-snackbar__message">クリップボードにコピーできませんでした。</span>
+    <button class="sw-snackbar__close" type="button" aria-label="通知を閉じる"><svg width="20" height="20" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button>
+  </div>
+</template>
+<template data-sample>
+  <div class="sw-snackbar">
+    <svg class="sw-snackbar__icon" width="24" height="24" role="img" aria-label="情報" viewBox="0 -960 960 960" fill="currentcolor"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+    <span class="sw-snackbar__message">「下書き」を保存しています。</span>
+    <button class="sw-snackbar__close" type="button" aria-label="通知を閉じる"><svg width="20" height="20" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button>
+  </div>
+</template>
+
+<sw-snackbar-region class="sw-snackbar-region"></sw-snackbar-region>
+
+</body>
+</html>

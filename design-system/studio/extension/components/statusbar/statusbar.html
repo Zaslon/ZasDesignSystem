@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>編集画面の例｜ステータスバー</title>
+<link rel="stylesheet" href="../../../dads/global.css">
+<link rel="stylesheet" href="../../../dads/components/button/button.css">
+<link rel="stylesheet" href="../../../dads/components/form-control-label/form-control-label.css">
+<link rel="stylesheet" href="../../../dads/components/textarea/textarea.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../adjustments.css">
+<link rel="stylesheet" href="statusbar.css">
+<link rel="stylesheet" href="../transient/toast.css">
+<script type="module" src="../transient/transient.js"></script>
+<script type="module">
+  const bar = document.querySelector('[data-js-bar]');
+  const message = document.querySelector('[data-js-message]');
+  const messageIcon = document.querySelector('[data-js-message-icon]');
+  const messageText = document.querySelector('[data-js-message-text]');
+  const unsaved = document.querySelector('[data-js-unsaved]');
+  const count = document.querySelector('[data-js-count]');
+  const input = document.querySelector('textarea');
+  const toasts = document.querySelector('sw-toast-region');
+  const LABELS = Object.fromEntries(['info', 'success', 'warning', 'error'].map((semantic) => [semantic, message.dataset[`label${semantic[0].toUpperCase()}${semantic.slice(1)}`]]));
+
+  // T が消えた後に戻す先。解決していない R をここに持つ。
+  let resolving = null;
+  let transientTimer = 0;
+  let saveTimer = 0;
+
+  // 同じ種類を続けて出しても光らせ直すため、属性を外して再計算させてから付け直す。
+  const flash = (semantic) => {
+    bar.removeAttribute('data-flash');
+    void bar.offsetWidth;
+    if (semantic) bar.dataset.flash = semantic;
+  };
+
+  const render = (entry) => {
+    bar.removeAttribute('data-hold');
+    flash(null);
+    // SVG 要素には hidden プロパティが無いため、属性を直接操作する。
+    messageIcon.toggleAttribute('hidden', !entry);
+    if (!entry) {
+      messageText.textContent = '';
+      return;
+    }
+    messageIcon.dataset.semantic = entry.semantic;
+    messageIcon.setAttribute('aria-label', LABELS[entry.semantic]);
+    messageIcon.querySelector('use').setAttribute('href', `#icon-${entry.semantic}`);
+    messageText.textContent = entry.text;
+    if (entry.interruption === 2) flash(entry.semantic);
+    if (entry.interruption === 3) bar.dataset.hold = entry.semantic;
+  };
+
+  const showTransient = (entry) => {
+    clearTimeout(transientTimer);
+    render(entry);
+    transientTimer = setTimeout(() => render(resolving), 4000);
+  };
+
+  const showResolving = (entry) => {
+    clearTimeout(transientTimer);
+    resolving = entry;
+    render(entry);
+  };
+
+  const showCount = () => { count.textContent = `${input.value.length}文字`; };
+
+  const read = (element) => ({
+    semantic: element.dataset.semantic,
+    interruption: Number(element.dataset.interruption),
+    text: element.dataset.text,
+  });
+
+  input.addEventListener('input', () => {
+    showCount();
+    clearTimeout(saveTimer);
+    unsaved.hidden = false;
+    saveTimer = setTimeout(() => {
+      showResolving(read(document.querySelector('[data-js-saving]')));
+      saveTimer = setTimeout(() => {
+        unsaved.hidden = true;
+        resolving = null;
+        showTransient(read(document.querySelector('[data-js-saved]')));
+      }, 800);
+    }, 1200);
+  });
+
+  document.querySelectorAll('[data-js-transient]').forEach((button) => {
+    button.addEventListener('click', () => showTransient(read(button)));
+  });
+
+  document.querySelector('[data-js-resolving]').addEventListener('click', (event) => {
+    showResolving(read(event.currentTarget));
+  });
+
+  document.querySelector('[data-js-resolve]').addEventListener('click', () => {
+    showResolving(null);
+  });
+
+  document.querySelector('[data-js-fail]').addEventListener('click', (event) => {
+    clearTimeout(saveTimer);
+    toasts.show(document.querySelector('#toast-save-failed'), { opener: event.currentTarget, sticky: true });
+    unsaved.hidden = false;
+  });
+
+  showCount();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+  <symbol id="icon-info" viewBox="0 -960 960 960"><path d="M508.5-291.5Q520-303 520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280q17 0 28.5-11.5Zm0-320Q520-623 520-640t-11.5-28.5Q497-680 480-680t-28.5 11.5Q440-657 440-640t11.5 28.5Q463-600 480-600t28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z" fill="currentcolor"/></symbol>
+  <symbol id="icon-success" viewBox="0 -960 960 960"><path d="m424-408-86-86q-11-11-28-11t-28 11q-11 11-11 28t11 28l114 114q12 12 28 12t28-12l226-226q11-11 11-28t-11-28q-11-11-28-11t-28 11L424-408Zm56 328q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z" fill="currentcolor"/></symbol>
+  <symbol id="icon-warning" viewBox="0 -960 960 960"><path d="M109-120q-11 0-20-5.5T75-140q-5-9-5.5-19.5T75-180l370-640q6-10 15.5-15t19.5-5q10 0 19.5 5t15.5 15l370 640q6 10 5.5 20.5T885-140q-5 9-14 14.5t-20 5.5H109Zm399.5-131.5Q520-263 520-280t-11.5-28.5Q497-320 480-320t-28.5 11.5Q440-297 440-280t11.5 28.5Q463-240 480-240t28.5-11.5Zm0-120Q520-383 520-400v-120q0-17-11.5-28.5T480-560q-17 0-28.5 11.5T440-520v120q0 17 11.5 28.5T480-360q17 0 28.5-11.5Z" fill="currentcolor"/></symbol>
+  <symbol id="icon-error" viewBox="0 -960 960 960"><path d="M508.5-291.5Q520-303 520-320t-11.5-28.5Q497-360 480-360t-28.5 11.5Q440-337 440-320t11.5 28.5Q463-280 480-280t28.5-11.5Zm0-160Q520-463 520-480v-160q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640v160q0 17 11.5 28.5T480-440q17 0 28.5-11.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z" fill="currentcolor"/></symbol>
+</svg>
+
+<div class="dads-form-control-label" data-size="md">
+  <label class="dads-form-control-label__label" for="draft">下書き（入力すると保存の状態が変わります）</label>
+  <div class="dads-form-control-label__field">
+    <span class="dads-textarea">
+      <textarea id="draft" class="dads-textarea__textarea" rows="3">見本の本文です。</textarea>
+    </span>
+  </div>
+</div>
+
+<p style="display: flex; flex-wrap: wrap; gap: 8px;">
+  <button class="dads-button" type="button" data-size="sm" data-type="outline" data-js-transient data-semantic="success" data-interruption="1" data-text="「下書き」の保存が完了しました。">保存の完了を通知する（SUC_L_1_T）</button>
+  <button class="dads-button" type="button" data-size="sm" data-type="outline" data-js-transient data-semantic="error" data-interruption="2" data-text="クリップボードにコピーできませんでした。">軽い失敗を通知する（ERR_L_2_T）</button>
+  <button class="dads-button" type="button" data-size="sm" data-type="outline" data-js-resolving data-semantic="warning" data-interruption="3" data-text="サーバに接続できません。再接続しています。">接続の警告を出す（WRN_M_3_R）</button>
+  <button class="dads-button" type="button" data-size="sm" data-type="outline" data-js-resolve>接続を回復させる</button>
+  <button class="dads-button" type="button" data-size="sm" data-type="outline" data-js-fail>保存の失敗を通知する（ERR_M_3_A）</button>
+</p>
+
+<span hidden data-js-saving data-semantic="info" data-interruption="1" data-text="「下書き」を保存しています。"></span>
+<span hidden data-js-saved data-semantic="success" data-interruption="1" data-text="「下書き」の保存が完了しました。"></span>
+
+<template id="toast-save-failed">
+  <div class="sw-toast" data-status="error" role="alert">
+    <svg class="sw-toast__icon" viewBox="0 0 24 24" role="img" aria-label="エラー"><use href="#icon-error"/></svg>
+    <div><p class="sw-toast__title">「下書き」を保存できませんでした</p><p class="sw-toast__body">書き込み権限がありません。未保存の変更は残っています。</p></div>
+    <button class="sw-toast__close" type="button" aria-label="通知を閉じる" data-js-close><svg width="20" height="20" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button>
+  </div>
+</template>
+
+<sw-toast-region class="sw-toast-region" aria-live="polite"></sw-toast-region>
+
+<div class="sw-statusbar" data-js-bar>
+  <span class="sw-statusbar__item" role="status" data-js-message data-label-info="情報" data-label-success="成功" data-label-warning="警告" data-label-error="エラー">
+    <svg class="sw-statusbar__icon" viewBox="0 0 24 24" role="img" data-js-message-icon hidden><use href="#icon-info"/></svg>
+    <span data-js-message-text></span>
+  </span>
+  <span class="sw-statusbar__item" data-align="end" data-js-unsaved hidden>
+    <svg class="sw-statusbar__icon" viewBox="0 0 24 24" role="img" aria-label="情報" data-semantic="info"><use href="#icon-info"/></svg>
+    未保存の変更があります。
+  </span>
+  <span class="sw-statusbar__item" data-align="end" data-js-count></span>
+</div>
+
+</body>
+</html>
