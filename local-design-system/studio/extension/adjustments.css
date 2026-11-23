@@ -10,21 +10,25 @@ html {
   font-size: calc(var(--sw-ui-scale) * 100%);
 }
 
-/* DADS は寸法ごとに 8 / 6 / 4 と丸みを変えるが、tokens.md は部品の種類ごとに 1 つの値とする。 */
+/* DADS は寸法ごとに 8 / 6 / 4 と丸みを変えるが、tokens.md は部品の種類ごとに 1 つの値とする。
+ * corner-shape に対応しないブラウザは指定を無視し、同じ値の円弧で描く。tokens.md「角の丸み」が定める代わりの表示である。 */
 .dads-button,
 .dads-input-text__input,
 .dads-textarea__textarea,
 .dads-select__select {
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
 }
 
 .dads-chip-label {
   border-radius: var(--sw-radius-chip);
+  corner-shape: squircle;
 }
 
 .dads-modal-dialog__dialog,
 .dads-notification-banner[data-style="standard"] {
   border-radius: var(--sw-radius-card);
+  corner-shape: squircle;
 }
 
 /*

@@ -13,6 +13,7 @@
   min-height: calc(32 / 16 * 1rem);
   border: 1px solid var(--color-key-900);
   border-radius: var(--sw-radius-chip);
+  corner-shape: squircle;
   background-color: var(--color-neutral-white);
   padding: 0 calc(12 / 16 * 1rem);
   color: var(--color-key-900);

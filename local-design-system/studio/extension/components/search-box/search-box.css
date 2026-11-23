@@ -89,6 +89,7 @@
   overflow: hidden;
   border: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-600);
   border-radius: var(--sw-radius-control) 0 0 var(--sw-radius-control);
+  corner-shape: squircle;
   background-color: var(--color-neutral-solid-gray-50);
   padding: var(--_label-pad) calc(40 / 16 * 1rem) 0 calc(16 / 16 * 1rem);
   color: var(--color-neutral-solid-gray-900);
@@ -237,6 +238,7 @@
   margin: 0;
   border: calc(1 / 16 * 1rem) solid var(--color-neutral-solid-gray-600);
   border-radius: var(--sw-radius-control);
+  corner-shape: squircle;
   background-color: var(--color-neutral-white);
   padding: var(--_pad-y) calc(16 / 16 * 1rem) var(--_pad-y) calc(48 / 16 * 1rem);
   color: inherit;
@@ -286,12 +288,14 @@
 
   .sw-search-box__select-control {
     border-radius: var(--sw-radius-control) var(--sw-radius-control) 0 0;
+    corner-shape: squircle;
   }
 
   .sw-search-box__select + .sw-search-box__input > .sw-search-box__input-control {
     margin-top: calc(-1 / 16 * 1rem);
     margin-left: 0;
     border-radius: 0 0 var(--sw-radius-control) var(--sw-radius-control);
+    corner-shape: squircle;
   }
 }
 

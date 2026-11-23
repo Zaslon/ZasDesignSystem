@@ -5,6 +5,7 @@
   min-width: calc(24 / 16 * 1rem);
   height: calc(24 / 16 * 1rem);
   border-radius: var(--sw-radius-chip);
+  corner-shape: squircle;
   background-color: var(--color-semantic-error-1);
   padding: 0 calc(6 / 16 * 1rem);
   color: var(--color-neutral-white);
