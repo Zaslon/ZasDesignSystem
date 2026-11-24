@@ -39,5 +39,13 @@
   { "name": "drag_indicator", "term": "ドラッグして並べ替える取っ手" },
   { "name": "minimize", "term": "ウィンドウを最小化" },
   { "name": "crop_square", "term": "ウィンドウを最大化（Windows のタイトルバーと同じ形）" },
-  { "name": "filter_none", "term": "ウィンドウを元のサイズに戻す（Windows のタイトルバーと同じ形）" }
+  { "name": "filter_none", "term": "ウィンドウを元のサイズに戻す（Windows のタイトルバーと同じ形）" },
+  { "name": "edit", "term": "編集" },
+  { "name": "content_copy", "term": "複製" },
+  { "name": "delete", "term": "削除" },
+  { "name": "download", "term": "書き出す（端末にファイルとして保存する）" },
+  { "name": "cloud_upload", "term": "サーバーへ書き込む" },
+  { "name": "draft", "term": "ファイル" },
+  { "name": "visibility", "term": "隠している値を表示する（パスワード等）" },
+  { "name": "visibility_off", "term": "表示している値を隠す（パスワード等）" }
 ]
