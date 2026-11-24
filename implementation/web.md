@@ -35,6 +35,8 @@ Web のソフト（HTML、CSS、JavaScript）固有の実装上の取り決め�
 
 - 幅が `breakpoint-split` 以上の画面では、主要な移動先を画面上部の[tokens.md](../design-system/tokens.md)「水平メニュー」に並べる。
 - 幅の狭い画面では、同じ項目を同じ順で、ハンバーガーメニューボタンで開く[ドロワー](../design-system/tokens.md)「ハンバーガーメニューとドロワー」に収める。画面の回転等で幅が変わった場合も、それに合わせて切り替える。
+- 幅が `breakpoint-split` 以上でも、水平メニューが 1 行に収まらない場合はドロワーにする。収まるかは、メニューの `scrollWidth` と `clientWidth` を比べて判定する。項目の中で文字が折り返すと、はみ出さずに収まったように見え、判定が効かない。項目には `white-space: nowrap` を付ける。
+- ライト・ダークモードの切り替えは、水平メニューとドロワーの末尾に、アイコンだけのボタンとして置く（[rules.md](../rules.md)「常用しない操作は目立たせない」）。水平メニューでは `dads-horizontal-menu__item-inner`、ドロワーでは `dads-menu-list__item` を `<button>` に付けて、移動先の項目と形をそろえる。読み上げ用の文言は `dads-u-visually-hidden` で残す。JavaScript で切り替えるため、動かない環境では出さない。
 
 ## 書体
 
