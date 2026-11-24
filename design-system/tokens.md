@@ -1,9 +1,9 @@
 ---
 title: "UIガイドライン：デザイントークン"
-date: 2026-11-23
+date: 2026-11-24
 ---
 
-このファイルは Design Studio v6.0 が [studio/default.md](studio/default.md) から生成した（2026/11/23 20:23:42、基にした DADS：v20261021、commit caa50d7）。手で編集しない。
+このファイルは Design Studio v6.0 が [studio/default.md](studio/default.md) から生成した（2026/11/24 11:47:11、基にした DADS：v20261021、commit caa50d7）。手で編集しない。
 
 デザインシステムの具体値を定める。位置づけと、値を編集するときに下回ってはならない骨格は [README.md](README.md) に記す。
 
