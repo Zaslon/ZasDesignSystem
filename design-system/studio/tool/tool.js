@@ -291,7 +291,7 @@ function darkFillCss(t, d) {
 .dads-calendar__date[data-selected],
 .dads-form-control-label__status,
 .sw-badge,
-.sw-radio-group__input:checked + .sw-radio-group__label {
+.sw-radio-group__option:has(.sw-radio-group__input:checked) {
 ${declarations(Object.entries(fills))}
 }
 .dads-notification-banner[data-type="info-2"] .dads-button[data-type="solid-fill"] {
