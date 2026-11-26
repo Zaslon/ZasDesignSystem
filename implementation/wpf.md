@@ -198,8 +198,9 @@ WPF には該当する標準の部品が無いため、`RadioButton` のテン�
 - 既定では選択肢ごとに Tab で止まる。`IsChecked` が真の選択肢だけ `IsTabStop` を真にするトリガーをスタイルに書き、Tab では選択中の選択肢にだけ止まるようにする。
 - 矢印キーは並びの容器の `PreviewKeyDown` で受け、次の有効な選択肢に `Focus()` と `IsChecked = true` を行う。`IsTabStop` が偽の選択肢を矢印キーの方向移動に任せると、移動先として扱われるかが保証されないため、自前で移す。
 - 外枠（`color-border`、`radius-control`）は「角の形」の `Decorator` で描き、子の背景を切り抜かない。両端の選択肢の背景には、外枠の角の値から枠の太さを引いた超楕円の角を、外側の角にだけ付ける。
+- 選択中の選択肢に接する外枠と区切り線は、外枠や隣の選択肢が描くため、選択肢のテンプレートに枠だけの「選択中の縁」を重ねて覆う。縁の色は `Background` を `TemplateBinding` で受け、無効や高コントラストの塗りにも揃える。縁は選択肢の中身の領域から枠の太さだけ外へ広げ（負の `Margin`）、両端の外側の角だけ外枠と同じ値にする。隣の操作を奪わないよう `IsHitTestVisible` を偽にし、選択中の間は `Panel.ZIndex` を上げて隣の区切り線より前に出す。
 - ホバーと押下は `IsMouseOver` / `IsPressed` のトリガーで、`IsChecked` が偽の間だけ変える。選択中の印（標準の丸）はテンプレートに描かない。
-- フォーカス表示は「フォーカス表示」のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を上げる。
+- フォーカス表示は「フォーカス表示」のとおり `FocusVisualStyle` で付ける。枠が隣の選択肢に隠れないよう、`IsKeyboardFocused` の間は `Panel.ZIndex` を選択中より上げる。
 - `SystemParameters.HighContrast` が真の間は、選択中を `SystemColors.HighlightBrush` / `HighlightTextBrush` で塗る。
 - 高さは `size-control-sm` とする。
 - 縦一列は `UniformGrid Columns="1"` 等で縦に積み、区切り線を上の辺に、角の丸みを一番上と一番下の選択肢の外側に付ける。文字は左に寄せる。

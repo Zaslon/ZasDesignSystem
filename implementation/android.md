@@ -135,8 +135,8 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 - `SingleChoiceSegmentedButtonRow` と `SegmentedButton` で作る。各選択肢がラジオボタンとして読み上げられ、まとまりも伝わる。
 - 形は `SegmentedButtonDefaults.itemShape(index, count, baseShape = …)` とし、`baseShape` に「角の形」の Shape（`radius-control`）を渡す。既定の `baseShape` は両端が長丸になる（[tokens.md](../design-system/tokens.md)「角の丸み」が禁止している）。
 - `icon = {}` を渡し、選択中のチェックの印を出さない。既定では選んだ選択肢に印が加わり、文字が横に動く。
-- 色は `SegmentedButtonDefaults.colors` で、選択中を `color-accent-fill` / `color-on-accent-fill`、選択していないものを `color-button` / `color-text`、枠を `color-border`、無効を components.md の表の値とする。
+- 色は `SegmentedButtonDefaults.colors` で、選択中を `color-accent-fill` / `color-on-accent-fill`、選択していないものを `color-button` / `color-text`、枠を `color-border`、選択中の枠（`activeBorderColor`）を `color-accent-fill`、無効を components.md の表の値とする。選択中かつ無効の枠（`disabledActiveBorderColor`）は `color-disabled` とする。
 - 外付けキーボードの矢印キーでは、Compose の標準どおりフォーカスだけが移り、Enter で選ぶ。TalkBack もスワイプで移ってダブルタップで選ぶ。Android ではフォーカスと選択を分けるのが標準のため、components.md の「フォーカスと選択を同時に移す」には合わせない。
 - 高さは `size-control-md` とする。スマートフォンでは見出しを上の行に置き、行の幅いっぱいに選択肢を並べる。
 - 選択肢の文言は省略せず折り返す。折り返しても収まらない数や長さの選択肢は、縦一列とする。
-- 縦一列は Material に該当する部品が無いため、`Column` に `Modifier.selectableGroup()` を付け、各行に `Modifier.selectable(role = Role.RadioButton)` を付けて作る。枠、区切り線、色は横一列と同じとし、角の丸みは一番上と一番下の行の外側にだけ付ける。`selectable` は標準の状態レイヤーを付けるため、フォーカス表示を別に描かなくてよい。
+- 縦一列は Material に該当する部品が無いため、`Column` に `Modifier.selectableGroup()` を付け、各行に `Modifier.selectable(role = Role.RadioButton)` を付けて作る。枠、区切り線、色は横一列と同じとし、選択中の行に接する枠と区切り線は塗りと同じ色にする。角の丸みは一番上と一番下の行の外側にだけ付ける。`selectable` は標準の状態レイヤーを付けるため、フォーカス表示を別に描かなくてよい。
