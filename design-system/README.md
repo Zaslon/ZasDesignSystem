@@ -78,6 +78,10 @@ tokens.md は、ツールの「エクスポート」の「Markdown」で生成�
 | 余白 | 8px 基準の考え方のみ | 段階を定める |
 | 動き | 定めなし | 所要時間を定める |
 
+## アプリアイコン
+
+ソフトそのものを表すアイコンの描き方と書き出し方は [app-icons/](app-icons/README.md) に定める。
+
 ## コンポーネント
 
 使う部品の区分と独自の部品の定めは [components.md](components.md) に記す。DADS のコードと独自拡張の分け方は [studio/README.md](studio/README.md) に記す。

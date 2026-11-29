@@ -45,6 +45,13 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 - SVG を `Path` に変換して使う。[icons/](../design-system/icons/README.md) の `wpf/Icons.xaml` を読み込む。
 - フォントを埋め込んでもよい。WPF は可変フォントの軸を指定できないため、FILL と wght を固定した静的なフォントを、FILL の 0 と 1 の 2 つ埋め込む。
 
+## アプリアイコン
+
+対応：[app-icons/](../design-system/app-icons/README.md)
+
+- `.csproj` の `ApplicationIcon` に `.ico` を指定する。エクスプローラーとスタートメニューは、実行ファイルに埋め込んだこのアイコンを表示する。
+- タイトルバーとタスクバーには `Window` の `Icon` が使われ、指定しなければ実行ファイルのアイコンになる。同じアイコンを出す場合は指定しない。
+
 ## 表示の設定
 
 対応規則：[rules.md](../rules.md)「表示の設定を備える」、[rules.md](../rules.md)「文字の倍率を備え、拡大しても破綻させない」

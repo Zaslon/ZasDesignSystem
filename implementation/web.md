@@ -224,6 +224,18 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 
 意味を持つアイコンには `role="img"` と `aria-label` を付け、飾りのアイコンには `aria-hidden="true"` を付ける。
 
+## アプリアイコン
+
+対応：[app-icons/](../design-system/app-icons/README.md)
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+```
+
+- マニフェストの `icons` には、`purpose: "any"` の 192 と 512、`purpose: "maskable"` の 512 を並べる。`"any maskable"` と 1 つの画像に両方を書かない。切り抜かない場所で、背景の四角がそのまま出る。
+
 ## ステータスバーと通知
 
 対応規則：[common.md](common.md)「ステータスバー」

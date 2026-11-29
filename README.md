@@ -35,6 +35,7 @@ date: 2026-11-12
 | 画面構成の決定 | [rules.md](rules.md)、[implementation/common.md](implementation/common.md)、[components.md](design-system/components.md) |
 | 実装 | [rules.md](rules.md)、[implementation/common.md](implementation/common.md)、対象のプラットフォームの実装文書 1 つ、[glossary.md](implementation/glossary.md)、対象のソフトの用語集（ソフトのリポジトリの `docs/glossary.md`）、[tokens.md](design-system/tokens.md)、[components.md](design-system/components.md) |
 | レビュー | [implementation/review-checklist.md](implementation/review-checklist.md)。満たさない項目の基準を [rules.md](rules.md) で確かめる |
+| アプリアイコンの作成 | [app-icons/README.md](design-system/app-icons/README.md)、対象のプラットフォームの実装文書の「アプリアイコン」 |
 | トークンの値の調整 | [design-system/README.md](design-system/README.md)、[studio/README.md](design-system/studio/README.md) |
 
 次のものは、上表に挙げた場面を除き、読まない。
