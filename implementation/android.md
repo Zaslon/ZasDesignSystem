@@ -35,6 +35,14 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 - 必要なアイコンだけを Vector Drawable として取り込む。[icons/](../design-system/icons/README.md) の `android/*.xml` を `res/drawable` に置く。
 - FILL の 0 と 1 は別のファイルとして取り込み、状態に合わせて切り替える。Vector Drawable は軸を持たない。
 
+## アプリアイコン
+
+対応：[app-icons/](../design-system/app-icons/README.md)
+
+- アダプティブアイコンとして、`res/mipmap-anydpi-v26/ic_launcher.xml` の `<adaptive-icon>` に `<background>`、`<foreground>`、`<monochrome>` の 3 つを指定する。`<monochrome>` を省くと、テーマアイコンを選んだ端末で、元の色のまま他のアイコンから浮く。
+- 各層は Vector Drawable とし、`viewportWidth` と `viewportHeight` を 108 にする。原画は 18 から 90 の範囲に置く。
+- `minSdk` が 26 未満の場合は、`res/mipmap-*dpi/ic_launcher.png` も置く。アイコン背景の形で切り抜いた画像とする。
+
 ## 主要な移動先
 
 対応規則：[rules.md](../rules.md)「主要な移動先は画面の大きさによらず同じ項目と順とする」
