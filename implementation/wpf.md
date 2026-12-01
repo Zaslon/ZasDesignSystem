@@ -60,7 +60,8 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 - UI 倍率：ウィンドウの中身の根の要素に、`LayoutTransform` として `ScaleTransform` を掛ける。`RenderTransform` ではレイアウトが倍率を知らず、拡大した中身がウィンドウからはみ出す。ウィンドウの `MinWidth` と `MinHeight` にも倍率を掛ける。
 - `Popup`、`ContextMenu`、`ToolTip`、`ComboBox` のプルダウン、別の `Window` は根の要素とは別の視覚ツリーのため、根の `LayoutTransform` が届かない。それぞれの暗黙のスタイルで同じ `ScaleTransform` を掛ける。
-- 文字の大きさと密度：文字スタイルの大きさと行高を `double` のリソースとし、`DynamicResource` で参照する。設定を変えたら、密度の表の値に `font-scale` を掛けた値でリソースを差し替える。`StaticResource` で参照すると、起動後の差し替えが届かない。
+- 文字の大きさと密度：文字スタイルの大きさと行高を `double` のリソースとし、`DynamicResource` で参照する。設定を変えたら、トークンのサイズに `font-scale` を掛けた値と、密度の表の行高でリソースを差し替える。`StaticResource` で参照すると、起動後の差し替えが届かない。
+- 密度の余白：`Padding` と `Margin` に数値を直に書かず、密度で詰めた `Thickness` を返すマークアップ拡張やバインディングで書く。値は標準の密度のものを書き、密度を変えたら開いている画面にも届くようにする。`MinHeight` と `MinWidth` は詰めない。
 - 行高は `TextBlock.LineHeight` に、倍率ではなく大きさ × 行高の値（DIP）で渡し、`LineStackingStrategy="BlockLineHeight"` とする。既定の `MaxHeight` では、行高を書体の値より小さくできない。
 - 書体：一覧は `Fonts.SystemFontFamilies` から作り、`GlyphTypeface` の `CharacterToGlyphMap` に「あ」を持つ書体だけを出す。選んだ書体は `"選んだ書体, Yu Gothic UI"` のように既定の書体を後ろに並べて指定し、無い字形を既定の書体で表示する。
 - 設定は `Properties.Settings` 等、ソフトの設定と同じ場所に保存し、次回の起動時に根の要素を表示する前に適用する。
