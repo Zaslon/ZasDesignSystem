@@ -96,7 +96,7 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 - Persistence が A のメッセージは Snackbar で出さない。画面内のバナーか `AlertDialog` で示す。
 - 上部アプリ通知は使わない。Android の標準 API である `Toast` は、下部アプリ通知（Snackbar）との併用になるうえ、ボタンを置けないため使わない。
 - Snackbar の影は Material の標準のままでよい（[tokens.md](../design-system/tokens.md)「奥行き」が許可している）。
-- 固定配置ボタンがある画面では、Snackbar を上にずらさず、幅を減らしてボタンに被らないようにする。`Scaffold` の `snackbarHost` に渡すと、固定配置ボタンの上に積まれて画面の中ほどまで上がる。`snackbarHost` には渡さず、本文の上に重ねた `SnackbarHost` を下端に揃え、右側に固定配置ボタンの幅と余白の分の `padding` を付ける。
+- 固定配置ボタンがある画面では、Snackbar を固定配置ボタンの上に出し、幅は画面いっぱいに使う。`Scaffold` の `snackbarHost` には渡さず、本文の上に重ねた `SnackbarHost` を下端に揃え、下側に固定配置ボタンの高さと余白の分の `padding` を付ける。
 - Snackbar は横へのスワイプで消せるようにする。Material の `Snackbar` はスワイプに対応しないため、`SwipeToDismissBox` で包み、消したら `SnackbarData.dismiss()` を呼ぶ。TalkBack ではスワイプが別の操作に割り当てられているため、`semantics { dismiss { ... } }` で同じ動作を支援技術にも渡す。
 
 ## 確認ダイアログ
