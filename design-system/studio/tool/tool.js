@@ -169,7 +169,7 @@ const DARK_KEY = { 50: 1100, 100: 1000, 200: 900, 300: 800, 400: 700, 500: 600, 
  * 50 はホバー等の淡い面に使われ、gray-900 では背景の bg-dark-0 と見分けられないため、darkCss で bg-dark-2 に向ける。 */
 const DARK_GRAY = { 50: 900, 100: 800, 200: 700, 300: 700, 400: 500, 420: 600, 500: 536, 536: 500, 600: 300, 700: 200, 800: 'white', 900: 'white' };
 const mirrorStep = s => STEPS[STEPS.length - 1 - STEPS.indexOf(s)];
-/* 黄はフォーカス表示（yellow-300）が全部品で使うため入れ替えない。青はキーカラーに連動する。 */
+/* 黄は、調整層を外したときのフォーカス表示（yellow-300）が全部品で使うため入れ替えない。青はキーカラーに連動する。 */
 const DARK_FAMILIES = ['green', 'red', 'orange', 'cyan', 'magenta', 'purple', 'lime', 'light-blue'];
 
 /* tokens.md「背景の階調」。段階 0 と 3 は固定し、間を L* のべき乗で埋める。段階 4 は同じ式を延ばした値で、面には使わず段階 3 の上のホバーにだけ使う。
@@ -249,7 +249,7 @@ function darkCss(t) {
   );
   const swappedNames = lines.map(line => line.match(/--[a-z0-9-]+/)?.[0]).filter(Boolean);
   /* DADS は強制カラーで --_* やシステムの色を指定している。後ろのレイヤーで打ち消さないよう、通常の表示に限る。 */
-  return `:root {\n${lines.join('\n')}\n}\n@media not (forced-colors: active) {\n${darkFillCss(t, d)}\n${darkFocusCss(t, swappedNames)}\n}`;
+  return `:root {\n${lines.join('\n')}\n}\n@media not (forced-colors: active) {\n${darkFillCss(t, d)}\n${t.adjust ? '' : `${darkFocusCss(t, swappedNames)}\n`}}`;
 }
 
 const declarations = entries => entries.map(([name, value]) => `  ${name}: ${value};`).join('\n');
@@ -257,7 +257,7 @@ const declarations = entries => entries.map(([name, value]) => `  ${name}: ${val
 /* 塗りの上の文字と印は、ライトと同じ白とする。原色の入れ替えが効いたままだと黒になるため、塗りの範囲でだけ原色を定義し直す。
  * color を直接指定しないのは、無効時の DADS の指定を生かすため。
  * DADS の --button-* や --_* は同じ要素で var() を解決するので、部品が差し替えた色相もここの値で解決される。
- * --color-neutral-black は定義し直さない。フォーカスの外枠が参照しており、ダークでは白のままにする。 */
+ * --color-neutral-black は定義し直さない。調整層を外したときのフォーカスの外枠が参照しており、ダークでは白のままにする。 */
 function darkFillCss(t, d) {
   const G = s => dadsHex(`--color-neutral-solid-gray-${s}`);
   const P = (family, s) => dadsHex(`--color-primitive-${family}-${s}`);
@@ -364,7 +364,8 @@ const FOCUS_FILL_SELECTORS = (() => {
 /* 面と基本の役割（--sw-color-surface 等）は設定項目ではないため、ライトの値は state でなく tokens.css にある。 */
 const SW_LIGHT_VALUES = Object.fromEntries([...B.files['extension/tokens.css'].replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--sw-[a-z0-9-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
 
-/* 黄の面は入れ替えないため、上に載る文字と子要素のアイコンが明るいままだと読めない。フォーカス中の要素の範囲だけライトの配色に戻す。
+/* 調整層を外し、DADS のフォーカス表示に戻したときだけ使う。
+ * 黄の面は入れ替えないため、上に載る文字と子要素のアイコンが明るいままだと読めない。フォーカス中の要素の範囲だけライトの配色に戻す。
  * 親の文字色を継ぐ部品があるため、要素自身の文字は黒に定める。
  * 外枠は他の部品のフォーカスと揃えて白のままにする。状態比較の見本は .is-focus で固定表示するため、同じ指定を当てる。 */
 function darkFocusCss(t, swappedNames) {
@@ -582,9 +583,15 @@ function darkContrastRows(t) {
     add('塗り', `${label} × 背景`, fill, B, 'non-text');
     add('塗り', `${label} × 面の色`, fill, S, 'non-text');
   }
-  add('フォーカス', '黒の文字 × 黄', '#000000', Y, 'text');
-  add('フォーカス', 'key-900 の文字 × 黄', K(900), Y, 'text');
-  add('フォーカス', 'リンク × 黄', t.tokens['--sw-color-link'], Y, 'text');
+  if (t.adjust) {
+    add('フォーカス', '枠 × 背景', d.link, B, 'non-text', 'extension');
+    d.hoverBackgrounds.slice(0, 3).forEach((surface, n) => add('フォーカス', `枠 × 段階 ${n + 1} の面`, d.link, surface, 'non-text', 'extension'));
+    add('フォーカス', '枠 × 選択中の背景', d.link, d.selectedBackground, 'non-text', 'extension');
+  } else {
+    add('フォーカス', '黒の文字 × 黄', '#000000', Y, 'text');
+    add('フォーカス', 'key-900 の文字 × 黄', K(900), Y, 'text');
+    add('フォーカス', 'リンク × 黄', t.tokens['--sw-color-link'], Y, 'text');
+  }
   add('枠ボタン', '通常・文字', K(300), B, 'text');
   add('枠ボタン', '通常・枠', K(300), B, 'non-text');
   add('枠ボタン', 'ホバー', K(200), K(900), 'text');
@@ -648,8 +655,14 @@ function contrastRows(t, dark = false) {
   add('枠ボタン', '押下', key(1200), key(300), 'text');
   add('テキストボタン', 'ホバー', key(1000), key(50), 'text');
   add('テキストボタン', '押下', key(1200), key(100), 'text');
-  add('フォーカス', '黒枠 × 白', K, W, 'non-text');
-  add('フォーカス', '黒枠 × 黄', K, Y, 'non-text');
+  if (t.adjust) {
+    add('フォーカス', '枠 × 背景', key(700), W, 'non-text', 'extension');
+    add('フォーカス', '枠 × 面', key(700), dadsHex('--color-neutral-solid-gray-50'), 'non-text', 'extension');
+    add('フォーカス', '枠 × 選択中の背景', key(700), key(100), 'non-text', 'extension');
+  } else {
+    add('フォーカス', '黒枠 × 白', K, W, 'non-text');
+    add('フォーカス', '黒枠 × 黄', K, Y, 'non-text');
+  }
   add('リンク', '通常', link('--sw-color-link', '--color-primitive-blue-1000'), W, 'text');
   add('リンク', '訪問済み', link('--sw-color-link-visited', '--color-primitive-magenta-900'), W, 'text');
   add('リンク', 'ホバー', link('--sw-color-link-hover', '--color-primitive-blue-900'), W, 'text');
@@ -677,7 +690,7 @@ function contrastRows(t, dark = false) {
   add('ノティフィケーションアイコン', 'エラー × 失敗の強調', v('--sw-color-notification-error'), v('--sw-color-statusbar-error'), 'non-text', 'extension');
   add('下部アプリ通知', '文字 × 面', v('--sw-color-inverse-text'), v('--sw-color-inverse-background'), 'text', 'extension');
   add('下部アプリ通知', '操作 × 面', v('--sw-color-inverse-action'), v('--sw-color-inverse-background'), 'text', 'extension');
-  add('下部アプリ通知', 'フォーカスの黄 × 面', Y, v('--sw-color-inverse-background'), 'non-text', 'extension');
+  if (!t.adjust) add('下部アプリ通知', 'フォーカスの黄 × 面', Y, v('--sw-color-inverse-background'), 'non-text', 'extension');
   add('ホバー', '補足文字 × ホバーの背景', dadsHex('--color-neutral-solid-gray-600'), dadsHex('--color-neutral-solid-gray-100'), 'text', 'extension');
   add('ホバー', 'アクセント × ホバーの背景', key(700), dadsHex('--color-neutral-solid-gray-100'), 'text', 'extension');
   add('本文', '文字 × 検索で一致', K, v('--sw-color-search-highlight'), 'text', 'extension');

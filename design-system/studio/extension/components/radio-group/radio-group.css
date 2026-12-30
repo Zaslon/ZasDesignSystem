@@ -219,9 +219,8 @@
 }
 
 .sw-radio-group__input:focus-visible + .sw-radio-group__label {
-  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline: calc(4 / 16 * 1rem) solid var(--sw-color-focus);
   outline-offset: calc(2 / 16 * 1rem);
-  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
 }
 
 /* 強制カラーでは背景色が捨てられ、どれが選択中か見分けられなくなるため、システムの色で塗る。 */

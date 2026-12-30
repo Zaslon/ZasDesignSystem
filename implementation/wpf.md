@@ -137,7 +137,7 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 
 対応規則：[rules.md](../rules.md)「フォーカスをはっきり示す」
 
-[tokens.md](../design-system/tokens.md)「フォーカス表示」の黄と黒の二重枠に代えて、次のとおりとする。
+[tokens.md](../design-system/tokens.md)「フォーカス表示」の太さ 4 の枠に代えて、次のとおりとする。
 
 - クリックで選んだ要素にはフォーカス表示を出さず、Tab や矢印キーで移動したときだけ出す。`FocusVisualStyle` はキーボードでフォーカスが移ったときだけ描かれるため、フォーカス表示は `FocusVisualStyle` で付ける。
 - `FocusVisualStyle` は、`color-accent`、太さ 2 の枠を要素から 2 離して描く。既定は点線の枠のため、各部品の暗黙のスタイルで指定する。

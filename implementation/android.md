@@ -11,7 +11,7 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ### フォーカス表示
 
-[tokens.md](../design-system/tokens.md)「フォーカス表示」の黄と黒の二重枠に代えて、次のとおりとする。フォーカス表示を付けること自体は、[rules.md](../rules.md)「フォーカスをはっきり示す」のとおり必須である。
+[tokens.md](../design-system/tokens.md)「フォーカス表示」の太さ 4 の枠に代えて、次のとおりとする。フォーカス表示を付けること自体は、[rules.md](../rules.md)「フォーカスをはっきり示す」のとおり必須である。
 
 - TalkBack は選択中の要素に自前の枠を描くため、ソフト側の表示は要らない。
 - 入力欄は、フォーカス中の枠を `color-accent`、太さ 2 にする。入力先を示すため、タッチで選んだときも同じとする。エラー中は枠の色を `color-error-text` のままとし、太さだけ 2 にする。`OutlinedTextField` と `TextField` は標準でフォーカス時とエラー時に枠が 1 から 2 に太くなるため、色だけを `OutlinedTextFieldDefaults.colors` 等で指定する。指定しないと、フォーカス時の枠は `primary`（`color-accent-fill`）になる。
