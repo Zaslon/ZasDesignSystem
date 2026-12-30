@@ -1,6 +1,6 @@
 :root{
   --ui-bg:#E8EAED; --ui-panel:#FFFFFF; --ui-panel-2:#F6F7F8;
-  --ui-head:#1E2226; --ui-head-text:#FFFFFF;
+  --ui-focus:#2E49C1; --ui-head:#1E2226; --ui-head-text:#FFFFFF;
   --ui-text:#1E2226; --ui-sub:#4D5560; --ui-line:#BFC5CC;
   --ui-accent:#2C333B; --ui-err:#B00020; --ui-ok:#1B5E20;
   --ui-dads:#0B3E8A; --ui-pattern:#5A3E00; --ui-extension:#6A1B5A;
@@ -13,10 +13,10 @@ body{
   font-size:14px;line-height:1.5;color:var(--ui-text);background:var(--ui-bg);
   height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr);
 }
-:focus-visible{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px #FFD43D}
+:focus-visible{outline:4px solid var(--ui-focus);outline-offset:2px}
 .ui-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.ui-header{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 16px;background:var(--ui-head);color:var(--ui-head-text)}
+.ui-header{--ui-focus:#9AB6FF;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 16px;background:var(--ui-head);color:var(--ui-head-text)}
 .ui-header h1{margin:0;font-size:16px;font-weight:700;letter-spacing:.02em}
 .ui-storage{font-size:12px;color:#C9CED4}
 .ui-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
@@ -75,7 +75,7 @@ body{
 .ui-rg__option:hover .ui-rg__input:not(:checked)+.ui-rg__label{background:#EEF0F2;text-decoration:underline}
 .ui-rg__input:checked+.ui-rg__label{background:var(--ui-accent);color:#fff;font-weight:700}
 .ui-rg__input:checked+.ui-rg__label::before{content:"✓"}
-.ui-rg__option:has(.ui-rg__input:focus-visible){z-index:1;outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px #FFD43D}
+.ui-rg__option:has(.ui-rg__input:focus-visible){z-index:1;outline:4px solid var(--ui-focus);outline-offset:2px}
 .ui-rg__input:focus-visible{outline:0;box-shadow:none}
 @media (forced-colors:active){.ui-rg__input:checked+.ui-rg__label{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 .ui-check{display:flex;align-items:center;gap:6px;font-size:13px}

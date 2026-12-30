@@ -58,6 +58,8 @@
   --sw-color-divider: var(--color-neutral-solid-gray-200);
   --sw-color-accent: var(--color-key-700);
   --sw-color-accent-fill: var(--color-key-900);
+  /* 色を塗った面の上ではアクセントが見えないため、面を塗る要素が、その上で見える色を代入する（このファイルの末尾）。 */
+  --sw-color-focus: var(--sw-color-accent);
   --sw-color-on-accent-fill: var(--color-neutral-white);
   --sw-color-selected-background: var(--color-key-100);
   /* ホバーの背景は置いた面の段階で変わる。-0〜-3 は段階 0〜3 の面の上の値で、ダークではツールが一段上の bg-dark-* へ向け直す。
@@ -94,4 +96,8 @@
 
 .dads-modal-dialog__dialog {
   --sw-color-hover-background: var(--sw-color-hover-background-3);
+}
+
+.sw-snackbar {
+  --sw-color-focus: var(--sw-color-inverse-action);
 }

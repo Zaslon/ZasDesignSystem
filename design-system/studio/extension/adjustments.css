@@ -182,33 +182,87 @@ html {
 }
 
 /*
+ * DADS のフォーカス表示は黄と黒の二重枠で、ダークでは黒が白に入れ替わり、黄と白が並んでまぶしい。
+ * tokens.md「フォーカス表示」の 1 色の枠にする。太さと要素からの距離は DADS のままとし、色だけを変える。
+ * この層は DADS のどの指定にも勝つため、枠の色はこの 1 つで全部品に届く。:focus-visible を使わない部品だけを並べる。
+ */
+:focus-visible,
+.dads-checkbox__input:focus,
+.dads-radio__input:focus,
+.dads-date-picker__input:focus,
+.dads-step-navigation__header:focus-visible .dads-step-navigation__number {
+  outline-color: var(--sw-color-focus);
+  box-shadow: none;
+}
+
+/*
+ * DADS が背景も黄にする部品。通常の背景（透明）に戻す。漏れは build.mjs が検出する。
+ * 選択中の項目のように、フォーカス中も DADS が別の背景を保つ状態は除く。
+ * ホバーと押下の指定より前に置く。詳細度が同じため、後に置くとフォーカス中のホバーが見えなくなる。
+ */
+.dads-accordion__summary:focus-visible,
+.dads-accordion__back-link:focus-visible,
+.dads-breadcrumb__link:focus-visible,
+.dads-button[data-type="text"]:focus-visible,
+.dads-calendar__date:not([data-selected]):focus-visible,
+.dads-disclosure__summary:focus-visible,
+.dads-disclosure__back-link:focus-visible,
+.dads-hamburger-menu-button:focus-visible,
+.dads-hamburger-menu-icon-button:focus-visible,
+.dads-horizontal-menu__item-inner:not([aria-current]):focus-visible,
+.dads-link:focus-visible,
+.dads-menu-list-box__opener:not([data-style="filled"]):focus-visible,
+.dads-menu-list__item:not([data-current]):not(:has(+ * [data-current])):focus-visible,
+.dads-modal-dialog__close:focus-visible,
+.dads-notification-banner__close:focus-visible,
+.dads-notification-banner__mobile-close:focus-visible,
+.dads-resource-list__title a:focus-visible,
+.dads-resource-list__action-button:focus-visible,
+.dads-search-box__select option:not(:checked):focus-visible,
+.dads-table__sort-button:focus-visible,
+.dads-table__action:focus-visible,
+.dads-utility-link:focus-visible {
+  background-color: transparent;
+}
+
+/* 上の指定は DADS のホバーと押下の背景にも勝つため、テキストのボタンは同じ値を指定し直す。 */
+@media (hover: hover) {
+  .dads-button[data-type="text"]:focus-visible:hover {
+    background-color: var(--color-key-50);
+  }
+}
+
+.dads-button[data-type="text"]:focus-visible:active {
+  background-color: var(--color-key-100);
+}
+
+/*
  * DADS は枠も塗りも無い要素のホバーを gray-50 で塗るが、ライトの面（color-surface〜surface-3）も gray-50 のため、
  * パネルやドロワーの上でホバーが見えない。tokens.md の color-hover-background に揃える。
  * セレクタは DADS のホバーの指定と同じにし、背景以外（枠線等）は DADS のまま残す。
- * この層は DADS のどの指定にも勝つため、フォーカス中を除かないと、フォーカスの黄の背景までホバーの色で消える。
  * menu-list-box の filled は通常時から gray-50 で塗るため、ホバーで一段濃くなる。
  */
 @media (hover: hover) {
-  .dads-accordion__summary:hover:not(:focus-visible),
-  .dads-calendar__date:not([data-selected]):hover:not(:focus-visible),
-  .dads-card-example-2__function > button:hover:not(:focus-visible),
-  .dads-card-example-4__function button:hover:not(:focus-visible),
-  .dads-hamburger-menu-button:hover:not(:focus-visible),
-  .dads-hamburger-menu-icon-button:hover:not(:focus-visible),
-  .dads-horizontal-menu__item-inner:hover:not(:focus-visible),
-  .dads-menu-list__item:hover:not(:focus-visible),
-  .dads-menu-list-box__opener:hover:not(:focus-visible),
-  .dads-modal-dialog__close:hover:not(:focus-visible),
-  .dads-notification-banner__close:hover:not(:focus-visible),
-  .dads-notification-banner__mobile-close:hover:not(:focus-visible),
+  .dads-accordion__summary:hover,
+  .dads-calendar__date:not([data-selected]):hover,
+  .dads-card-example-2__function > button:hover,
+  .dads-card-example-4__function button:hover,
+  .dads-hamburger-menu-button:hover,
+  .dads-hamburger-menu-icon-button:hover,
+  .dads-horizontal-menu__item-inner:hover,
+  .dads-menu-list__item:hover,
+  .dads-menu-list-box__opener:hover,
+  .dads-modal-dialog__close:hover,
+  .dads-notification-banner__close:hover,
+  .dads-notification-banner__mobile-close:hover,
   .dads-search-box__select option:hover,
-  .dads-tab__tab:not([aria-selected="true"]):not([aria-current]):hover:not(:focus-visible) {
+  .dads-tab__tab:not([aria-selected="true"]):not([aria-current]):hover {
     background-color: var(--sw-color-hover-background);
   }
 
-  .dads-resource-list__body:any-link:hover:not(:focus-visible),
-  .dads-resource-list[data-interaction="whole"] .dads-resource-list__body:has(:enabled):hover:not(:focus-visible),
-  .dads-resource-list__action-button:enabled:hover:not(:focus-visible) {
+  .dads-resource-list__body:any-link:hover,
+  .dads-resource-list[data-interaction="whole"] .dads-resource-list__body:has(:enabled):hover,
+  .dads-resource-list__action-button:enabled:hover {
     background: var(--sw-color-hover-background);
   }
 }
@@ -262,11 +316,6 @@ html {
 :where(a):not(.dads-button, .dads-card-example-2__learn-more, .dads-emergency-banner__button, .dads-horizontal-menu__item-inner, .dads-menu-list__item, .dads-tab__tab, .dads-step-navigation__header, .dads-card-example-5__link, .dads-resource-list__body, .dads-page-navigation__arrow-button):active,
 .dads-link:not(.dads-toc .dads-link):active {
   color: var(--sw-color-link-active);
-}
-
-/* フォーカス中は背景が黄になる。ホバーと押下の色は黄の上で 4.5 に届かないため、通常の色に戻す。 */
-.dads-link:focus-visible {
-  color: var(--sw-color-link);
 }
 
 /*

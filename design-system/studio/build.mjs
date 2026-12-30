@@ -66,6 +66,8 @@ for (const key of extensionFiles.filter((p) => p.endsWith('.css'))) {
       // 角の形は部品ではなく全体の規則のため、全要素への指定を許す。ほかの宣言は混ぜさせない。
       if (selector.replace(/\s+/g, '') === '*,::before,::after' && m[2].trim() === 'corner-shape: squircle;') continue;
       for (const part of selector.split(',')) {
+        // フォーカス表示も全体の規則のため、部品を指さない指定を許す。
+        if (part.trim() === ':focus-visible') continue;
         if (!/\.dads-|:where\(a\)/.test(part)) errors.push(`${key}: 「${part.trim()}」は DADS の部品を指していません。新しい部品は components/ に置いてください。`);
       }
     }
@@ -94,6 +96,35 @@ for (const key of extensionFiles.filter((p) => p.endsWith('.css'))) {
         const pseudo = part.match(/(::(?:before|after))\s*$/)?.[1] ?? '';
         if (cls && !roundSelectors.has(cls + pseudo)) errors.push(`${key}: 「${part.trim()}」は円です。adjustments.css で ${cls + pseudo} を corner-shape: round に戻してください。`);
       }
+    }
+  }
+}
+
+/* ---- 検査：DADS の黄のフォーカス表示は、調整層が 1 色の枠に置き換える ---- */
+{
+  const adjust = stripComments(await readText('extension/adjustments.css'));
+  const focusParts = [...adjust.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap((m) => m[1].split(',').map((s) => [s.trim(), m[2]]));
+  const covered = (part, declaration) => {
+    const target = part.trim().split(/[\s>+~]+(?![^(]*\))/).at(-1), cls = target.match(/\.dads-[\w-]+/)?.[0] ?? part.match(/\.dads-[\w-]+/)[0];
+    return focusParts.some(([selector, body]) => body.includes(declaration) && /:focus/.test(selector) && new RegExp(`${cls.replace('.', '\\.')}(?![\\w-])`).test(selector));
+  };
+  for (const key of (await walk('dads/components')).filter((p) => p.endsWith('.css'))) {
+    for (const m of stripComments(await readText(key)).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!/yellow-300/.test(m[2])) continue;
+      for (const part of m[1].split(',').map((s) => s.trim()).filter((s) => /:focus/.test(s))) {
+        if (/background(-color)?:\s*var\(--color-primitive-yellow-300\)/.test(m[2]) && !covered(part, 'background-color: transparent')) {
+          errors.push(`${key}: 「${part}」はフォーカス中の背景が黄です。adjustments.css で通常の背景に戻してください。`);
+        }
+        // :focus-visible の要素自身に付く枠は、adjustments.css の全体への指定が届く。
+        if (/outline:|box-shadow:/.test(m[2]) && !/:focus-visible$/.test(part) && !covered(part, 'var(--sw-color-focus)')) {
+          errors.push(`${key}: 「${part}」のフォーカスの枠が黄と黒のままです。adjustments.css で --sw-color-focus にしてください。`);
+        }
+      }
+    }
+  }
+  for (const key of extensionFiles.filter((p) => p.startsWith('extension/components/') && p.endsWith('.css'))) {
+    for (const m of stripComments(await readText(key)).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (/:focus/.test(m[1]) && /yellow-300|outline:[^;]*--color-neutral-black/.test(m[2])) errors.push(`${key}: 「${m[1].trim()}」のフォーカスの枠は --sw-color-focus で描いてください。`);
     }
   }
 }
