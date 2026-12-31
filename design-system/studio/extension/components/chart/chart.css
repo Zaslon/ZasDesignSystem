@@ -1,0 +1,133 @@
+/* グラフ。色は系列に付け、並び順や表示の有無では変えない（components.md「グラフ」）。 */
+.sw-chart {
+  /* 隣り合う塗りのすき間と印の縁は、置いた面の色で描く。面の上に置くときは、アプリの CSS で代入する。 */
+  --_surface: var(--sw-color-background);
+  min-width: 0;
+  margin: 0;
+  color: var(--sw-color-text);
+  font-family: var(--font-family-sans);
+}
+
+.sw-chart__caption {
+  margin-bottom: calc(8 / 16 * 1rem);
+  font-weight: bold;
+  font-size: calc(18 / 16 * 1rem);
+  line-height: 1.6;
+}
+
+.sw-chart__plot {
+  margin-bottom: calc(16 / 16 * 1rem);
+}
+
+.sw-chart__svg {
+  display: block;
+  overflow: visible;
+}
+
+.sw-chart [data-series="1"] { --_c: var(--sw-color-data-1); }
+.sw-chart [data-series="2"] { --_c: var(--sw-color-data-2); }
+.sw-chart [data-series="3"] { --_c: var(--sw-color-data-3); }
+.sw-chart [data-series="4"] { --_c: var(--sw-color-data-4); }
+.sw-chart [data-series="5"] { --_c: var(--sw-color-data-5); }
+.sw-chart [data-series="6"] { --_c: var(--sw-color-data-6); }
+.sw-chart [data-series="7"] { --_c: var(--sw-color-data-7); }
+.sw-chart [data-series="other"] { --_c: var(--sw-color-data-other); }
+.sw-chart [data-series="total"] { --_c: var(--sw-color-accent-fill); }
+.sw-chart [data-series="base"] { --_c: var(--sw-color-text-secondary); }
+.sw-chart [data-series="past"] { --_c: var(--sw-color-border); }
+
+.sw-chart__fill {
+  fill: var(--_c);
+}
+
+.sw-chart__line {
+  fill: none;
+  stroke: var(--_c);
+  stroke-width: calc(2 / 16 * 1rem);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sw-chart__line[data-series="base"] {
+  stroke-dasharray: calc(1 / 16 * 1rem) calc(5 / 16 * 1rem);
+}
+
+.sw-chart__mark {
+  fill: var(--_c);
+  stroke: var(--_surface);
+  stroke-width: calc(2 / 16 * 1rem);
+  paint-order: stroke;
+}
+
+.sw-chart__grid { stroke: var(--sw-color-divider); }
+.sw-chart__axis,
+.sw-chart__leader { fill: none; stroke: var(--sw-color-border); }
+
+.sw-chart__reference {
+  stroke: var(--sw-color-text);
+  stroke-width: calc(1.5 / 16 * 1rem);
+  stroke-dasharray: calc(6 / 16 * 1rem) calc(4 / 16 * 1rem);
+}
+
+.sw-chart__break { fill: var(--_surface); }
+
+.sw-chart__wave {
+  fill: none;
+  stroke: var(--sw-color-text);
+  stroke-width: calc(1.5 / 16 * 1rem);
+  stroke-linecap: round;
+}
+
+.sw-chart__text {
+  fill: var(--sw-color-text);
+  font-size: calc(14 / 16 * 1rem);
+}
+
+.sw-chart__text[data-halo] {
+  stroke: var(--_surface);
+  stroke-width: calc(4 / 16 * 1rem);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.sw-chart__text[data-quiet] { fill: var(--sw-color-text-secondary); }
+.sw-chart__text[data-strong] { font-weight: bold; }
+.sw-chart__text[data-tick] { font-variant-numeric: tabular-nums; }
+
+/* 値は、数字を大きく単位を小さくする。 */
+.sw-chart__number { font-weight: bold; font-size: calc(18 / 16 * 1rem); }
+.sw-chart__unit { font-weight: bold; font-size: calc(12 / 16 * 1rem); }
+.sw-chart__text[data-size="md"] .sw-chart__number { font-size: calc(24 / 16 * 1rem); }
+.sw-chart__text[data-size="md"] .sw-chart__unit { font-size: calc(14 / 16 * 1rem); }
+.sw-chart__text[data-size="lg"] .sw-chart__number { font-size: calc(32 / 16 * 1rem); }
+.sw-chart__text[data-size="lg"] .sw-chart__unit { font-size: calc(18 / 16 * 1rem); }
+
+/* 表の項目名に添える色の印。グラフと表を行き来して読めるようにする。 */
+.sw-chart__swatch {
+  display: inline-block;
+  width: calc(12 / 16 * 1rem);
+  height: calc(12 / 16 * 1rem);
+  margin-inline-end: calc(8 / 16 * 1rem);
+  border-radius: calc(2 / 16 * 1rem);
+  background-color: var(--_c);
+}
+
+.sw-chart__scroll { overflow-x: auto; }
+.sw-chart__scroll th { white-space: nowrap; }
+
+@media (forced-colors: active) {
+  .sw-chart__fill,
+  .sw-chart__mark { fill: CanvasText; }
+  .sw-chart__fill[data-series="past"] { fill: GrayText; }
+  .sw-chart__break { fill: Canvas; }
+  .sw-chart__text[data-halo] { stroke: Canvas; }
+  .sw-chart__line,
+  .sw-chart__wave,
+  .sw-chart__reference,
+  .sw-chart__axis,
+  .sw-chart__leader { stroke: CanvasText; }
+  .sw-chart__mark { stroke: Canvas; }
+  .sw-chart__grid { stroke: GrayText; }
+  .sw-chart__text { fill: CanvasText; }
+  .sw-chart__swatch { background-color: CanvasText; forced-color-adjust: none; }
+}

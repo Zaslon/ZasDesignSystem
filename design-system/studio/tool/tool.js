@@ -46,6 +46,10 @@ const EXT_COLOR_GROUPS = [
   ['下部アプリ通知（反転面）', '', [
     ['--sw-color-inverse-background', '面'], ['--sw-color-inverse-text', '文字'], ['--sw-color-inverse-action', '操作']
   ]],
+  ['グラフ', 'どの 2 色も色覚特性によらず見分けられる組です。1 色だけ変えず、変えたら組の全体を測り直してください。', [
+    ['--sw-color-data-1', '系列 1'], ['--sw-color-data-2', '系列 2'], ['--sw-color-data-3', '系列 3'], ['--sw-color-data-4', '系列 4'], ['--sw-color-data-5', '系列 5'], ['--sw-color-data-6', '系列 6'], ['--sw-color-data-7', '系列 7'],
+    ['--sw-color-data-other', 'その他']
+  ]],
   ['本文・読み込み', '', [
     ['--sw-color-search-highlight', '検索で一致した文字'], ['--sw-color-code-background', 'コードの背景'],
     ['--sw-color-skeleton-base', 'スケルトンの地'], ['--sw-color-skeleton-shine', 'スケルトンの光']
@@ -151,6 +155,8 @@ const makeDefault = () => {
       '--sw-color-notification-info': P('cyan', 900), '--sw-color-notification-success': P('green', 900),
       '--sw-color-notification-warning': P('yellow', 1000), '--sw-color-notification-error': P('red', 900),
       '--sw-color-inverse-background': G(900), '--sw-color-inverse-text': dadsHex('--color-neutral-white'), '--sw-color-inverse-action': key[300],
+      '--sw-color-data-1': P('blue', 900), '--sw-color-data-2': P('cyan', 700), '--sw-color-data-3': P('orange', 900), '--sw-color-data-4': P('purple', 500), '--sw-color-data-5': P('magenta', 1000), '--sw-color-data-6': P('yellow', 800), '--sw-color-data-7': P('lime', 1100),
+      '--sw-color-data-other': G(600),
       '--sw-color-search-highlight': P('cyan', 200), '--sw-color-code-background': G(50),
       '--sw-color-skeleton-base': G(100), '--sw-color-skeleton-shine': G(50),
       '--sw-ui-scale': 1, '--sw-bg-dark-gamma': 1, '--sw-radius-control': 8, '--sw-radius-chip': 6, '--sw-radius-card': 12
@@ -202,6 +208,7 @@ function darkValues(t) {
     statusbarBackground: bg[1], statusbarText: '#FFFFFF',
     statusbarHighlight: t.tokens['--sw-color-statusbar-highlight'] === P('cyan', 100) ? P('cyan', 1100) : K(1000), statusbarSuccess: P('green', 1100), statusbarWarning: P('yellow', 1200), statusbarError: P('red', 1100),
     notificationInfo: t.tokens['--sw-color-notification-info'] === P('cyan', 900) ? P('cyan', 300) : G(300), notificationSuccess: P('green', 300), notificationWarning: P('yellow', 300), notificationError: P('red', 300),
+    data: [P('blue', 600), P('cyan', 200), P('orange', 700), P('purple', 300), P('magenta', 700), P('yellow', 600), P('lime', 200)], dataOther: G(500),
     inverseBackground: G(50), inverseText: '#000000', inverseAction: K(700),
     searchHighlight: P('cyan', 1100), codeBackground: bg[1], skeletonBase: G(800), skeletonShine: G(700),
     errorText: P('red', 300), errorHover: P('red', 200), successText: P('green', 300),
@@ -244,6 +251,7 @@ function darkCss(t) {
 `  --sw-color-input-border: ${d.inputBorder};`,
     `  --sw-color-disabled-text: ${d.disabledText};`, `  --sw-color-error-text: ${d.errorText};`,
     `  --sw-color-scrollbar-track: ${d.scrollbarTrack};`, `  --sw-color-scrollbar-thumb: ${d.scrollbarThumb};`,
+    ...d.data.map((hex, n) => `  --sw-color-data-${n + 1}: ${hex};`), `  --sw-color-data-other: ${d.dataOther};`,
     `  --sw-color-search-highlight: ${d.searchHighlight};`, '  --sw-color-code-background: var(--sw-bg-dark-1);',
     `  --sw-color-skeleton-base: ${d.skeletonBase};`, `  --sw-color-skeleton-shine: ${d.skeletonShine};`
   );
@@ -629,6 +637,11 @@ function darkContrastRows(t) {
   }
   add('下部アプリ通知', '文字 × 面', d.inverseText, d.inverseBackground, 'text', 'extension');
   add('下部アプリ通知', '操作 × 面', d.inverseAction, d.inverseBackground, 'text', 'extension');
+  [...d.data, d.dataOther].forEach((hex, n) => {
+    const name = n === d.data.length ? 'その他' : `系列 ${n + 1}`;
+    add('グラフ', `${name} × 背景`, hex, B, 'non-text', 'extension');
+    add('グラフ', `${name} × 面の色`, hex, S, 'non-text', 'extension');
+  });
   add('本文', '文字 × 検索で一致', T, d.searchHighlight, 'text', 'extension');
   add('本文', '文字 × コードの背景', T, d.codeBackground, 'text', 'extension');
   add('バッジ', '文字 × エラー色', d.onFill, d.destructive, 'text', 'extension');
@@ -693,6 +706,11 @@ function contrastRows(t, dark = false) {
   if (!t.adjust) add('下部アプリ通知', 'フォーカスの黄 × 面', Y, v('--sw-color-inverse-background'), 'non-text', 'extension');
   add('ホバー', '補足文字 × ホバーの背景', dadsHex('--color-neutral-solid-gray-600'), dadsHex('--color-neutral-solid-gray-100'), 'text', 'extension');
   add('ホバー', 'アクセント × ホバーの背景', key(700), dadsHex('--color-neutral-solid-gray-100'), 'text', 'extension');
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 'other']) {
+    const name = n === 'other' ? 'その他' : `系列 ${n}`;
+    add('グラフ', `${name} × 背景`, v(`--sw-color-data-${n}`), W, 'non-text', 'extension');
+    add('グラフ', `${name} × 面の色`, v(`--sw-color-data-${n}`), DADS['--color-neutral-solid-gray-50'], 'non-text', 'extension');
+  }
   add('本文', '文字 × 検索で一致', K, v('--sw-color-search-highlight'), 'text', 'extension');
   add('本文', '文字 × コードの背景', dadsHex('--color-neutral-solid-gray-900'), v('--sw-color-code-background'), 'text', 'extension');
   add('バッジ', '文字 × エラー色', W, v('--color-semantic-error-1'), 'text', 'extension');

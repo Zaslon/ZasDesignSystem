@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>円グラフ｜グラフ</title>
+<link rel="stylesheet" href="../../../dads/global.css">
+<link rel="stylesheet" href="../../../dads/components/disclosure/disclosure.css">
+<link rel="stylesheet" href="../../../dads/components/table/table.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../adjustments.css">
+<link rel="stylesheet" href="../numeric-table/numeric-table.css">
+<link rel="stylesheet" href="chart.css">
+<script type="module" src="chart.js"></script>
+</head>
+<body>
+
+<div style="display: grid; gap: 40px;">
+<figure class="sw-chart" data-js-chart="donut" data-unit="円" data-period="2026年12月" data-title="支出">
+  <figcaption class="sw-chart__caption">支出の内訳</figcaption>
+  <div class="sw-chart__plot" role="img" aria-label="2026年12月の支出の内訳の円グラフ。食費が最も多く 34%。すべての値は下の表にある"></div>
+  <details class="dads-disclosure">
+    <summary class="dads-disclosure__summary">
+      <svg class="dads-disclosure__icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="m480-453-95-95q-11-11-27.5-11T329-548q-12 12-12 28.5t12 28.5l123 123q12 12 28 12t28-12l124-124q12-12 11.5-28T631-548q-12-11-28-11.5T575-548l-95 95Zm0 373q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+      数値を表で見る
+    </summary>
+    <div class="dads-disclosure__content sw-chart__scroll" tabindex="0" role="region" aria-label="支出の内訳の表">
+      <div class="dads-table" data-size="dense"><table class="dads-table__table" data-cell-border="bottom">
+        <thead><tr><th class="dads-table__col-header" scope="col">分類</th><th class="dads-table__col-header sw-numeric" scope="col">金額（円）</th></tr></thead>
+        <tbody>
+        <tr data-series="1"><th scope="row"><span class="sw-chart__swatch" data-series="1" aria-hidden="true"></span>食費</th><td class="sw-numeric">85,239</td></tr>
+        <tr data-series="2"><th scope="row"><span class="sw-chart__swatch" data-series="2" aria-hidden="true"></span>住居費</th><td class="sw-numeric">55,154</td></tr>
+        <tr data-series="3"><th scope="row"><span class="sw-chart__swatch" data-series="3" aria-hidden="true"></span>水道・光熱費</th><td class="sw-numeric">32,591</td></tr>
+        <tr data-series="4"><th scope="row"><span class="sw-chart__swatch" data-series="4" aria-hidden="true"></span>趣味・娯楽</th><td class="sw-numeric">25,070</td></tr>
+        <tr data-series="5"><th scope="row"><span class="sw-chart__swatch" data-series="5" aria-hidden="true"></span>交通費</th><td class="sw-numeric">20,056</td></tr>
+        <tr data-series="6"><th scope="row"><span class="sw-chart__swatch" data-series="6" aria-hidden="true"></span>日用品</th><td class="sw-numeric">15,042</td></tr>
+        <tr data-series="7"><th scope="row"><span class="sw-chart__swatch" data-series="7" aria-hidden="true"></span>通信費</th><td class="sw-numeric">10,028</td></tr>
+        <tr data-series="other"><th scope="row"><span class="sw-chart__swatch" data-series="other" aria-hidden="true"></span>それ以外</th><td class="sw-numeric">7,522</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+</figure>
+
+</div>
+
+</body>
+</html>

@@ -56,7 +56,7 @@ DADS と同じ形に揃える。
 | 独自拡張が参照する変数がすべて定義されている | 名前の誤りと DADS 更新時の参照切れ |
 | `extension/patterns/` に CSS が無い | パターンへの部品の混入 |
 | DADS の見本のアイコンが [catalog.mjs](catalog.mjs) の `DADS_ICON_SWAPS` のどれか 1 つに当たる | 差し替え先の無いアイコンの見落とし。DADS を更新して新しいアイコンが現れたら、表に加える |
-| 独自拡張の図形が Material Symbols の枠（`viewBox="0 -960 960 960"`）の中にある | Material Symbols 以外のアイコンの混入 |
+| 独自拡張の見本の HTML にある図形が Material Symbols の枠（`viewBox="0 -960 960 960"`）の中にある。グラフは JavaScript が描くため、対象にならない | Material Symbols 以外のアイコンの混入 |
 
 ## 見本の表示
 
