@@ -100,11 +100,21 @@ function donut({ rows, unit }, w, r, root) {
       );
     }
   });
+  // 名前が片側に寄ると上下が大きく空くため、描いたところだけを残す
+  const tops = sides.flat().map((it) => it.y - box / 2);
+  const above = Math.min(cy - outer, ...tops) - 4 * r;
+  const height = Math.max(cy + outer, ...tops.map((t) => t + box)) + 4 * r - above;
+  out.setAttribute('height', height);
+  out.setAttribute('viewBox', `0 ${above} ${w} ${height}`);
   const { period = '', title = '' } = root.dataset;
+  const shown = total.toLocaleString();
+  const low = (narrow ? 26 : 36) * r;
+  // 桁の多い合計は、輪に重ならないよう小さくする
+  const fits = (shown.length * (narrow ? 11 : 14) + unit.length * 14) * r < 2 * Math.sqrt(inner ** 2 - low ** 2);
   out.append(
     text(cx, cy - (narrow ? 22 : 30) * r, period, { 'text-anchor': 'middle', 'data-quiet': '' }),
     text(cx, cy, title, { 'text-anchor': 'middle', 'data-strong': '' }),
-    text(cx, cy + (narrow ? 26 : 36) * r, number(total.toLocaleString(), unit), { 'text-anchor': 'middle', 'data-size': narrow ? undefined : 'md' }),
+    text(cx, cy + low, number(shown, unit), { 'text-anchor': 'middle', 'data-size': fits ? (narrow ? undefined : 'md') : narrow ? 'sm' : undefined }),
   );
   return out;
 }

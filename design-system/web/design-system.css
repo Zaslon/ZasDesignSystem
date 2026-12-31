@@ -8122,6 +8122,7 @@ html {
 /* 値は、数字を大きく単位を小さくする。 */
 .sw-chart__number { font-weight: bold; font-size: calc(18 / 16 * 1rem); }
 .sw-chart__unit { font-weight: bold; font-size: calc(12 / 16 * 1rem); }
+.sw-chart__text[data-size="sm"] .sw-chart__number { font-size: calc(14 / 16 * 1rem); }
 .sw-chart__text[data-size="md"] .sw-chart__number { font-size: calc(24 / 16 * 1rem); }
 .sw-chart__text[data-size="md"] .sw-chart__unit { font-size: calc(14 / 16 * 1rem); }
 .sw-chart__text[data-size="lg"] .sw-chart__number { font-size: calc(32 / 16 * 1rem); }
