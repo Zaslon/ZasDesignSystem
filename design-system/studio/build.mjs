@@ -192,7 +192,7 @@ async function swapScriptIcons(key, script) {
   return script;
 }
 
-/* 独自の見本は差し替えずに書く。図形を描く要素は、Material Symbols の枠を持つ svg か symbol の中に置く。 */
+/* 独自の見本は差し替えずに書く。図形を描く要素は、Material Symbols の枠を持つ svg か symbol の中に置く。グラフは chart.js が描くため、見本の HTML に図形は現れない。 */
 function checkMaterialIcons(key, body) {
   for (const m of body.matchAll(/<(?:path|circle|rect|line|polyline|polygon|ellipse)\b/g)) {
     const before = body.slice(0, m.index);

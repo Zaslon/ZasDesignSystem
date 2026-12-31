@@ -245,6 +245,17 @@ OS の強制カラーモード（`forced-colors: active`）では、DADS の部�
 - 確認ダイアログは DADS のモーダルダイアログで作る。ブラウザの `alert()`、`confirm()`、`prompt()` は使わない。ボタンの文言を変えられず、ソフトの配色にも従わない。
 - 確認ダイアログの見出しには `tabindex="-1"` と `autofocus` を付ける（[confirm-dialogs.html](../design-system/studio/extension/patterns/confirm-dialogs.html)）。`showModal()` は、`autofocus` の付いた要素が無いと最初のボタンにフォーカスを置く（[rules.md](../rules.md)「確認ダイアログの初期フォーカスをボタンに置かない」）。
 
+## グラフ
+
+対応規則：[components.md](../design-system/components.md)「グラフ」「表」
+
+- `chart.js` は、`data-js-chart`（`donut`、`line`、`column`、`bar`、`stack`）を付けた `.sw-chart` の中の表を読んでグラフを描く。グラフ用の値を別に持たせず、表を唯一の出どころとする。
+- 系列は、表の見出し（円と横の棒では行）の `data-series` に `1`〜`7` か `other` を書いて決める。番号はソフトの側で系列ごとに固定し、描くたびに数え直さない。
+- 系列を非表示にするには、表の見出しとセルに `hidden` を付ける。番号は変えない。表を書き換えた後は `mount()` が返す `redraw()` を呼ぶ。
+- 飛び出した棒の省略は `chart.js` が値から判断する。表には実際の値をそのまま書く。
+- 面の上に置くときは、ソフトの CSS で `.sw-chart` の `--_surface` に面の色を代入する。塗りのすき間と印の縁に使う。
+- 数値のセルと見出しには `.sw-numeric`、合計の行には `.sw-numeric-total` を付ける。
+
 ## 文書サイト
 
 対応規則：[rules.md](../rules.md)「文書」

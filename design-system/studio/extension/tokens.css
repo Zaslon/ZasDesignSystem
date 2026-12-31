@@ -80,6 +80,16 @@
   --sw-color-skeleton-base: var(--color-neutral-solid-gray-100);
   --sw-color-skeleton-shine: var(--color-neutral-solid-gray-50);
 
+  /* グラフの系列の色。どの 2 色も色覚特性によらず見分けられる組なので、1 色だけ変えない（tokens.md「グラフ」）。 */
+  --sw-color-data-1: var(--color-primitive-blue-900);
+  --sw-color-data-2: var(--color-primitive-cyan-700);
+  --sw-color-data-3: var(--color-primitive-orange-900);
+  --sw-color-data-4: var(--color-primitive-purple-500);
+  --sw-color-data-5: var(--color-primitive-magenta-1000);
+  --sw-color-data-6: var(--color-primitive-yellow-800);
+  --sw-color-data-7: var(--color-primitive-lime-1100);
+  --sw-color-data-other: var(--color-neutral-solid-gray-600);
+
   /* 影を許可した重なる要素（上部アプリ通知、下部アプリ通知、ドロワー）だけが参照する。DADS の elevation-3 と同じ値で、影を使わない設定でも消えない。 */
   --sw-elevation-overlay: 0 4px 16px 3px rgba(0, 0, 0, 0.1), 0 1px 6px 0 rgba(0, 0, 0, 0.3);
 

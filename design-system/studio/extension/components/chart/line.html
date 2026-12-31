@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>折れ線グラフ｜グラフ</title>
+<link rel="stylesheet" href="../../../dads/global.css">
+<link rel="stylesheet" href="../../../dads/components/disclosure/disclosure.css">
+<link rel="stylesheet" href="../../../dads/components/table/table.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../adjustments.css">
+<link rel="stylesheet" href="../numeric-table/numeric-table.css">
+<link rel="stylesheet" href="chart.css">
+<script type="module" src="chart.js"></script>
+</head>
+<body>
+
+<div style="display: grid; gap: 40px;">
+<figure class="sw-chart" data-js-chart="line" data-unit="万円">
+  <figcaption class="sw-chart__caption">資産の推移（1 系列と基準）</figcaption>
+  <div class="sw-chart__plot" role="img" aria-label="2026年の資産の推移の折れ線グラフ。1月の 501万円から12月の 606万円に増えた。すべての値は下の表にある"></div>
+  <details class="dads-disclosure">
+    <summary class="dads-disclosure__summary">
+      <svg class="dads-disclosure__icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="m480-453-95-95q-11-11-27.5-11T329-548q-12 12-12 28.5t12 28.5l123 123q12 12 28 12t28-12l124-124q12-12 11.5-28T631-548q-12-11-28-11.5T575-548l-95 95Zm0 373q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+      数値を表で見る
+    </summary>
+    <div class="dads-disclosure__content sw-chart__scroll" tabindex="0" role="region" aria-label="資産の推移（1 系列と基準）の表">
+      <div class="dads-table" data-size="dense"><table class="dads-table__table" data-cell-border="bottom">
+        <thead><tr><th class="dads-table__col-header" scope="col">月</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="total">合計</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="base">元本</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">1月</th><td class="sw-numeric">501</td><td class="sw-numeric">501</td></tr>
+        <tr><th scope="row">2月</th><td class="sw-numeric">511</td><td class="sw-numeric">508</td></tr>
+        <tr><th scope="row">3月</th><td class="sw-numeric">520</td><td class="sw-numeric">516</td></tr>
+        <tr><th scope="row">4月</th><td class="sw-numeric">529</td><td class="sw-numeric">524</td></tr>
+        <tr><th scope="row">5月</th><td class="sw-numeric">538</td><td class="sw-numeric">532</td></tr>
+        <tr><th scope="row">6月</th><td class="sw-numeric">548</td><td class="sw-numeric">540</td></tr>
+        <tr><th scope="row">7月</th><td class="sw-numeric">551</td><td class="sw-numeric">548</td></tr>
+        <tr><th scope="row">8月</th><td class="sw-numeric">562</td><td class="sw-numeric">556</td></tr>
+        <tr><th scope="row">9月</th><td class="sw-numeric">574</td><td class="sw-numeric">564</td></tr>
+        <tr><th scope="row">10月</th><td class="sw-numeric">585</td><td class="sw-numeric">572</td></tr>
+        <tr><th scope="row">11月</th><td class="sw-numeric">601</td><td class="sw-numeric">580</td></tr>
+        <tr><th scope="row">12月</th><td class="sw-numeric">606</td><td class="sw-numeric">588</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+</figure>
+
+<figure class="sw-chart" data-js-chart="line" data-unit="万円">
+  <figcaption class="sw-chart__caption">分類ごとの支出の推移（複数の系列）</figcaption>
+  <div class="sw-chart__plot" role="img" aria-label="2026年7月から12月の、4 分類の支出の折れ線グラフ。食費が最も多い。すべての値は下の表にある"></div>
+  <details class="dads-disclosure">
+    <summary class="dads-disclosure__summary">
+      <svg class="dads-disclosure__icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="m480-453-95-95q-11-11-27.5-11T329-548q-12 12-12 28.5t12 28.5l123 123q12 12 28 12t28-12l124-124q12-12 11.5-28T631-548q-12-11-28-11.5T575-548l-95 95Zm0 373q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+      数値を表で見る
+    </summary>
+    <div class="dads-disclosure__content sw-chart__scroll" tabindex="0" role="region" aria-label="分類ごとの支出の推移（複数の系列）の表">
+      <div class="dads-table" data-size="dense"><table class="dads-table__table" data-cell-border="bottom">
+        <thead><tr><th class="dads-table__col-header" scope="col">月</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="1"><span class="sw-chart__swatch" data-series="1" aria-hidden="true"></span>食費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="4"><span class="sw-chart__swatch" data-series="4" aria-hidden="true"></span>趣味・娯楽</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="5"><span class="sw-chart__swatch" data-series="5" aria-hidden="true"></span>交通費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="7"><span class="sw-chart__swatch" data-series="7" aria-hidden="true"></span>通信費</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">7月</th><td class="sw-numeric">7.2</td><td class="sw-numeric">2.1</td><td class="sw-numeric">1.8</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">8月</th><td class="sw-numeric">7.9</td><td class="sw-numeric">4.1</td><td class="sw-numeric">1.2</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">9月</th><td class="sw-numeric">6.9</td><td class="sw-numeric">3.4</td><td class="sw-numeric">1.5</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">10月</th><td class="sw-numeric">7.4</td><td class="sw-numeric">2.7</td><td class="sw-numeric">3.1</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">11月</th><td class="sw-numeric">8.1</td><td class="sw-numeric">2.2</td><td class="sw-numeric">1.4</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">12月</th><td class="sw-numeric">8.5</td><td class="sw-numeric">2.5</td><td class="sw-numeric">2.0</td><td class="sw-numeric">1.0</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+</figure>
+
+<figure class="sw-chart" data-js-chart="line" data-unit="万円">
+  <figcaption class="sw-chart__caption">一部を非表示にしたとき（趣味・娯楽を除く。残りの色と印は変わらない）</figcaption>
+  <div class="sw-chart__plot" role="img" aria-label="2026年7月から12月の、3 分類の支出の折れ線グラフ。すべての値は下の表にある"></div>
+  <details class="dads-disclosure">
+    <summary class="dads-disclosure__summary">
+      <svg class="dads-disclosure__icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="m480-453-95-95q-11-11-27.5-11T329-548q-12 12-12 28.5t12 28.5l123 123q12 12 28 12t28-12l124-124q12-12 11.5-28T631-548q-12-11-28-11.5T575-548l-95 95Zm0 373q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+      数値を表で見る
+    </summary>
+    <div class="dads-disclosure__content sw-chart__scroll" tabindex="0" role="region" aria-label="一部を非表示にしたとき（趣味・娯楽を除く。残りの色と印は変わらない）の表">
+      <div class="dads-table" data-size="dense"><table class="dads-table__table" data-cell-border="bottom">
+        <thead><tr><th class="dads-table__col-header" scope="col">月</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="1"><span class="sw-chart__swatch" data-series="1" aria-hidden="true"></span>食費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="4" hidden><span class="sw-chart__swatch" data-series="4" aria-hidden="true"></span>趣味・娯楽</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="5"><span class="sw-chart__swatch" data-series="5" aria-hidden="true"></span>交通費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="7"><span class="sw-chart__swatch" data-series="7" aria-hidden="true"></span>通信費</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">7月</th><td class="sw-numeric">7.2</td><td class="sw-numeric" hidden>2.1</td><td class="sw-numeric">1.8</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">8月</th><td class="sw-numeric">7.9</td><td class="sw-numeric" hidden>4.1</td><td class="sw-numeric">1.2</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">9月</th><td class="sw-numeric">6.9</td><td class="sw-numeric" hidden>3.4</td><td class="sw-numeric">1.5</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">10月</th><td class="sw-numeric">7.4</td><td class="sw-numeric" hidden>2.7</td><td class="sw-numeric">3.1</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">11月</th><td class="sw-numeric">8.1</td><td class="sw-numeric" hidden>2.2</td><td class="sw-numeric">1.4</td><td class="sw-numeric">1.0</td></tr>
+        <tr><th scope="row">12月</th><td class="sw-numeric">8.5</td><td class="sw-numeric" hidden>2.5</td><td class="sw-numeric">2.0</td><td class="sw-numeric">1.0</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+</figure>
+
+</div>
+
+</body>
+</html>

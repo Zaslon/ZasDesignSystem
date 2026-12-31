@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>棒グラフ｜グラフ</title>
+<link rel="stylesheet" href="../../../dads/global.css">
+<link rel="stylesheet" href="../../../dads/components/disclosure/disclosure.css">
+<link rel="stylesheet" href="../../../dads/components/table/table.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../adjustments.css">
+<link rel="stylesheet" href="../numeric-table/numeric-table.css">
+<link rel="stylesheet" href="chart.css">
+<script type="module" src="chart.js"></script>
+</head>
+<body>
+
+<div style="display: grid; gap: 40px;">
+<figure class="sw-chart" data-js-chart="column" data-unit="万円">
+  <figcaption class="sw-chart__caption">月ごとの支出（今の月を目立たせる）</figcaption>
+  <div class="sw-chart__plot" role="img" aria-label="2026年の月ごとの支出の棒グラフ。12月は 25.1万円で、平均の 21.2万円より多い。すべての値は下の表にある"></div>
+  <details class="dads-disclosure">
+    <summary class="dads-disclosure__summary">
+      <svg class="dads-disclosure__icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="m480-453-95-95q-11-11-27.5-11T329-548q-12 12-12 28.5t12 28.5l123 123q12 12 28 12t28-12l124-124q12-12 11.5-28T631-548q-12-11-28-11.5T575-548l-95 95Zm0 373q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+      数値を表で見る
+    </summary>
+    <div class="dads-disclosure__content sw-chart__scroll" tabindex="0" role="region" aria-label="月ごとの支出（今の月を目立たせる）の表">
+      <div class="dads-table" data-size="dense"><table class="dads-table__table" data-cell-border="bottom">
+        <thead><tr><th class="dads-table__col-header" scope="col">月</th><th class="dads-table__col-header sw-numeric" scope="col">支出（万円）</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">1月</th><td class="sw-numeric">22.5</td></tr>
+        <tr><th scope="row">2月</th><td class="sw-numeric">18.2</td></tr>
+        <tr><th scope="row">3月</th><td class="sw-numeric">24.4</td></tr>
+        <tr><th scope="row">4月</th><td class="sw-numeric">20.7</td></tr>
+        <tr><th scope="row">5月</th><td class="sw-numeric">15.7</td></tr>
+        <tr><th scope="row">6月</th><td class="sw-numeric">13.8</td></tr>
+        <tr><th scope="row">7月</th><td class="sw-numeric">23.0</td></tr>
+        <tr><th scope="row">8月</th><td class="sw-numeric">24.0</td></tr>
+        <tr><th scope="row">9月</th><td class="sw-numeric">21.5</td></tr>
+        <tr><th scope="row">10月</th><td class="sw-numeric">23.0</td></tr>
+        <tr><th scope="row">11月</th><td class="sw-numeric">22.1</td></tr>
+        <tr><th scope="row">12月</th><td class="sw-numeric">25.1</td></tr>
+        </tbody>
+        <tfoot><tr class="sw-numeric-total"><th scope="row">平均</th><td class="sw-numeric">21.2</td></tr></tfoot>
+      </table></div>
+    </div>
+  </details>
+</figure>
+
+<figure class="sw-chart" data-js-chart="bar" data-unit="円">
+  <figcaption class="sw-chart__caption">分類ごとの支出（順位を見せる）</figcaption>
+  <div class="sw-chart__plot" role="img" aria-label="2026年12月の分類ごとの支出の棒グラフ。食費、住居費、水道・光熱費の順に多い。すべての値は下の表にある"></div>
+  <details class="dads-disclosure">
+    <summary class="dads-disclosure__summary">
+      <svg class="dads-disclosure__icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="m480-453-95-95q-11-11-27.5-11T329-548q-12 12-12 28.5t12 28.5l123 123q12 12 28 12t28-12l124-124q12-12 11.5-28T631-548q-12-11-28-11.5T575-548l-95 95Zm0 373q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+      数値を表で見る
+    </summary>
+    <div class="dads-disclosure__content sw-chart__scroll" tabindex="0" role="region" aria-label="分類ごとの支出（順位を見せる）の表">
+      <div class="dads-table" data-size="dense"><table class="dads-table__table" data-cell-border="bottom">
+        <thead><tr><th class="dads-table__col-header" scope="col">分類</th><th class="dads-table__col-header sw-numeric" scope="col">金額（円）</th></tr></thead>
+        <tbody>
+        <tr data-series="1"><th scope="row"><span class="sw-chart__swatch" data-series="1" aria-hidden="true"></span>食費</th><td class="sw-numeric">85,239</td></tr>
+        <tr data-series="2"><th scope="row"><span class="sw-chart__swatch" data-series="2" aria-hidden="true"></span>住居費</th><td class="sw-numeric">55,154</td></tr>
+        <tr data-series="3"><th scope="row"><span class="sw-chart__swatch" data-series="3" aria-hidden="true"></span>水道・光熱費</th><td class="sw-numeric">32,591</td></tr>
+        <tr data-series="4"><th scope="row"><span class="sw-chart__swatch" data-series="4" aria-hidden="true"></span>趣味・娯楽</th><td class="sw-numeric">25,070</td></tr>
+        <tr data-series="5"><th scope="row"><span class="sw-chart__swatch" data-series="5" aria-hidden="true"></span>交通費</th><td class="sw-numeric">20,056</td></tr>
+        <tr data-series="6"><th scope="row"><span class="sw-chart__swatch" data-series="6" aria-hidden="true"></span>日用品</th><td class="sw-numeric">15,042</td></tr>
+        <tr data-series="7"><th scope="row"><span class="sw-chart__swatch" data-series="7" aria-hidden="true"></span>通信費</th><td class="sw-numeric">10,028</td></tr>
+        <tr data-series="other"><th scope="row"><span class="sw-chart__swatch" data-series="other" aria-hidden="true"></span>それ以外</th><td class="sw-numeric">7,522</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+</figure>
+
+<figure class="sw-chart" data-js-chart="stack" data-unit="万円">
+  <figcaption class="sw-chart__caption">月ごとの支出の内訳（積み上げ）</figcaption>
+  <div class="sw-chart__plot" role="img" aria-label="2026年7月から12月の支出の内訳の積み上げ棒グラフ。合計は12月の 25.1万円が最も多い。すべての値は下の表にある"></div>
+  <details class="dads-disclosure">
+    <summary class="dads-disclosure__summary">
+      <svg class="dads-disclosure__icon" width="24" height="24" aria-hidden="true" viewBox="0 -960 960 960" fill="currentcolor"><path d="m480-453-95-95q-11-11-27.5-11T329-548q-12 12-12 28.5t12 28.5l123 123q12 12 28 12t28-12l124-124q12-12 11.5-28T631-548q-12-11-28-11.5T575-548l-95 95Zm0 373q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+      数値を表で見る
+    </summary>
+    <div class="dads-disclosure__content sw-chart__scroll" tabindex="0" role="region" aria-label="月ごとの支出の内訳（積み上げ）の表">
+      <div class="dads-table" data-size="dense"><table class="dads-table__table" data-cell-border="bottom">
+        <thead><tr><th class="dads-table__col-header" scope="col">月</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="1"><span class="sw-chart__swatch" data-series="1" aria-hidden="true"></span>食費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="2"><span class="sw-chart__swatch" data-series="2" aria-hidden="true"></span>住居費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="3"><span class="sw-chart__swatch" data-series="3" aria-hidden="true"></span>水道・光熱費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="4"><span class="sw-chart__swatch" data-series="4" aria-hidden="true"></span>趣味・娯楽</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="5"><span class="sw-chart__swatch" data-series="5" aria-hidden="true"></span>交通費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="6"><span class="sw-chart__swatch" data-series="6" aria-hidden="true"></span>日用品</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="7"><span class="sw-chart__swatch" data-series="7" aria-hidden="true"></span>通信費</th><th class="dads-table__col-header sw-numeric" scope="col" data-series="other"><span class="sw-chart__swatch" data-series="other" aria-hidden="true"></span>それ以外</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">7月</th><td class="sw-numeric">7.2</td><td class="sw-numeric">5.5</td><td class="sw-numeric">3.6</td><td class="sw-numeric">2.1</td><td class="sw-numeric">1.8</td><td class="sw-numeric">1.2</td><td class="sw-numeric">1.0</td><td class="sw-numeric">0.6</td></tr>
+        <tr><th scope="row">8月</th><td class="sw-numeric">7.9</td><td class="sw-numeric">5.5</td><td class="sw-numeric">2.9</td><td class="sw-numeric">4.1</td><td class="sw-numeric">1.2</td><td class="sw-numeric">0.9</td><td class="sw-numeric">1.0</td><td class="sw-numeric">0.5</td></tr>
+        <tr><th scope="row">9月</th><td class="sw-numeric">6.9</td><td class="sw-numeric">5.5</td><td class="sw-numeric">2.1</td><td class="sw-numeric">3.4</td><td class="sw-numeric">1.5</td><td class="sw-numeric">0.7</td><td class="sw-numeric">1.0</td><td class="sw-numeric">0.4</td></tr>
+        <tr><th scope="row">10月</th><td class="sw-numeric">7.4</td><td class="sw-numeric">5.5</td><td class="sw-numeric">2.3</td><td class="sw-numeric">2.7</td><td class="sw-numeric">3.1</td><td class="sw-numeric">0.7</td><td class="sw-numeric">1.0</td><td class="sw-numeric">0.3</td></tr>
+        <tr><th scope="row">11月</th><td class="sw-numeric">8.1</td><td class="sw-numeric">5.5</td><td class="sw-numeric">2.8</td><td class="sw-numeric">2.2</td><td class="sw-numeric">1.4</td><td class="sw-numeric">0.8</td><td class="sw-numeric">1.0</td><td class="sw-numeric">0.3</td></tr>
+        <tr><th scope="row">12月</th><td class="sw-numeric">8.5</td><td class="sw-numeric">5.5</td><td class="sw-numeric">3.3</td><td class="sw-numeric">2.5</td><td class="sw-numeric">2.0</td><td class="sw-numeric">1.5</td><td class="sw-numeric">1.0</td><td class="sw-numeric">0.8</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </details>
+</figure>
+
+</div>
+
+</body>
+</html>
