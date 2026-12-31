@@ -88,6 +88,7 @@ WPF 固有の実装上の取り決めを記す。プラットフォームに依�
 対応規則：[rules.md](../rules.md)「全要素に配色標準を適用する」
 
 - 配色（色とブラシ）と外見（スタイル・テンプレート）は別の `ResourceDictionary` に分ける。外見の辞書の中に色を書くと、同じ辞書の中の `StaticResource` はビルド時に結び付き、差し替えが届かない。
+- キーカラーが青以外のソフトは、配色の辞書の値を [key-colors.md](../design-system/key-colors.md) から取る。
 - 配色の辞書はライト用・ダーク用で同じキーを持たせ、起動時に選んだ方を、外見の辞書より先にコードで読み込む。`App.xaml` で配色と外見を並べて読み込むと、外見を読み込んだ時点で先の配色に結び付き、後から配色を差し替えてもスタイルに届かない。
 - 配色を起動中に切り替えるには、参照をすべて `DynamicResource` にする必要がある。起動時だけ切り替える場合は、その旨を設定欄に書く（[rules.md](../rules.md)「再起動が必要な設定はその旨を示す」）。
 - OS のアプリモードは、レジストリ `HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize` の `AppsUseLightTheme`（1 がライト）で読む。

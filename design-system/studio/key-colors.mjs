@@ -239,7 +239,7 @@ date: ${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}
 
 このファイルは [studio/key-colors.mjs](studio/key-colors.mjs) が生成した。手で編集しない。
 
-[tokens.md](tokens.md) のキーカラー（青）と入れ替えて使うトークン集である。1 つのソフトでは 1 つだけを使う。ここに無いトークンは tokens.md の値のままとし、役割の割り当ても変えない。
+[tokens.md](tokens.md) のキーカラー（青）と入れ替えて使うトークン集である。どの色にするかは [rules.md](../rules.md)「キーカラーをソフトごとに選ぶ」に従って決める。ここに無いトークンは tokens.md の値のままとし、役割の割り当ても変えない。
 
 ## 使い方
 
@@ -251,7 +251,7 @@ date: ${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}
 ${results.map(setSection).join('\n')}
 情報の色を替えるのは、青緑ではシアンがキーカラーと同じ色に、赤紫では 2 型の色覚でシアンがキーカラーと同じ灰色に見えるため。赤紫で訪問済みのリンクを替えるのは、赤紫のままでは未訪問と見分けられないため。
 
-## 色の選び方
+## 値の決め方
 
 段階の作り方は tokens.md「キーカラー」と同じで、色相だけを変える。各段階の輝度が青と同じため、コントラスト比もほぼ同じになる。
 

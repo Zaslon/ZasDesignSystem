@@ -52,7 +52,7 @@ Android 固有の実装上の取り決めを記す。プラットフォームに
 
 ## 配色
 
-[tokens.md](../design-system/tokens.md)「色の役割」を、Material の `colorScheme` に次のとおり割り当てる。
+[tokens.md](../design-system/tokens.md)「色の役割」を、Material の `colorScheme` に次のとおり割り当てる。キーカラーが青以外のソフトは、値を [key-colors.md](../design-system/key-colors.md) に読み替える。
 
 | `colorScheme` | トークン |
 |---|---|
