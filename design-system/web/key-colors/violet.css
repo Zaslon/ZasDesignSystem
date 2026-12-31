@@ -1,0 +1,152 @@
+/*
+ * キーカラー「紫」。studio/key-colors.mjs の生成物で、手で編集しない。
+ * design-system.css の後、high-contrast.css の前に読み込む。
+ */
+@layer theme {
+  :root {
+    --color-key-50: #EFEAFB;
+    --color-key-100: #E9DEFF;
+    --color-key-200: #D8C4FF;
+    --color-key-300: #C7A8FF;
+    --color-key-400: #B789FF;
+    --color-key-500: #A06BED;
+    --color-key-600: #844DCD;
+    --color-key-700: #6F35B4;
+    --color-key-800: #6123A3;
+    --color-key-900: #581699;
+    --color-key-1000: #4A0086;
+    --color-key-1100: #370065;
+    --color-key-1200: #250047;
+    --sw-color-link: #6F35B4;
+    --sw-color-link-hover: #844DCD;
+    --sw-color-inverse-action: #C7A8FF;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  @layer theme {
+    :root:not([data-theme="light"]) {
+      --color-key-50: #370065;
+      --color-key-100: #4A0086;
+      --color-key-200: #581699;
+      --color-key-300: #6123A3;
+      --color-key-400: #6F35B4;
+      --color-key-500: #844DCD;
+      --color-key-600: #A06BED;
+      --color-key-700: #B789FF;
+      --color-key-800: #B789FF;
+      --color-key-900: #C7A8FF;
+      --color-key-1000: #D8C4FF;
+      --color-key-1100: #E9DEFF;
+      --color-key-1200: #E9DEFF;
+      --sw-color-link: #C7A8FF;
+      --sw-color-link-hover: #D8C4FF;
+      --sw-color-inverse-action: #6F35B4;
+      --sw-color-accent: #C7A8FF;
+      --sw-color-accent-fill: #844DCD;
+      --sw-color-selected-background: #4A0086;
+    }
+    @media not (forced-colors: active) {
+      :root:not([data-theme="light"]) .dads-button[data-type="solid-fill"],
+      :root:not([data-theme="light"]) .dads-card-example-2__learn-more,
+      :root:not([data-theme="light"]) .dads-emergency-banner__button,
+      :root:not([data-theme="light"]) .dads-calendar__date[data-selected],
+      :root:not([data-theme="light"]) .dads-form-control-label__status,
+      :root:not([data-theme="light"]) .sw-badge,
+      :root:not([data-theme="light"]) .sw-radio-group__option:has(.sw-radio-group__input:checked) {
+        --color-key-900: #844DCD;
+        --color-key-1000: #6F35B4;
+        --color-key-1200: #6123A3;
+        --color-primitive-blue-900: #844DCD;
+        --color-primitive-blue-1000: #6F35B4;
+        --color-primitive-blue-1200: #6123A3;
+      }
+      :root:not([data-theme="light"]) .dads-chip-label[data-style="filled-2"] {
+        --color-primitive-blue-700: #844DCD;
+      }
+      :root:not([data-theme="light"]) .dads-checkbox__input,
+      :root:not([data-theme="light"]) .dads-radio__input,
+      :root:not([data-theme="light"]) .dads-switch-on-off__button {
+        --color-key-900: #844DCD;
+        --color-key-1100: #6F35B4;
+      }
+      :root:not([data-theme="light"]) .dads-disclosure__icon {
+        --color-key-1000: #844DCD;
+      }
+      :root:not([data-theme="light"]) .dads-notification-banner[data-type="info-1"] {
+        --_base-color: #844DCD;
+      }
+      :root:not([data-theme="light"]) .dads-notification-banner[data-type="info-1"] {
+        --_color-chip-color: #844DCD;
+      }
+      :root:not([data-theme="light"]) .sw-callout {
+        --_accent: #844DCD;
+      }
+      :root:not([data-theme="light"]) .sw-status-indicator[data-status="progress"] {
+        --_color: #844DCD;
+      }
+    }
+  }
+}
+@layer theme {
+  :root[data-theme="dark"] {
+    --color-key-50: #370065;
+    --color-key-100: #4A0086;
+    --color-key-200: #581699;
+    --color-key-300: #6123A3;
+    --color-key-400: #6F35B4;
+    --color-key-500: #844DCD;
+    --color-key-600: #A06BED;
+    --color-key-700: #B789FF;
+    --color-key-800: #B789FF;
+    --color-key-900: #C7A8FF;
+    --color-key-1000: #D8C4FF;
+    --color-key-1100: #E9DEFF;
+    --color-key-1200: #E9DEFF;
+    --sw-color-link: #C7A8FF;
+    --sw-color-link-hover: #D8C4FF;
+    --sw-color-inverse-action: #6F35B4;
+    --sw-color-accent: #C7A8FF;
+    --sw-color-accent-fill: #844DCD;
+    --sw-color-selected-background: #4A0086;
+  }
+  @media not (forced-colors: active) {
+    :root[data-theme="dark"] .dads-button[data-type="solid-fill"],
+    :root[data-theme="dark"] .dads-card-example-2__learn-more,
+    :root[data-theme="dark"] .dads-emergency-banner__button,
+    :root[data-theme="dark"] .dads-calendar__date[data-selected],
+    :root[data-theme="dark"] .dads-form-control-label__status,
+    :root[data-theme="dark"] .sw-badge,
+    :root[data-theme="dark"] .sw-radio-group__option:has(.sw-radio-group__input:checked) {
+      --color-key-900: #844DCD;
+      --color-key-1000: #6F35B4;
+      --color-key-1200: #6123A3;
+      --color-primitive-blue-900: #844DCD;
+      --color-primitive-blue-1000: #6F35B4;
+      --color-primitive-blue-1200: #6123A3;
+    }
+    :root[data-theme="dark"] .dads-chip-label[data-style="filled-2"] {
+      --color-primitive-blue-700: #844DCD;
+    }
+    :root[data-theme="dark"] .dads-checkbox__input,
+    :root[data-theme="dark"] .dads-radio__input,
+    :root[data-theme="dark"] .dads-switch-on-off__button {
+      --color-key-900: #844DCD;
+      --color-key-1100: #6F35B4;
+    }
+    :root[data-theme="dark"] .dads-disclosure__icon {
+      --color-key-1000: #844DCD;
+    }
+    :root[data-theme="dark"] .dads-notification-banner[data-type="info-1"] {
+      --_base-color: #844DCD;
+    }
+    :root[data-theme="dark"] .dads-notification-banner[data-type="info-1"] {
+      --_color-chip-color: #844DCD;
+    }
+    :root[data-theme="dark"] .sw-callout {
+      --_accent: #844DCD;
+    }
+    :root[data-theme="dark"] .sw-status-indicator[data-status="progress"] {
+      --_color: #844DCD;
+    }
+  }
+}

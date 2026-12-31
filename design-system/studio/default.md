@@ -31,7 +31,7 @@ date: 2026-11-11
 - 彩度（OKLCH の C）は DADS の `purple` の同じ段階の値とし、0.19 を上限とする。上限を超えると、暗い段階が元の色より派手になる。
 - その彩度で sRGB に収まらない段階（`key-100`〜`key-400`）は、収まるところまで彩度を下げる。輝度を揃えることを彩度より優先する。
 
-段階を差し替えるときは `key-*` の値だけを入れ替え、役割の割り当ては変えない。
+青以外のキーカラーを選んだソフトは、`key-*` を [key-colors.md](key-colors.md) の値に入れ替える（[rules.md](../rules.md)「キーカラーをソフトごとに選ぶ」）。役割の割り当ては、key-colors.md に差し替えの定めがあるものを除き、変えない。
 
 ### ブランド補助色
 
@@ -277,7 +277,7 @@ WPF を除き、ボタンのホバーと押下ではラベルに下線を引く�
 
 `color-background`、`color-statusbar-background`、ステータスバーの強調の色のいずれの上でも 3:1 以上となる。`color-notification-warning` のライトを DADS の警告の色 `yellow-900` としないのは、`color-statusbar-background` や強調の色の上で文字と同じ 4.5:1 に届かず、より暗い段階の方が余裕があるため。下部アプリ通知の反転面では 3:1 に届かない組み合わせがあるため使わず、`color-inverse-text` とする。
 
-`color-notification-info` と `color-statusbar-highlight` をキーカラーではなくシアンとするのは、操作できる要素と情報の表示を色相で分けるため。成功の緑とも色相を離す。
+`color-notification-info` と `color-statusbar-highlight` をキーカラーではなくシアンとするのは、操作できる要素と情報の表示を色相で分けるため。成功の緑とも色相を離す。キーカラーがシアンと紛れる色のときは、[key-colors.md](key-colors.md) の値に替える。
 
 ### グラフ
 

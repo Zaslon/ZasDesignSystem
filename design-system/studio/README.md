@@ -101,6 +101,16 @@ DADS の見本のアイコンは、[tokens.md](../tokens.md)「アイコン」�
 
 `adjustments.css` のセレクタは DADS のクラス名に依存する。検査はクラス名の変更を検出しないため、更新後はツールの「調整層」を切り替えて見た目を確かめる。
 
+## キーカラーのトークン集
+
+[key-colors.md](../key-colors.md) と [web/key-colors/](../web/key-colors/) は、[key-colors.mjs](key-colors.mjs) の生成物である。
+
+```
+node key-colors.mjs
+```
+
+[web/design-system.css](../web/design-system.css) からキーカラーに由来する値を抜き出して作るため、design-system.css を書き出し直したら、これも生成し直す。コントラスト比と、意味色との差が下限に届かない色があれば、生成しない。色を足す場合は `SETS` に加える。
+
 ## tokens.md との対応
 
 | ツール | tokens.md |

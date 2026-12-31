@@ -10,13 +10,14 @@ Web のソフト（HTML、CSS、JavaScript）固有の実装上の取り決め�
 | ファイル | 内容 | 出所 |
 |---|---|---|
 | [design-system.css](../design-system/web/design-system.css) | DADS の部品、調整層、独自の部品、テーマ（ライト・ダーク） | Design Studio の書き出し「Web 用」 |
+| [key-colors/](../design-system/web/key-colors/) の CSS 1 つ | 青以外のキーカラーの値。青のソフトでは読み込まない | [studio/key-colors.mjs](../design-system/studio/key-colors.mjs) の生成物 |
 | [high-contrast.css](../design-system/web/high-contrast.css) | 高コントラストモード | 手書き |
 | `studio/extension/components/*/*.js` | 独自の部品の JavaScript（上部アプリ通知、下部アプリ通知等） | [studio/extension/](../design-system/studio/extension/) |
 | `icons/svg/*.svg` | アイコン | [icons/](../design-system/icons/README.md) |
 
 ソフトには写しを置き、直接編集しない。値を変える場合は、Design Studio で調整して tokens.md を書き出し直したうえで、写し直す。design-system.css は、Design Studio を `node build.mjs` で生成し直したうえで、「書き出し」の「Web 用」で作る。
 
-読み込みの順は design-system.css、high-contrast.css、ソフトの CSS とする。design-system.css はカスケードレイヤー（`dads`、`adjust`、`ext`、`theme`）に入っているため、レイヤーに入れないソフトの CSS がどの値よりも優先される。
+読み込みの順は design-system.css、key-colors/ の CSS、high-contrast.css、ソフトの CSS とする。design-system.css はカスケードレイヤー（`dads`、`adjust`、`ext`、`theme`）に入っているため、レイヤーに入れないソフトの CSS がどの値よりも優先される。
 
 同梱するライセンス文と出典の表示は [README.md](../design-system/README.md)「出典とライセンス」に従う。design-system.css は DADS のライセンス文を先頭に含むので、消さない。
 
